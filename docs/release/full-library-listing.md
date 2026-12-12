@@ -84,7 +84,7 @@ Complete the initial language and learning choices. From Home choose Real-life p
 
 Open Settings → Explore the full library. Select the Boyacá sample to see “sumercé”. Use the one-time unlock button displaying the local price. After the purchase, return to Real-life practice and open A morning in Tunja. Restore purchases is on the same library screen. Local progress backups do not transfer purchase access. A legacy installation may already have local library access.
 
-The non-consumable product is `com.mikepitts.colombianspanish.library.v1`. No app account is needed. Verify these routes and exact labels before submission.
+The non-consumable product is `com.colibricodellc.colombianspanish.library.v1`. No app account is needed. Verify these routes and exact labels before submission.
 
 ## Screenshot plan
 

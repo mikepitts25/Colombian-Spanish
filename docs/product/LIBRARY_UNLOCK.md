@@ -1,6 +1,6 @@
 # Free core and one-time library unlock
 
-Owner confirmed direct Apple billing and distribution approvals on December 12, 2026. Intended US price: **$19.99**, purchased once. The app displays the localized price supplied by the store and offers no subscription or auto-renewing trial.
+Owner confirmed direct Apple billing and distribution approvals on December 12, 2026. Configured US price of **$19.99**, purchased once. The app displays the localized price supplied by the store and offers no subscription or auto-renewing trial.
 
 ## Included value
 
@@ -12,12 +12,12 @@ Study and Settings link to the library screen. Each additional collection with a
 
 Existing installations are granted their existing bundled library through a journaled first-upgrade migration before content seeding. This courtesy access is local to the installation, not a store purchase; it can be lost after uninstall/device change. It is disclosed in the app and excluded from progress backups. Restoring a backup on an initialized free install does not create a paid entitlement. OS-level full-device backups may preserve local application state; cross-device restoration of the courtesy grant is not promised.
 
-## Account configuration needed
+## Store configuration and verification
 
 The local Expo module in `modules/library-store` uses StoreKit 2 on iOS. The module retrieves only the existing non-consumable, verifies signed transactions and watches for entitlement changes. No third-party purchase service or client key is required. The checkout requires a native build.
 
-1. In App Store Connect for `com.mikepitts.colombianspanish`, create **non-consumable** product `com.mikepitts.colombianspanish.library.v1`, display name **Full Colombian Library**, US base price **$19.99** and localized metadata/screenshot. Complete existing paid-app agreements, tax/banking requirements and intended storefront availability through the account holder. Do not submit until content and billing QA are accepted.
-2. Rebuild the app so Expo autolinks LibraryStore. An over-the-air update cannot install the Swift module. Expo Go, older binaries without this module, web and Android have no checkout. Free learning and existing installation grants remain available.
+1. Apple app `6825514456` retains bundle ID `com.mikepitts.colombianspanish` under Colibri Code LLC. Its non-consumable `com.colibricodellc.colombianspanish.library.v1` has Apple ID `6846543545`. The app and product target the US and Colombia with English and Spanish metadata. Verify paid agreements, tax and banking status and include this first purchase with the app submission.
+2. Build 1.0.13 includes the native LibraryStore module. An over-the-air update cannot install the Swift module. Expo Go, older binaries without this module, web and Android have no checkout. Free learning and existing installation grants remain available.
 3. Check that the signed build shows the store's localized price. The native module checks the product type, ID and current displayed price again before opening checkout. Only a verified non-consumable unlocks the library.
 4. Use Restore purchases to call `AppStore.sync()` explicitly. Normal startup and foreground refresh use `Transaction.currentEntitlements`. The app also observes `Transaction.updates` for revocation and delayed approval.
 5. Reconcile the public privacy page and store disclosures with the signed candidate before selling.

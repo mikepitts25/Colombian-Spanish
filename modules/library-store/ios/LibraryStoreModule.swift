@@ -1,7 +1,7 @@
 import ExpoModulesCore
 import StoreKit
 
-private let libraryID = "com.mikepitts.colombianspanish.library.v1"
+private let libraryID = "com.colibricodellc.colombianspanish.library.v1"
 private enum StoreFailure: Error {
   case unavailable, unverified
 }

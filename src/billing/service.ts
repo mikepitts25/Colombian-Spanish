@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { requireOptionalNativeModule } from 'expo';
 
-export const PRODUCT_ID = 'com.mikepitts.colombianspanish.library.v1';
+export const PRODUCT_ID = 'com.colibricodellc.colombianspanish.library.v1';
 export type LibraryProduct = { identifier: string; priceString: string };
 
 export interface BillingClient {
