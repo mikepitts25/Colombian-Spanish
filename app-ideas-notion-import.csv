@@ -5,7 +5,7 @@ Make game cards immediate-action,SpiceSync,Done,Medium,Content,"Revamped all car
 App icon 1024x1024,Colombian Spanish,To Do,High,Launch Blocker,"Create Colombian flag themed app icon for App Store",Visual Asset,2026-03-05,Small,Critical
 App Store screenshots,Colombian Spanish,To Do,High,Launch Blocker,"5 screenshots per device size (iPhone 14 Pro Max, etc)",Visual Asset,2026-03-05,Medium,Critical
 Submit to App Store,Colombian Spanish,To Do,High,Launch Blocker,"Build with EAS and submit for review",Launch,2026-03-05,Small,Critical
-Add RevenueCat paywall,Colombian Spanish,To Do,Medium,Monetization,"Premium upgrade screen and IAP setup",Monetization,2026-03-05,Medium,High
+Verify Apple checkout,Colombian Spanish,To Do,Medium,Monetization,"Premium upgrade screen and IAP setup",Monetization,2026-03-05,Medium,High
 Native speaker audio,Colombian Spanish,Idea,Low,Feature,"Record real Colombian speakers for pronunciation",Audio,2026-03-05,Large,Medium
 Study streak counter,Colombian Spanish,Idea,Low,Gamification,"Show fire streak emoji and days in a row",Gamification,2026-03-05,Small,Medium
 Achievement badges,Colombian Spanish,Idea,Low,Gamification,"Unlock badges for milestones (100 cards, 7-day streak)",Gamification,2026-03-05,Medium,Low

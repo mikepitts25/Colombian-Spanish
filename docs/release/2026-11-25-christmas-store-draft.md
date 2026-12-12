@@ -65,7 +65,7 @@ Usa la aplicación en inglés o en español en iPhone o iPad.
 - [Support URL candidate](https://colibricodellc.com/#contact)
 - [Privacy policy URL candidate](https://colibricodellc.com/privacy-policy/#colombian-spanish)
 
-The two public pages responded and contained the expected sections on November 25, 2026. Confirm that the support page serves both localizations and that the privacy policy and store disclosures match the signed build’s actual use of RevenueCat, diagnostics, and Expo Updates.
+The two public pages responded and contained the expected sections on November 25, 2026. Confirm that the support page serves both localizations and that the privacy policy and store disclosures match the signed build’s actual use of StoreKit, diagnostics, and Expo Updates.
 
 Use Apple’s Spanish (Mexico) localization for the Spanish draft if the owner selects the Colombia storefront. Apple lists it as Colombia’s default and an additional U.S. storefront language. [Apple’s storefront localizations](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/)
 

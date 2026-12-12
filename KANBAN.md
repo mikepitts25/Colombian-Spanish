@@ -31,7 +31,7 @@
 | 🔴 High   | Submit to App Store                        | Colombian Spanish | 4h        |
 | 🟡 Medium | Research: Native speaker audio integration | Colombian Spanish | 4h        |
 | 🟡 Medium | Design: Premium feature paywall UI         | Colombian Spanish | 3h        |
-| 🟡 Medium | Add RevenueCat for monetization            | Colombian Spanish | 4h        |
+| 🟡 Medium | Verify StoreKit purchases                  | Colombian Spanish | 4h        |
 | 🟢 Low    | Create app landing page                    | Colombian Spanish | 4h        |
 | 🟢 Low    | Social media marketing assets              | Colombian Spanish | 3h        |
 | 🔴 High   | Finish SpiceSync MVP                       | SpiceSync         | 2 weeks   |

@@ -1,80 +1,75 @@
 import { Platform } from 'react-native';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
-import type { CustomerInfo, PurchasesStoreProduct } from 'react-native-purchases';
+import { requireOptionalNativeModule } from 'expo';
 
-type PurchasesSDK = typeof import('react-native-purchases').default;
 export const PRODUCT_ID = 'com.mikepitts.colombianspanish.library.v1';
-export const ENTITLEMENT_ID = 'full_library';
+export type LibraryProduct = { identifier: string; priceString: string };
 
-export function entitlementActive(info: CustomerInfo): boolean {
-  const entitlement = info.entitlements.active[ENTITLEMENT_ID];
-  return (
-    !!entitlement?.isActive &&
-    entitlement.productIdentifier === PRODUCT_ID &&
-    entitlement.expirationDate === null
-  );
-}
-export function validLibraryProduct(
-  product: PurchasesStoreProduct,
-  platform: string = Platform.OS,
-): boolean {
-  return (
-    product.identifier === PRODUCT_ID &&
-    product.productCategory === 'NON_SUBSCRIPTION' &&
-    (product.productType === 'NON_CONSUMABLE' ||
-      (platform === 'android' && product.productType === 'UNKNOWN')) &&
-    product.subscriptionPeriod === null
-  );
-}
 export interface BillingClient {
   customer(): Promise<boolean>;
-  product(): Promise<PurchasesStoreProduct | null>;
-  purchase(product: PurchasesStoreProduct): Promise<boolean>;
+  product(): Promise<LibraryProduct | null>;
+  purchase(product: LibraryProduct): Promise<boolean>;
   restore(): Promise<boolean>;
   subscribe(listener: (fullLibrary: boolean) => void): () => void;
 }
-export function createBillingClient(sdk: PurchasesSDK): BillingClient {
+
+export interface LibraryStore {
+  ownsLibrary(): Promise<boolean>;
+  product(): Promise<LibraryProduct | null>;
+  purchase(displayPrice: string): Promise<'purchased' | 'pending' | 'cancelled'>;
+  restore(): Promise<'restored' | 'nothing' | 'cancelled'>;
+  addListener(
+    event: 'libraryChanged',
+    listener: (event: { active: boolean }) => void,
+  ): { remove(): void };
+}
+
+function validProduct(product: LibraryProduct | null): product is LibraryProduct {
+  return (
+    product?.identifier === PRODUCT_ID &&
+    typeof product.priceString === 'string' &&
+    !!product.priceString.trim()
+  );
+}
+
+export class StoreInterruption extends Error {
+  constructor(readonly reason: 'pending' | 'cancelled') {
+    super(reason);
+  }
+}
+
+export function createBillingClient(store: LibraryStore): BillingClient {
   return {
-    customer: async () => entitlementActive(await sdk.getCustomerInfo()),
+    customer: async () => (await store.ownsLibrary()) === true,
     product: async () => {
-      const products = await sdk.getProducts(
-        [PRODUCT_ID],
-        'NON_SUBSCRIPTION' as Parameters<PurchasesSDK['getProducts']>[1],
-      );
-      return products.find((product) => validLibraryProduct(product)) ?? null;
+      const product = await store.product();
+      return validProduct(product) ? product : null;
     },
     purchase: async (product) => {
-      if (!validLibraryProduct(product)) throw new Error('Invalid library product');
-      return entitlementActive((await sdk.purchaseStoreProduct(product)).customerInfo);
+      if (!validProduct(product)) throw Error('Invalid library product');
+      const result = await store.purchase(product.priceString);
+      if (result === 'pending' || result === 'cancelled') throw new StoreInterruption(result);
+      if (result !== 'purchased') throw Error('Unverified purchase');
+      return true;
     },
-    restore: async () => entitlementActive(await sdk.restorePurchases()),
-    subscribe: (listener) => {
-      const onInfo = (info: CustomerInfo) => listener(entitlementActive(info));
-      sdk.addCustomerInfoUpdateListener(onInfo);
-      return () => {
-        sdk.removeCustomerInfoUpdateListener(onInfo);
-      };
+    restore: async () => {
+      const result = await store.restore();
+      if (result === 'cancelled') throw new StoreInterruption(result);
+      if (result !== 'restored' && result !== 'nothing') throw Error('Unknown restore result');
+      return result === 'restored';
+    },
+    subscribe(listener) {
+      const subscription = store.addListener('libraryChanged', ({ active }) => {
+        if (typeof active === 'boolean') listener(active);
+      });
+      return () => subscription.remove();
     },
   };
 }
 
-let nativeClient: BillingClient | undefined;
-/** Never load Expo Go's preview purchase implementation or initialize web billing. */
 export function getBillingClient(): BillingClient | null {
-  if (Constants.executionEnvironment === ExecutionEnvironment.StoreClient) return null;
-  const key =
-    Platform.OS === 'ios'
-      ? process.env.EXPO_PUBLIC_REVENUECAT_IOS_API_KEY
-      : Platform.OS === 'android'
-        ? process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_API_KEY
-        : undefined;
-  const prefix = Platform.OS === 'ios' ? 'appl_' : 'goog_';
-  if (!key?.startsWith(prefix)) return null;
-  if (!nativeClient) {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const sdk = require('react-native-purchases').default as PurchasesSDK;
-    sdk.configure({ apiKey: key });
-    nativeClient = createBillingClient(sdk);
-  }
-  return nativeClient;
+  if (Platform.OS !== 'ios' || Constants.executionEnvironment === ExecutionEnvironment.StoreClient)
+    return null;
+  const store = requireOptionalNativeModule<LibraryStore>('LibraryStore');
+  return store ? createBillingClient(store) : null;
 }

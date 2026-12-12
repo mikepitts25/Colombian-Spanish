@@ -8,8 +8,12 @@ import React, {
   useState,
 } from 'react';
 import { AppState } from 'react-native';
-import type { PurchasesStoreProduct } from 'react-native-purchases';
-import { BillingClient, getBillingClient } from '../billing/service';
+import {
+  BillingClient,
+  getBillingClient,
+  LibraryProduct,
+  StoreInterruption,
+} from '../billing/service';
 import { isFreeOnlyRelease } from '../billing/catalog';
 
 export type PurchaseMessage =
@@ -24,7 +28,7 @@ export type PurchaseMessage =
 type PurchaseState = {
   ready: boolean;
   fullLibrary: boolean;
-  product: PurchasesStoreProduct | null;
+  product: LibraryProduct | null;
   available: boolean;
   busy: boolean;
   refreshing: boolean;
@@ -63,7 +67,7 @@ export function PurchaseProvider({
   });
   const [ready, setReady] = useState(!billing);
   const [fullLibrary, setFullLibrary] = useState(false);
-  const [product, setProduct] = useState<PurchasesStoreProduct | null>(null);
+  const [product, setProduct] = useState<LibraryProduct | null>(null);
   const [busy, setBusy] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [message, setMessage] = useState<PurchaseMessage>(null);
@@ -101,6 +105,7 @@ export function PurchaseProvider({
       // A purchase/restore result supersedes any earlier read in flight.
       generation.current++;
       setFullLibrary(value);
+      setMessage((current) => (value && current === 'pending' ? 'purchased' : null));
       setReady(true);
       setRefreshing(false);
     });
@@ -121,7 +126,7 @@ export function PurchaseProvider({
       return;
     }
     writing.current = true;
-    generation.current++;
+    const version = ++generation.current;
     refreshSequence.current++;
     setRefreshing(false);
     setBusy(true);
@@ -129,7 +134,7 @@ export function PurchaseProvider({
     try {
       const unlocked =
         kind === 'purchase' ? await billing.purchase(product!) : await billing.restore();
-      if (mounted.current) {
+      if (mounted.current && generation.current === version) {
         setFullLibrary(unlocked);
         setMessage(
           unlocked
@@ -143,15 +148,8 @@ export function PurchaseProvider({
         setReady(true);
       }
     } catch (error) {
-      const failure = error as { userCancelled?: boolean; code?: string | number };
-      if (mounted.current)
-        setMessage(
-          failure?.userCancelled
-            ? 'cancelled'
-            : String(failure?.code) === '20'
-              ? 'pending'
-              : 'error',
-        );
+      if (mounted.current && generation.current === version)
+        setMessage(error instanceof StoreInterruption ? error.reason : 'error');
     } finally {
       writing.current = false;
       if (mounted.current) setBusy(false);

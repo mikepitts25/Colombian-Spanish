@@ -2,7 +2,7 @@ import React from 'react';
 import { Text } from 'react-native';
 import { render, waitFor, act } from '@testing-library/react-native';
 import { PurchaseProvider, usePurchases } from '../../src/context/PurchaseContext';
-import { BillingClient } from '../../src/billing/service';
+import { BillingClient, StoreInterruption } from '../../src/billing/service';
 
 let state: ReturnType<typeof usePurchases>;
 function Probe() {
@@ -85,8 +85,8 @@ it('retains last confirmed access on network failure and clears stale product pr
   expect(state.message).toBe('error');
 });
 it.each([
-  ['cancelled', { userCancelled: true }],
-  ['pending', { code: '20' }],
+  ['cancelled', new StoreInterruption('cancelled')],
+  ['pending', new StoreInterruption('pending')],
   ['error', new Error('failed')],
 ])('reports %s without granting access', async (message, error) => {
   render(
@@ -172,7 +172,7 @@ it('ignores an older foreground read completing after a successful purchase', as
   expect(state.fullLibrary).toBe(true);
 });
 
-it('still loads the store price when the SDK emits CustomerInfo during its startup read', async () => {
+it('still loads the store price when StoreKit emits an update during its startup read', async () => {
   let listener: (full: boolean) => void = () => {};
   const billing = client({
     customer: async () => {
@@ -211,4 +211,26 @@ it('opens cached purchased learning without waiting for a slow store product loo
   await waitFor(() => expect(state.fullLibrary).toBe(true));
   expect(state.ready).toBe(true);
   await act(async () => release(null));
+});
+it('does not overwrite a newer revocation with a delayed restore result', async () => {
+  let notify!: (value: boolean) => void;
+  const billing = client({
+    subscribe(fn) {
+      notify = fn;
+      return () => {};
+    },
+    restore: async () => {
+      notify(false);
+      return true;
+    },
+  });
+  render(
+    <PurchaseProvider client={billing}>
+      <Probe />
+    </PurchaseProvider>,
+  );
+  await waitFor(() => expect(state.ready).toBe(true));
+  await act(async () => state.restore());
+  expect(state.fullLibrary).toBe(false);
+  expect(state.message).not.toBe('restored');
 });

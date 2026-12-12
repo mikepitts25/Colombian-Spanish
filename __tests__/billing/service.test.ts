@@ -1,64 +1,75 @@
-import {
-  createBillingClient,
-  entitlementActive,
-  validLibraryProduct,
-  PRODUCT_ID,
-} from '../../src/billing/service';
+import { createBillingClient, LibraryStore, PRODUCT_ID } from '../../src/billing/service';
 
-const product = {
-  identifier: PRODUCT_ID,
-  productCategory: 'NON_SUBSCRIPTION',
-  productType: 'NON_CONSUMABLE',
-  subscriptionPeriod: null,
-  priceString: '19,99 €',
-};
-const info = (active: boolean) => ({
-  entitlements: {
-    active: active
-      ? { full_library: { isActive: true, productIdentifier: PRODUCT_ID, expirationDate: null } }
-      : {},
-  },
-});
-it('accepts only the exact permanent library entitlement and non-consumable product', () => {
-  expect(entitlementActive(info(true) as any)).toBe(true);
-  expect(entitlementActive(info(false) as any)).toBe(false);
-  expect(
-    entitlementActive({
-      entitlements: {
-        active: {
-          full_library: { isActive: true, productIdentifier: 'other', expirationDate: null },
-        },
-      },
-    } as any),
-  ).toBe(false);
-  expect(validLibraryProduct(product as any)).toBe(true);
-  expect(validLibraryProduct({ ...product, subscriptionPeriod: 'P1M' } as any)).toBe(false);
-  expect(validLibraryProduct({ ...product, productType: 'CONSUMABLE' } as any)).toBe(false);
-});
-it('loads a localized store price and grants access only from returned customer info', async () => {
-  const sdk = {
-    getProducts: async () => [product],
-    getCustomerInfo: async () => info(false),
-    purchaseStoreProduct: async () => ({ customerInfo: info(true) }),
-    restorePurchases: async () => info(false),
+const product = { identifier: PRODUCT_ID, priceString: '19,99 €' };
+function store(overrides: Partial<LibraryStore> = {}): LibraryStore {
+  return {
+    product: async () => product,
+    ownsLibrary: async () => false,
+    purchase: async () => 'purchased',
+    restore: async () => 'restored',
+    addListener: () => ({ remove: jest.fn() }),
+    ...overrides,
   };
-  const client = createBillingClient(sdk as any);
-  expect((await client.product())?.priceString).toBe('19,99 €');
-  expect(await client.purchase(product as any)).toBe(true);
-  expect(await client.restore()).toBe(false);
+}
+it('loads the localized price and passes the displayed amount back to StoreKit for revalidation', async () => {
+  const purchase = jest.fn().mockResolvedValue('purchased');
+  const client = createBillingClient(store({ purchase }));
+  expect(await client.product()).toEqual(product);
+  expect(await client.customer()).toBe(false);
+  expect(await client.purchase(product)).toBe(true);
+  expect(purchase).toHaveBeenCalledWith('19,99 €');
 });
-it('refuses a subscription or different product even when passed directly to purchase', async () => {
-  const client = createBillingClient({
-    purchaseStoreProduct: async () => {
-      throw new Error('must not reach checkout');
-    },
-  } as any);
-  await expect(client.purchase({ ...product, identifier: 'other' } as any)).rejects.toThrow(
-    'Invalid library product',
+it.each([
+  { ...product, identifier: 'other' },
+  { ...product, priceString: '  ' },
+])('rejects invalid products at lookup and purchase', async (invalid) => {
+  const purchase = jest.fn();
+  const client = createBillingClient(store({ product: async () => invalid, purchase }));
+  expect(await client.product()).toBeNull();
+  await expect(client.purchase(invalid)).rejects.toThrow('Invalid library product');
+  expect(purchase).not.toHaveBeenCalled();
+});
+it.each(['cancelled', 'pending'] as const)(
+  'reports %s without granting ownership',
+  async (result) => {
+    const client = createBillingClient(store({ purchase: async () => result }));
+    await expect(client.purchase(product)).rejects.toMatchObject({ reason: result });
+  },
+);
+it('does not trust unknown transaction results', async () => {
+  const client = createBillingClient(
+    store({ purchase: jest.fn().mockResolvedValue('unverified') }),
   );
+  await expect(client.purchase(product)).rejects.toThrow('Unverified');
 });
-
-it('accepts Google one-time products with unknown Apple-specific product type', () => {
-  expect(validLibraryProduct({ ...product, productType: 'UNKNOWN' } as any, 'android')).toBe(true);
-  expect(validLibraryProduct({ ...product, productType: 'UNKNOWN' } as any, 'ios')).toBe(false);
+it.each(['nothing', 'restored'] as const)(
+  'restores without a price lookup and reports %s',
+  async (result) => {
+    const client = createBillingClient(
+      store({ product: async () => null, restore: async () => result }),
+    );
+    expect(await client.restore()).toBe(result === 'restored');
+  },
+);
+it('handles cancelled restore without clearing ownership', async () => {
+  const client = createBillingClient(store({ restore: async () => 'cancelled' }));
+  await expect(client.restore()).rejects.toMatchObject({ reason: 'cancelled' });
+});
+it('applies delayed approval and revocation and unregisters the listener', () => {
+  const remove = jest.fn();
+  const listener = jest.fn();
+  const client = createBillingClient(
+    store({
+      addListener: (event, notify) => {
+        expect(event).toBe('libraryChanged');
+        notify({ active: true });
+        notify({ active: false });
+        return { remove };
+      },
+    }),
+  );
+  const unsubscribe = client.subscribe(listener);
+  expect(listener.mock.calls).toEqual([[true], [false]]);
+  unsubscribe();
+  expect(remove).toHaveBeenCalledTimes(1);
 });

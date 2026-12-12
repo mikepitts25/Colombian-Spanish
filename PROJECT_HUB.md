@@ -212,7 +212,7 @@ src/
 
 Owner selected October 31, 2026. Ten starter collections and all core learning tools remain free. The one-time unlock covers the additional bundled collections, with generated pronunciation included for accessible content. No subscription, ads, favorite limits, promised human recordings or cloud sync are part of this offer.
 
-See [current product scope, account setup and acceptance](docs/product/LIBRARY_UNLOCK.md). Store/RevenueCat configuration and real billing acceptance remain open. Historical revenue projections were unsupported and are removed; actual demand and profit are not established.
+See [current product scope, account setup and acceptance](docs/product/LIBRARY_UNLOCK.md). App Store configuration and real billing acceptance remain open. Historical revenue projections were unsupported and are removed; actual demand and profit are not established.
 
 ---
 
