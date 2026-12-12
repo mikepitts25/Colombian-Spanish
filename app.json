@@ -4,7 +4,7 @@
     "slug": "colombian-spanish",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon-colombian-speech-v1.png",
+    "icon": "./assets/colibri.png",
     "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash.png",
@@ -28,13 +28,13 @@
       "package": "com.mikepitts.colombianspanish",
       "versionCode": 1,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/colibri-adaptive.png",
         "backgroundColor": "#0f172a"
       }
     },
     "web": {
       "bundler": "metro",
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/colibri-favicon.png"
     },
     "extra": {
       "eas": {
