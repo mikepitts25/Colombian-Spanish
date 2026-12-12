@@ -363,7 +363,7 @@ test('keeps the existing card presentation for consumers that have not enabled e
 });
 
 import { ThemeProvider, useThemeSelection } from '../../src/context/ThemeContext';
-it('keeps the revealed face and grade callback while applying Barrio and returning to Classic', () => {
+it('keeps the revealed face and grade callback while applying Barrio and returning to Classic', async () => {
   let selection!: ReturnType<typeof useThemeSelection>;
   const grade = jest.fn();
   function Controller() {
@@ -378,7 +378,9 @@ it('keeps the revealed face and grade callback while applying Barrio and returni
       <Controller />
     </ThemeProvider>,
   );
-  fireEvent.press(ui.getByRole('button', { name: /Voltear tarjeta: chimba/ }));
+  await act(async () =>
+    fireEvent.press(ui.getByRole('button', { name: /Voltear tarjeta: chimba/ })),
+  );
   expect(ui.getByText('awesome / cool')).toHaveStyle({ color: '#f8fafc' });
   act(() => selection.applySelection({ themeId: 'barrio', appearanceMode: 'light' }));
   expect(ui.getByText('awesome / cool')).toHaveStyle({ color: '#18352F' });
@@ -386,4 +388,23 @@ it('keeps the revealed face and grade callback while applying Barrio and returni
   act(() => selection.applySelection({ themeId: 'classic', appearanceMode: 'light' }));
   expect(ui.getByText('awesome / cool')).toHaveStyle({ color: '#f8fafc' });
   expect(grade).not.toHaveBeenCalled();
+});
+
+it('requires a revealed meaning before a Study swipe can grade', async () => {
+  let handlers: any;
+  const create = PanResponder.create;
+  jest.spyOn(PanResponder, 'create').mockImplementation((config) => {
+    handlers = config;
+    return create(config);
+  });
+  const grade = jest.fn();
+  const ui = render(<Flashcard card={makeCard()} onGrade={grade} onReveal={jest.fn()} />);
+  const gesture = { dx: 105, dy: 2 };
+  expect(handlers.onMoveShouldSetPanResponderCapture(null, gesture)).toBe(false);
+  act(() => handlers.onPanResponderRelease(null, gesture));
+  expect(grade).not.toHaveBeenCalled();
+  await act(async () => fireEvent.press(ui.getByTestId('study-reveal')));
+  expect(handlers.onMoveShouldSetPanResponderCapture(null, gesture)).toBe(true);
+  act(() => handlers.onPanResponderRelease(null, gesture));
+  expect(grade).toHaveBeenCalledWith(4);
 });

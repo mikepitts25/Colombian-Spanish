@@ -44,7 +44,7 @@ export function isValidStudySession(value: unknown): value is LastStudySession {
         (q.limits.newLimit as number) >= 0 &&
         (q.limits.newLimit as number) <= 15)) &&
     text(q.sessionId) &&
-    ['all', 'general', 'paisa', 'rolo', 'costeno', 'valluno', 'llanero'].includes(
+    ['all', 'general', 'paisa', 'rolo', 'costeno', 'valluno', 'llanero', 'boyacense'].includes(
       q.region as string,
     ) &&
     Array.isArray(q.cardIds) &&

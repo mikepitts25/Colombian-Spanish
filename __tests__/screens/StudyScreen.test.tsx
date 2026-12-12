@@ -207,7 +207,7 @@ describe('StudyScreen landing', () => {
       decks: [],
     });
 
-    expect(getByText('Selecciona un deck')).toBeTruthy();
+    expect(getByText('Selecciona un mazo')).toBeTruthy();
     expect(mockGetDailyProgress).not.toHaveBeenCalled();
     await act(async () => finishResume(undefined));
   });
@@ -404,6 +404,7 @@ describe('StudyScreen session', () => {
     expect(screen.getByText('Paisa')).toBeTruthy();
     expect(screen.getByText('Valluno')).toBeTruthy();
     expect(screen.getByText('Llanero')).toBeTruthy();
+    expect(screen.getByText('Boyacá')).toBeTruthy();
   });
 
   it('uses clear tap-to-answer copy for the flashcard hint', async () => {

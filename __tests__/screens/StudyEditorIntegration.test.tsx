@@ -312,8 +312,8 @@ test('reopens the card after creating and renaming its deck and canceling a rese
   const ui = render(<App screen="add" />);
   fireEvent.changeText(await ui.findByLabelText('Frente (español colombiano)'), 'Un cafecito');
   fireEvent.changeText(ui.getByLabelText('Reverso (inglés)'), 'A little coffee');
-  fireEvent.press(ui.getByRole('button', { name: 'Elegir deck' }));
-  fireEvent.press(ui.getByRole('button', { name: 'Crear deck' }));
+  fireEvent.press(ui.getByRole('button', { name: 'Elegir mazo' }));
+  fireEvent.press(ui.getByRole('button', { name: 'Crear mazo' }));
   fireEvent.changeText(ui.getByPlaceholderText('Nombre (ej., Colombianismos)'), 'Café');
   fireEvent.press(ui.getByRole('button', { name: 'Crear' }));
   await ui.findByText('Café');
@@ -328,9 +328,9 @@ test('reopens the card after creating and renaming its deck and canceling a rese
   ]);
 
   ui.rerender(<App screen="manage" />);
-  fireEvent.press(ui.getByRole('button', { name: 'Acciones del deck Café' }));
+  fireEvent.press(ui.getByRole('button', { name: 'Acciones del mazo Café' }));
   fireEvent.press(ui.getByRole('button', { name: 'Renombrar: Café' }));
-  fireEvent.changeText(ui.getByPlaceholderText('Nombre del deck'), 'Pedidos de café');
+  fireEvent.changeText(ui.getByPlaceholderText('Nombre del mazo'), 'Pedidos de café');
   fireEvent.press(ui.getByRole('button', { name: 'Guardar' }));
   fireEvent.press(await ui.findByRole('button', { name: 'Reiniciar progreso: Pedidos de café' }));
   const [title, message, buttons] = (Alert.alert as jest.Mock).mock.calls.at(-1)!;

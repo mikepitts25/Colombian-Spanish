@@ -213,6 +213,7 @@ describe('RootNavigator transitions', () => {
       'Quiz',
       'Phrasebook',
       'Phrases',
+      'Situations',
       'PhraseTopic',
       'AddCard',
       'Explore',

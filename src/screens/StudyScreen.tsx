@@ -1,3 +1,4 @@
+import { normalizeSearch } from '../utils/normalizeSearch';
 import ThemeIcon from '../components/ThemeIcon';
 import Pressable from '../components/ThemedPressable';
 import ThemedTextInput from '../components/ThemedTextInput';
@@ -198,7 +199,7 @@ export default function StudyScreen() {
   );
 
   const searchResults = useMemo(() => {
-    const query = q.trim().toLowerCase();
+    const query = normalizeSearch(q);
     if (!query) return [];
 
     return allCards
@@ -213,7 +214,7 @@ export default function StudyScreen() {
           .filter(Boolean)
           .join(' ')
           .toLowerCase();
-        return haystack.includes(query);
+        return normalizeSearch(haystack).includes(query);
       })
       .slice(0, 80);
   }, [allCards, q]);
@@ -1098,7 +1099,9 @@ export default function StudyScreen() {
           >
             <Text style={styles.sessionBackText}>{t('tabs.home')}</Text>
           </Pressable>
-          <Text style={styles.sessionEyebrow}>{t('tabs.study')}</Text>
+          <Text accessibilityRole="header" style={styles.deckTitle}>
+            {deckTitle}
+          </Text>
           <View style={[styles.studyHeaderActions, largeText && styles.wrapped]}>
             {card && (
               <Pressable
@@ -1120,10 +1123,6 @@ export default function StudyScreen() {
         </View>
 
         <View style={[styles.deckTitleRow, styles.wrapped]}>
-          <Text allowFontScaling={false} accessible={false} style={styles.deckPillFlag}>
-            🇨🇴
-          </Text>
-          <Text style={styles.deckTitle}>{deckTitle}</Text>
           <Pressable
             accessibilityRole="button"
             disabled={navigationBlocked}
@@ -1339,10 +1338,12 @@ export default function StudyScreen() {
         )}
         {card && (
           <>
-            <View key={`hints-${fontScale}`} style={styles.swipeHints}>
-              <Text style={styles.swipeHard}>{t('study.hint.hard')}</Text>
-              <Text style={styles.swipeEasy}>{t('study.hint.easy')}</Text>
-            </View>
+            {canShowGrades && (
+              <View key={`hints-${fontScale}`} style={styles.swipeHints}>
+                <Text style={styles.swipeHard}>{t('study.hint.hard')}</Text>
+                <Text style={styles.swipeEasy}>{t('study.hint.easy')}</Text>
+              </View>
+            )}
             {isVerb(card) && <ConjugationPanel infinitive={card.front} />}
           </>
         )}
@@ -1535,13 +1536,6 @@ const makeStyles = ({ colors }: AppTheme) =>
       borderColor: colors.neutralEdge,
     },
     sessionBackText: { color: colors.brand, fontSize: 12, fontWeight: '900' },
-    sessionEyebrow: {
-      flex: 1,
-      color: colors.textSecondary,
-      fontSize: 10,
-      fontWeight: '800',
-      textTransform: 'uppercase',
-    },
     deckTitleRow: {
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -1571,7 +1565,7 @@ const makeStyles = ({ colors }: AppTheme) =>
       fontWeight: '800',
       lineHeight: 24,
     },
-    deckPillFlag: { fontSize: 20, marginTop: 2 },
+
     deckTitle: {
       color: colors.textPrimary,
       fontSize: 22,

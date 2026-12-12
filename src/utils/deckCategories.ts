@@ -147,6 +147,7 @@ const CATEGORY_BY_DECK_ID: Record<string, CategoryKey> = {
   'deck-health': 'Health',
   'deck-holidays': 'Numbers & Time',
   'deck-house': 'Home & Daily Life',
+  'deck-boyacense': 'Colombianisms',
   'deck-llanero': 'Colombianisms',
   'deck-medical-phrases': 'Health',
   'deck-nature': 'Nature',
@@ -181,6 +182,7 @@ const PREFERRED_DECK_IDS: Partial<Record<CategoryKey, string[]>> = {
     'deck-costeno',
     'deck-valluno',
     'deck-llanero',
+    'deck-boyacense',
   ],
   Essentials: ['deck-core-verbs', 'deck-useful-phrases', 'deck-actions'],
   'People & Relationships': ['deck-family', 'deck-dating', 'deck-piropos'],
@@ -220,6 +222,7 @@ const DISPLAY_NAME_BY_DECK_ID: Record<string, string> = {
   'deck-health': 'Health',
   'deck-holidays': 'Holidays',
   'deck-house': 'House',
+  'deck-boyacense': 'Boyacá · Slang and local life',
   'deck-llanero': 'Llanero Slang',
   'deck-medical-phrases': 'Medical & Emergency Phrases',
   'deck-nature': 'Nature',
@@ -259,7 +262,7 @@ export function getCategoryForDeck(deck: Deck): CategoryKey {
   if (explicit) return explicit;
 
   const text = deckText(deck);
-  if (/(slang|jerga|coloquial|colombianism|paisa|rolo|costeñ|costen|valluno)/.test(text))
+  if (/(slang|jerga|coloquial|colombianism|paisa|rolo|costeñ|costen|valluno|boyac)/.test(text))
     return 'Colombianisms';
   if (/(basic|intro|common|essential|core|verb|acción|accion|action)/.test(text))
     return 'Essentials';
@@ -301,6 +304,7 @@ const SPANISH_DISPLAY_NAME_BY_DECK_ID: Record<string, string> = {
   'deck-costeno': 'Jerga costeña (Caribe)',
   'deck-dates_time': 'Fechas y horas',
   'deck-holidays': 'Festivos',
+  'deck-boyacense': 'Boyacá · Habla y vida local',
   'deck-llanero': 'Jerga llanera (Los Llanos)',
   'deck-medical-phrases': 'Frases de salud y emergencias',
   'deck-nature': 'Naturaleza',

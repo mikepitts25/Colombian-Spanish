@@ -8,7 +8,7 @@ jest.mock('@react-navigation/native', () => ({
 
 test('Browse decks explicitly opens topics instead of returning to a retained study session', () => {
   const ui = render(<ExploreScreen />);
-  fireEvent.press(ui.getByText('📚 Ver todos los decks'));
+  fireEvent.press(ui.getByText('📚 Ver todos los mazos'));
   expect(mockNavigate).toHaveBeenCalledWith(
     'Root',
     {

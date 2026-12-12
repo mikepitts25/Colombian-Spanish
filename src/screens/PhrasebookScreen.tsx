@@ -1,3 +1,4 @@
+import { normalizeSearch } from '../utils/normalizeSearch';
 import Pressable from '../components/ThemedPressable';
 import ThemedTextInput from '../components/ThemedTextInput';
 import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
@@ -30,7 +31,7 @@ export default function PhrasebookScreen() {
       ),
     [decks],
   );
-  const query = q.trim().toLowerCase();
+  const query = normalizeSearch(q);
   const items = useMemo(() => {
     if (!query) return saved;
     return saved.filter((x) => {
@@ -38,25 +39,24 @@ export default function PhrasebookScreen() {
         .filter(Boolean)
         .join(' ')
         .toLowerCase();
-      return hay.includes(query);
+      return normalizeSearch(hay).includes(query);
     });
   }, [saved, query]);
   const hasSaved = saved.length > 0;
 
   if (!ready)
     return (
-      <SafeAreaView key={fontScale} style={styles.wrap}>
+      <SafeAreaView edges={['left', 'right', 'bottom']} key={fontScale} style={styles.wrap}>
         <Text style={styles.h1}>{t('common.loading')}</Text>
       </SafeAreaView>
     );
 
   return (
-    <SafeAreaView key={fontScale} style={styles.wrap}>
+    <SafeAreaView edges={['left', 'right', 'bottom']} key={fontScale} style={styles.wrap}>
       <FlatList
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <>
-            <Text style={styles.h1}>{t('phrasebook.title')}</Text>
             <Text style={styles.sub}>{t('phrasebook.sub')}</Text>
 
             {hasSaved && (

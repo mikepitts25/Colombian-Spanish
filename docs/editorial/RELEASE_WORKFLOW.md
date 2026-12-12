@@ -24,7 +24,7 @@ Example shape (illustrative; no real acceptance is established by this document)
 }
 ```
 
-The example fingerprint is deliberately not valid: copy a real current value after actual review. The checked-in ledger starts empty. This makes all 1,392 seed cards effective drafts, without claiming that nobody previously reviewed them.
+The example fingerprint is deliberately not valid: copy a real current value after actual review. The checked-in ledger starts empty. This makes all 1,412 seed cards effective drafts, without claiming that nobody previously reviewed them.
 
 ## Versions and changes
 
@@ -35,7 +35,7 @@ Audio files and grammar outside cards are not covered by this text fingerprint. 
 ## Filter and gate
 
 - `npm run content:release -- --output /absolute/path/pack.json` writes only currently reviewed deck cards and their review metadata, preserving IDs. Draft, needs-correction and stale cards are omitted; an empty accepted set fails rather than producing an apparently shippable empty pack.
-- `npm run release:preflight` checks the **entire currently bundled deck library**. It fails while any bundled card lacks current text acceptance. The current expected result is failure with 1,392 blocked cards.
+- `npm run release:preflight` checks the **entire currently bundled deck library**. It fails while any bundled card lacks current text acceptance. The current expected result is failure with 1,412 blocked cards. Once text clears, the production check also validates the project and checks each conversation recording against its transcript and audio digest. These integrity checks do not certify pronunciation, cue quality or usage rights.
 - The standard EAS `production` profile runs that check through `eas-build-post-install`. Development/preview builds retain the working library and do not claim release acceptance. CI validates ledger structure and exercises positive/negative fixtures, while ordinary project-generation/JS-bundle jobs do not certify release content.
 
 ### Christmas free-only subset inputs

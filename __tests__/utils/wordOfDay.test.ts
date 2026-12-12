@@ -107,3 +107,16 @@ test('daily word identity uses the current calendar when Date getters are stale'
     getter.mockRestore();
   }
 });
+
+it('keeps unsolicited daily suggestions suitable without changing deliberate study access', () => {
+  const unsuitable = makeDeck('slang', 'Slang', [
+    makeCard('a', { register: 'vulgar' }),
+    makeCard('b', { tags: ['flirty'] }),
+    makeCard('c', { flagged: true }),
+    makeCard('d', { reviewStatus: 'needs_native' }),
+  ]);
+  expect(pickWordOfDay([unsuitable])).toBeUndefined();
+  expect(pickWordOfDay([unsuitable, makeDeck('other', 'Food', [makeCard('safe')])])?.card.id).toBe(
+    'safe',
+  );
+});

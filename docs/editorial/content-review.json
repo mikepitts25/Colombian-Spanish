@@ -853,6 +853,90 @@
     },
     {
       "editorial": {
+        "deckId": "deck-slang",
+        "cardId": "0161",
+        "fingerprint": "39be37e2635ad40f2f5e874f3cfebcf5eb108d7b53587b37bdd83d95aa74f777",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 1,
+      "deckId": "deck-slang",
+      "deckName": "Jerga Colombiana",
+      "cardId": "0161",
+      "spanish": "chimba",
+      "english": "awesome / cool (can sound crude, avoid in formal settings)",
+      "example": "¡Qué chimba de concierto anoche! | What a great concert last night!",
+      "tags": [
+        "slang",
+        "Colombia",
+        "coloquial"
+      ],
+      "register": "vulgar",
+      "registerSource": "explicit",
+      "inferredRegion": "general",
+      "regions": [
+        "general"
+      ],
+      "regionSource": "legacy-inference",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/0161.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-slang",
+        "cardId": "0176",
+        "fingerprint": "134cd4637b2899607e005219225bc9dee972e4e698cc995eb7cdc64af0e5a374",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 1,
+      "deckId": "deck-slang",
+      "deckName": "Jerga Colombiana",
+      "cardId": "0176",
+      "spanish": "gonorrea",
+      "english": "a harsh insult / an intense situation (vulgar, avoid using it)",
+      "example": "Ese man es un gonorrea. | That guy is awful.",
+      "tags": [
+        "slang",
+        "Colombia",
+        "coloquial"
+      ],
+      "register": "vulgar",
+      "registerSource": "explicit",
+      "inferredRegion": "general",
+      "regions": [
+        "general"
+      ],
+      "regionSource": "legacy-inference",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/0176.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
         "deckId": "deck-expressions",
         "cardId": "1020",
         "fingerprint": "836bf69d6d364efd6f0930a27eeefeb55e11ae84cc81335db21ec49b55eb4319",
@@ -972,6 +1056,48 @@
       "reviewer": null,
       "audio": {
         "path": "assets/audio/pronunciation/1041.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-rolo",
+        "cardId": "1701",
+        "fingerprint": "41514b688650741a2f723077d44cc2ba757003e65f5b50c7e1aeef45e747c754",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 1,
+      "deckId": "deck-rolo",
+      "deckName": "Rolo Slang (Bogotá)",
+      "cardId": "1701",
+      "spanish": "marica",
+      "english": "dude (among close friends only, can be a homophobic slur)",
+      "example": "Marica, eso no se hace así. | Dude, that's not how it's done.",
+      "tags": [
+        "rolo",
+        "Bogotá",
+        "slang"
+      ],
+      "register": "vulgar",
+      "registerSource": "explicit",
+      "inferredRegion": "rolo",
+      "regions": [
+        "rolo"
+      ],
+      "regionSource": "legacy-inference",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/1701.mp3",
         "kind": "generated",
         "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
         "humanReviewed": null
@@ -1180,6 +1306,47 @@
       "reviewer": null,
       "audio": {
         "path": "assets/audio/pronunciation/pirop-004-alternatives-v1.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-piropos",
+        "cardId": "pirop-005",
+        "fingerprint": "29a5fc5fc6f4052ad9086787b21acaef180ca3c4a0cb93022f98375b43aa4f40",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 1,
+      "deckId": "deck-piropos",
+      "deckName": "Piropos & Compliments",
+      "cardId": "pirop-005",
+      "spanish": "Qué chimba eres",
+      "english": "You're awesome / amazing",
+      "example": "Qué chimba eres, siempre tan divertida. | You're awesome, always so fun.",
+      "tags": [
+        "compliments",
+        "slang"
+      ],
+      "register": "vulgar",
+      "registerSource": "explicit",
+      "inferredRegion": "general",
+      "regions": [
+        "general"
+      ],
+      "regionSource": "legacy-inference",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/pirop-005.mp3",
         "kind": "generated",
         "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
         "humanReviewed": null
@@ -7795,48 +7962,6 @@
     {
       "editorial": {
         "deckId": "deck-slang",
-        "cardId": "0161",
-        "fingerprint": "76183893e87defa3998c0e0b309f1c70ef8bfd6b957a0a43867d77e7b8a7d6b6",
-        "contentVersion": 1,
-        "status": "draft",
-        "stale": false,
-        "reviewer": null,
-        "reviewedAt": null,
-        "note": null
-      },
-      "priority": 2,
-      "deckId": "deck-slang",
-      "deckName": "Jerga Colombiana",
-      "cardId": "0161",
-      "spanish": "chimba",
-      "english": "awesome / cool",
-      "example": "¡Qué chimba de concierto anoche! | What a great concert last night!",
-      "tags": [
-        "slang",
-        "Colombia",
-        "coloquial"
-      ],
-      "register": "casual",
-      "registerSource": "inferred",
-      "inferredRegion": "general",
-      "regions": [
-        "general"
-      ],
-      "regionSource": "legacy-inference",
-      "regionVerification": "not-established",
-      "reviewStatus": "unreviewed",
-      "reviewedAt": null,
-      "reviewer": null,
-      "audio": {
-        "path": "assets/audio/pronunciation/0161.mp3",
-        "kind": "generated",
-        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
-        "humanReviewed": null
-      }
-    },
-    {
-      "editorial": {
-        "deckId": "deck-slang",
         "cardId": "0162",
         "fingerprint": "ea17ec66ae5095fad18ff9deb9384efb81987c74b063b70e58d5274d3f037c5a",
         "contentVersion": 1,
@@ -8417,48 +8542,6 @@
       "reviewer": null,
       "audio": {
         "path": "assets/audio/pronunciation/0175.mp3",
-        "kind": "generated",
-        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
-        "humanReviewed": null
-      }
-    },
-    {
-      "editorial": {
-        "deckId": "deck-slang",
-        "cardId": "0176",
-        "fingerprint": "84f27db84c0f8ff3a6b1aa1cfa3ea949b4bbe57cec0e1308c774aa8b575348f3",
-        "contentVersion": 1,
-        "status": "draft",
-        "stale": false,
-        "reviewer": null,
-        "reviewedAt": null,
-        "note": null
-      },
-      "priority": 2,
-      "deckId": "deck-slang",
-      "deckName": "Jerga Colombiana",
-      "cardId": "0176",
-      "spanish": "gonorrea",
-      "english": "jerk / intense",
-      "example": "Ese man es un gonorrea. | That guy is awful.",
-      "tags": [
-        "slang",
-        "Colombia",
-        "coloquial"
-      ],
-      "register": "casual",
-      "registerSource": "inferred",
-      "inferredRegion": "general",
-      "regions": [
-        "general"
-      ],
-      "regionSource": "legacy-inference",
-      "regionVerification": "not-established",
-      "reviewStatus": "unreviewed",
-      "reviewedAt": null,
-      "reviewer": null,
-      "audio": {
-        "path": "assets/audio/pronunciation/0176.mp3",
         "kind": "generated",
         "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
         "humanReviewed": null
@@ -26704,7 +26787,7 @@
       "editorial": {
         "deckId": "deck-conversation",
         "cardId": "1107",
-        "fingerprint": "fd2dab2431e798abbeec079767387d27434168cb9bda8a495c14f6120f733ac2",
+        "fingerprint": "cd1eafa9e79942fb9851dffff483ab01e8619ccca3d12aeb1eacfd9d706c62cc",
         "contentVersion": 1,
         "status": "draft",
         "stale": false,
@@ -26716,8 +26799,8 @@
       "deckId": "deck-conversation",
       "deckName": "Frases de Conversación",
       "cardId": "1107",
-      "spanish": "No way",
-      "english": "No puede ser / De ninguna manera",
+      "spanish": "¡No puede ser!",
+      "english": "No way! / It can’t be!",
       "example": "¿Ganaste la lotería? ¡No puede ser! | Did you win the lottery? It just can't be!",
       "tags": [
         "conversation",
@@ -28916,7 +28999,7 @@
       "editorial": {
         "deckId": "deck-conversation",
         "cardId": "1161",
-        "fingerprint": "73403b219262eeb7d0465c86b9f471504cc844363480557540a094aac90d1f87",
+        "fingerprint": "7b85426c124cc03d699545cf718e71b26252eed49a41e148bae22d01d83a4d44",
         "contentVersion": 1,
         "status": "draft",
         "stale": false,
@@ -28930,7 +29013,7 @@
       "cardId": "1161",
       "spanish": "¿Qué significa...?",
       "english": "What does ... mean?",
-      "example": "¿Qué significa 'chimba'? | What does 'chimba' mean?",
+      "example": "¿Qué significa 'tinto'? | What does 'tinto' mean?",
       "tags": [
         "conversation",
         "learning"
@@ -37682,7 +37765,7 @@
       "editorial": {
         "deckId": "deck-rolo",
         "cardId": "1700",
-        "fingerprint": "b309c13c23bb0eab3214dacf06212c9e63344f09fdb9b86c815052da78ba7799",
+        "fingerprint": "825d63cb3f19f9c35d4d6113aa097e86fd3b4f17f55e612c5c0b34aca36c678f",
         "contentVersion": 1,
         "status": "draft",
         "stale": false,
@@ -37696,7 +37779,7 @@
       "cardId": "1700",
       "spanish": "¿Quiubo?",
       "english": "What's up? (very Bogotá greeting)",
-      "example": "¡Quiubo, marica! ¿Cómo vamos? | What's up, dude? How are we doing?",
+      "example": "¡Quiubo! ¿Cómo vamos? | What's up? How are we doing?",
       "tags": [
         "rolo",
         "Bogotá",
@@ -37715,48 +37798,6 @@
       "reviewer": null,
       "audio": {
         "path": "assets/audio/pronunciation/1700.mp3",
-        "kind": "generated",
-        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
-        "humanReviewed": null
-      }
-    },
-    {
-      "editorial": {
-        "deckId": "deck-rolo",
-        "cardId": "1701",
-        "fingerprint": "47e3f8953512cdc2e84497cbae76902999d42b5d3372ff3f07897b4106fc6af3",
-        "contentVersion": 1,
-        "status": "draft",
-        "stale": false,
-        "reviewer": null,
-        "reviewedAt": null,
-        "note": null
-      },
-      "priority": 2,
-      "deckId": "deck-rolo",
-      "deckName": "Rolo Slang (Bogotá)",
-      "cardId": "1701",
-      "spanish": "marica",
-      "english": "dude / bro (very common in Bogotá, not necessarily offensive)",
-      "example": "Marica, eso no se hace así. | Dude, that's not how it's done.",
-      "tags": [
-        "rolo",
-        "Bogotá",
-        "slang"
-      ],
-      "register": "casual",
-      "registerSource": "inferred",
-      "inferredRegion": "rolo",
-      "regions": [
-        "rolo"
-      ],
-      "regionSource": "legacy-inference",
-      "regionVerification": "not-established",
-      "reviewStatus": "unreviewed",
-      "reviewedAt": null,
-      "reviewer": null,
-      "audio": {
-        "path": "assets/audio/pronunciation/1701.mp3",
         "kind": "generated",
         "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
         "humanReviewed": null
@@ -45660,6 +45701,866 @@
     },
     {
       "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-001",
+        "fingerprint": "4afcd030fdb8717d15dadde8dd03151b4492b6140f06b222c301b7b6aa5377f3",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-001",
+      "spanish": "sumercé",
+      "english": "you (warm, respectful form of address, also heard outside Boyacá)",
+      "example": "¿Cómo amaneció sumercé? | How are you this morning?",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "address"
+      ],
+      "register": null,
+      "registerSource": "unspecified",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-001.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-002",
+        "fingerprint": "f081fe8cadeb6d2a8b16892c3200d6145e168735652506809cd84794faa005b3",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-002",
+      "spanish": "un perico",
+      "english": "a small coffee with milk at a café",
+      "example": "¿Me regala un perico, por favor? | Could I have a small coffee with milk, please?",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "café"
+      ],
+      "register": null,
+      "registerSource": "unspecified",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-002.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-003",
+        "fingerprint": "9ea0968b8e4f44dee8e5f9538b2a0da9d7d639c0615727d54242f9d62a9a0c48",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-003",
+      "spanish": "una mincha",
+      "english": "a tiny bit (traditional, informal)",
+      "example": "Solo una mincha de azúcar, gracias. | Just a tiny bit of sugar, thanks.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "quantity"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-003.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-004",
+        "fingerprint": "28f56b9fcffa87a39de4ce6b8d224d7ac480e3d09d985d5c5837b39bd125dcd2",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-004",
+      "spanish": "achicopalarse",
+      "english": "to lose heart or get discouraged",
+      "example": "No se vaya a achicopalar por un error. | Don’t let one mistake get you down.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "emotions"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-004.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-005",
+        "fingerprint": "c97053b511e5a53b31d298cc10ad879ec11ee9ec947c4f39562c1f73c7e4c8c1",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-005",
+      "spanish": "un arepazo",
+      "english": "a lucky break in this context",
+      "example": "Alcancé el último bus de puro arepazo. | I caught the last bus by sheer luck.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "luck"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-005.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-006",
+        "fingerprint": "91ae8516a9909c9b4c58ad2c1ae98a53fdd34e19a66a49293a9724b414d48ad9",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-006",
+      "spanish": "arruncharse",
+      "english": "to curl up or snuggle up",
+      "example": "Con este frío dan ganas de arruncharse. | This cold makes you want to snuggle up.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "weather"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-006.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-007",
+        "fingerprint": "89f3128ce4f11cafb30429ffd970e19bfbf9f8fc7e534eb3170a58a268466325",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-007",
+      "spanish": "estar bejuco",
+      "english": "to be in a bad mood (informal, about a man here)",
+      "example": "Mi hermano está bejuco porque se canceló el paseo. | My brother is grumpy because the trip was canceled.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "emotions"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-007.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-008",
+        "fingerprint": "7745a376a58c50cdd9ee4ca1151f1450152a3e492bc9a8209b046035ff0ffc3a",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-008",
+      "spanish": "un berrusco",
+      "english": "a fit of temper (traditional, informal)",
+      "example": "Al niño le dio un berrusco y se fue al patio. | The boy had a tantrum and went out to the yard.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "emotions"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-008.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-009",
+        "fingerprint": "46d312aeb010e2ac0a2152b8ed2b326660f514e0a26bde730425424b1687a592",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-009",
+      "spanish": "¡Qué chusco!",
+      "english": "How charming! (about something attractive here)",
+      "example": "¡Qué chusco ese balcón lleno de flores! | How charming that balcony full of flowers is!",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "admiration"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-009.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-010",
+        "fingerprint": "7ef4a94a07c1bbf416787c43319ae90f9e36160ca3400bad7bb9af33a1e944e4",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-010",
+      "spanish": "distinguir a alguien",
+      "english": "to know someone personally in this context",
+      "example": "¿Sumercé distingue a la señora del puesto? | Do you know the lady at the stall?",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "people"
+      ],
+      "register": null,
+      "registerSource": "unspecified",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-010.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-011",
+        "fingerprint": "cc2de4ae085667bd5046c66558ae75f570d807d61e729f906eef456197ffdf02",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-011",
+      "spanish": "escapito",
+      "english": "almost (traditional rural usage)",
+      "example": "Escapito se me cae la canasta. | I nearly dropped the basket.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "rural"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-011.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-012",
+        "fingerprint": "d7e99426851c27f9c930522db1fc929a4ba7ee46f56baba1e70ca71f203391c4",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-012",
+      "spanish": "la fama",
+      "english": "the butcher’s shop in this regional usage",
+      "example": "Pasé por la fama a comprar carne. | I stopped by the butcher’s to buy meat.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "shopping"
+      ],
+      "register": null,
+      "registerSource": "unspecified",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-012.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-013",
+        "fingerprint": "feaec43e6bf2712a5f2d5ed3dda75d2c8adf01e9d46c7bf2108c97d4c8628a65",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-013",
+      "spanish": "hacer roña",
+      "english": "to drag your feet on purpose",
+      "example": "Deje de hacer roña que se nos hace tarde. | Stop dragging your feet or we’ll be late.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "time"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-013.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-014",
+        "fingerprint": "6bd4050f60748d3e2aa4833409c4d2d0e40e6f5ba0e374f85bb6182bd2021d4a",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-014",
+      "spanish": "a lo que dé el tejo",
+      "english": "all out, with everything you’ve got",
+      "example": "Vamos a bailar a lo que dé el tejo. | We’re going to give it our all on the dance floor.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "celebration"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-014.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-015",
+        "fingerprint": "8e9d2d766ef5a7380f8db5827ebf9cc7c3efda10bfc6eed5902cf18fcaf0775f",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-015",
+      "spanish": "¡Amenito!",
+      "english": "That’s right! (traditional expression of agreement)",
+      "example": "¿Entonces nos vemos el domingo? ¡Amenito! | So we’ll meet on Sunday? That’s right!",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "agreement"
+      ],
+      "register": "casual",
+      "registerSource": "explicit",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-015.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-016",
+        "fingerprint": "cf9d22badf690705a8a0532a0aa98315b7faf2dd703f48e1227f3287cccd2ec6",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-016",
+      "spanish": "una changua",
+      "english": "a milk and egg soup often served for breakfast",
+      "example": "En Tunja desayunamos una changua bien caliente. | In Tunja we had piping hot milk and egg soup for breakfast.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "food"
+      ],
+      "register": null,
+      "registerSource": "unspecified",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-016.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-017",
+        "fingerprint": "0057b3a01e4f42c85d90790a9d922b6d4f5eaeba33439040e9f11b8122cd8f49",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-017",
+      "spanish": "el cuchuco",
+      "english": "a hearty grain soup from the Colombian highlands",
+      "example": "Hoy el cuchuco es de trigo. | Today the soup is made with wheat.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "food"
+      ],
+      "register": null,
+      "registerSource": "unspecified",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-017.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-018",
+        "fingerprint": "f16275b1cbfb9745a71ed51a45943cfa612938e965991ab3952bdb8abfb6878d",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-018",
+      "spanish": "cuajada con melado",
+      "english": "fresh curds with cane sugar syrup",
+      "example": "De postre pedimos cuajada con melado. | For dessert we ordered fresh curds with cane syrup.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "food"
+      ],
+      "register": null,
+      "registerSource": "unspecified",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-018.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-019",
+        "fingerprint": "f0fc38df7a0173d41ed1cf025afcbf0e0c93b7616041296f183535ffab7cbd3c",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-019",
+      "spanish": "un riche",
+      "english": "a small potato in this regional usage",
+      "example": "Quedó un riche en el fondo del costal. | There was one small potato left at the bottom of the sack.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "market"
+      ],
+      "register": null,
+      "registerSource": "unspecified",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-019.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
+        "deckId": "deck-boyacense",
+        "cardId": "boy-020",
+        "fingerprint": "f58c02c955683bec2b9e5785505db1c6264d6cb72b2e9e826af19c1e6b68c8f3",
+        "contentVersion": 1,
+        "status": "draft",
+        "stale": false,
+        "reviewer": null,
+        "reviewedAt": null,
+        "note": null
+      },
+      "priority": 2,
+      "deckId": "deck-boyacense",
+      "deckName": "Boyacá · Expressions and local life",
+      "cardId": "boy-020",
+      "spanish": "el amero",
+      "english": "the husk around an ear of corn",
+      "example": "Quítele el amero a la mazorca. | Take the husk off the ear of corn.",
+      "tags": [
+        "boyacense",
+        "Boyacá",
+        "Tunja",
+        "market"
+      ],
+      "register": null,
+      "registerSource": "unspecified",
+      "inferredRegion": null,
+      "regions": [
+        "boyacense"
+      ],
+      "regionSource": "explicit",
+      "regionVerification": "not-established",
+      "reviewStatus": "unreviewed",
+      "reviewedAt": null,
+      "reviewer": null,
+      "audio": {
+        "path": "assets/audio/pronunciation/boy-020.mp3",
+        "kind": "generated",
+        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
+        "humanReviewed": null
+      }
+    },
+    {
+      "editorial": {
         "deckId": "deck-costeno",
         "cardId": "cost-001",
         "fingerprint": "0054c5c4991034438a22c2aa65ef1a02e9d389581f35f3401e048a962c7df266",
@@ -49758,47 +50659,6 @@
       "reviewer": null,
       "audio": {
         "path": "assets/audio/pronunciation/pirop-001.mp3",
-        "kind": "generated",
-        "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
-        "humanReviewed": null
-      }
-    },
-    {
-      "editorial": {
-        "deckId": "deck-piropos",
-        "cardId": "pirop-005",
-        "fingerprint": "6fc09c8b8d72a3b31ac9a3f43e3075fd5158b7e082ca11cb6d9e289032f5c080",
-        "contentVersion": 1,
-        "status": "draft",
-        "stale": false,
-        "reviewer": null,
-        "reviewedAt": null,
-        "note": null
-      },
-      "priority": 2,
-      "deckId": "deck-piropos",
-      "deckName": "Piropos & Compliments",
-      "cardId": "pirop-005",
-      "spanish": "Qué chimba eres",
-      "english": "You're awesome / amazing",
-      "example": "Qué chimba eres, siempre tan divertida. | You're awesome, always so fun.",
-      "tags": [
-        "compliments",
-        "slang"
-      ],
-      "register": "casual",
-      "registerSource": "explicit",
-      "inferredRegion": "general",
-      "regions": [
-        "general"
-      ],
-      "regionSource": "legacy-inference",
-      "regionVerification": "not-established",
-      "reviewStatus": "unreviewed",
-      "reviewedAt": null,
-      "reviewer": null,
-      "audio": {
-        "path": "assets/audio/pronunciation/pirop-005.mp3",
         "kind": "generated",
         "provenance": "scripts/generate-elevenlabs-audio.js; ElevenLabs generated pronunciation library",
         "humanReviewed": null
@@ -56237,7 +57097,7 @@
       "editorial": {
         "deckId": "deck-valluno",
         "cardId": "val-009",
-        "fingerprint": "7b3d585d960d1f1d3102a40823ac694b7ee31f8e39e8d2817d5ae3b9ad1fedad",
+        "fingerprint": "9443002f85a03b7279be7f8e710c5573f51a4b807036757fcc9608d0f9f3732f",
         "contentVersion": 1,
         "status": "draft",
         "stale": false,
@@ -56249,7 +57109,7 @@
       "deckId": "deck-valluno",
       "deckName": "Valluno Slang (Cali)",
       "cardId": "val-009",
-      "spanish": " hacer la vuelta",
+      "spanish": "hacer la vuelta",
       "english": "to hang out",
       "example": "Vamos a hacer la vuelta en el parque. | Let's hang out at the park.",
       "tags": [

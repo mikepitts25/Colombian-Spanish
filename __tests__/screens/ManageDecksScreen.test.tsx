@@ -67,9 +67,9 @@ test('keeps one rename and its draft across pending writes and live font changes
   const rename = jest.fn(() => pending);
   mockUseDeck.mockReturnValue({ ...mockUseDeck(), decks: [oneDeck], renameDeck: rename });
   const ui = render(<ManageDecksScreen />);
-  fireEvent.press(ui.getByRole('button', { name: 'Acciones del deck Prueba' }));
+  fireEvent.press(ui.getByRole('button', { name: 'Acciones del mazo Prueba' }));
   fireEvent.press(ui.getByText('Renombrar'));
-  fireEvent.changeText(ui.getByPlaceholderText('Nombre del deck'), 'Nombre nuevo');
+  fireEvent.changeText(ui.getByPlaceholderText('Nombre del mazo'), 'Nombre nuevo');
   fireEvent.press(ui.getByText('Guardar'));
   fireEvent.press(ui.getByText('Guardar'));
   expect(rename).toHaveBeenCalledTimes(1);
@@ -100,10 +100,10 @@ test('retains rejected rename text for exact retry and preserves the list query'
     );
   mockUseDeck.mockReturnValue({ ...mockUseDeck(), decks: [oneDeck], renameDeck: rename });
   const ui = render(<ManageDecksScreen />);
-  fireEvent.changeText(ui.getByPlaceholderText('Buscar decks...'), 'Prueba');
-  fireEvent.press(ui.getByRole('button', { name: 'Acciones del deck Prueba' }));
+  fireEvent.changeText(ui.getByPlaceholderText('Buscar mazos...'), 'Prueba');
+  fireEvent.press(ui.getByRole('button', { name: 'Acciones del mazo Prueba' }));
   fireEvent.press(ui.getByText('Renombrar'));
-  fireEvent.changeText(ui.getByPlaceholderText('Nombre del deck'), 'Nombre nuevo');
+  fireEvent.changeText(ui.getByPlaceholderText('Nombre del mazo'), 'Nombre nuevo');
   fireEvent.press(ui.getByText('Guardar'));
   expect(rename).toHaveBeenCalledTimes(1);
   await act(async () => rejectFirst(new Error('disk full')));
@@ -126,7 +126,7 @@ test('retains rejected rename text for exact retry and preserves the list query'
 });
 
 test.each([
-  ['Eliminar deck', 'deleteDeck'],
+  ['Eliminar mazo', 'deleteDeck'],
   ['Reiniciar progreso', 'resetDeckProgress'],
 ])(
   'handles failed confirmed %s and ignores duplicate confirmation callbacks',
@@ -134,7 +134,7 @@ test.each([
     const operation = jest.fn().mockRejectedValue(new Error('disk full'));
     mockUseDeck.mockReturnValue({ ...mockUseDeck(), decks: [oneDeck], [method]: operation });
     const ui = render(<ManageDecksScreen />);
-    fireEvent.press(ui.getByRole('button', { name: 'Acciones del deck Prueba' }));
+    fireEvent.press(ui.getByRole('button', { name: 'Acciones del mazo Prueba' }));
     fireEvent.press(ui.getByText(label));
     const buttons = (Alert.alert as jest.Mock).mock.calls.at(-1)![2];
     const confirm = buttons.find((button: any) => button.style === 'destructive').onPress;
@@ -143,10 +143,10 @@ test.each([
     });
     expect(operation).toHaveBeenCalledTimes(1);
     await ui.findByText(
-      'No se pudo confirmar el cambio. Revisa el deck antes de intentarlo otra vez.',
+      'No se pudo confirmar el cambio. Revisa el mazo antes de intentarlo otra vez.',
     );
     expect(
-      ui.getByRole('button', { name: 'Seleccionar deck Prueba', disabled: false }),
+      ui.getByRole('button', { name: 'Seleccionar mazo Prueba', disabled: false }),
     ).toBeTruthy();
   },
 );
@@ -155,9 +155,9 @@ test('Android Rename retains an unsaved name within the keyboard-reduced dialog'
   jest.replaceProperty(Platform, 'OS', 'android');
   mockUseDeck.mockReturnValue({ ...mockUseDeck(), decks: [oneDeck] });
   const ui = render(<ManageDecksScreen />);
-  fireEvent.press(ui.getByRole('button', { name: 'Acciones del deck Prueba' }));
+  fireEvent.press(ui.getByRole('button', { name: 'Acciones del mazo Prueba' }));
   fireEvent.press(ui.getByText('Renombrar'));
-  fireEvent.changeText(ui.getByPlaceholderText('Nombre del deck'), 'Prueba q');
+  fireEvent.changeText(ui.getByPlaceholderText('Nombre del mazo'), 'Prueba q');
   const avoiding = ui.UNSAFE_getByType(KeyboardAvoidingView);
   const viewport = avoiding.findAllByType(View)[0];
   await act(async () => {
@@ -182,16 +182,16 @@ test('selects a deck explicitly and expands actions for only the named deck', ()
     activeDeckId: 'd2',
   });
   const ui = render(<ManageDecksScreen />);
-  expect(ui.getByRole('button', { name: 'Deck seleccionado Viajes', selected: true })).toBeTruthy();
+  expect(ui.getByRole('button', { name: 'Mazo seleccionado Viajes', selected: true })).toBeTruthy();
   expect(ui.queryByText('Reiniciar progreso')).toBeNull();
 
-  fireEvent.press(ui.getByRole('button', { name: 'Seleccionar deck Prueba' }));
+  fireEvent.press(ui.getByRole('button', { name: 'Seleccionar mazo Prueba' }));
   expect(mockUseDeck().setActiveDeckId).toHaveBeenCalledWith('d1');
-  fireEvent.press(ui.getByRole('button', { name: 'Acciones del deck Prueba', expanded: false }));
-  expect(ui.getByRole('button', { name: 'Acciones del deck Prueba', expanded: true })).toBeTruthy();
+  fireEvent.press(ui.getByRole('button', { name: 'Acciones del mazo Prueba', expanded: false }));
+  expect(ui.getByRole('button', { name: 'Acciones del mazo Prueba', expanded: true })).toBeTruthy();
   expect(ui.getByRole('button', { name: 'Reiniciar progreso: Prueba' })).toBeTruthy();
   expect(ui.queryByRole('button', { name: 'Reiniciar progreso: Viajes' })).toBeNull();
-  fireEvent.press(ui.getByRole('button', { name: 'Acciones del deck Viajes' }));
+  fireEvent.press(ui.getByRole('button', { name: 'Acciones del mazo Viajes' }));
   expect(ui.queryByRole('button', { name: 'Reiniciar progreso: Prueba' })).toBeNull();
   expect(ui.getByRole('button', { name: 'Reiniciar progreso: Viajes' })).toBeTruthy();
 });

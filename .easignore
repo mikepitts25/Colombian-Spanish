@@ -51,3 +51,6 @@ __pycache__/
 /docs/pilot/
 /docs/privacy/
 /docs/product/
+
+# Self-contained offline listening packets embed the full audio catalogue.
+/docs/editorial/*-listening-review.html

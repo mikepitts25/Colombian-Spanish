@@ -1,6 +1,6 @@
 # Explicit region metadata
 
-Cards may declare `regions: ['general', 'rolo']` (nonempty, unique members of `general`, `paisa`, `rolo`, `costeno`, `valluno`, `llanero`). `general` indicates shared/general content; add a specific membership only when editorial evidence supports it. Arrays allow multiple regions without forcing a phrase into one exclusive bucket. `all` is a UI filter, never stored metadata.
+Cards may declare `regions: ['general', 'rolo']` (nonempty, unique members of `general`, `paisa`, `rolo`, `costeno`, `valluno`, `llanero`, `boyacense`). `general` indicates shared/general content; add a specific membership only when editorial evidence supports it. Arrays allow multiple regions without forcing a phrase into one exclusive bucket. `all` is a UI filter, never stored metadata.
 
 Explicit membership overrides deck-name/tag inference. Missing metadata retains legacy inference without rewriting old backups. Invalid runtime values fall back defensively; authored data and backup imports reject invalid arrays. Seed merging preserves stored explicit membership, and backups preserve the field. Quiz uses all localized region labels; Study/Quiz filters match any declared membership.
 

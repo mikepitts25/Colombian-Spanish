@@ -1,3 +1,4 @@
+import { dialogueAudio } from '../data/dialogueAudio';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { pronunciationAudio, pronunciationAudioText } from '../data/audioManifest';
@@ -64,7 +65,18 @@ function fallback(
   return { source: 'device', loop: false };
 }
 const cancelled = (): PlaybackResult => ({ source: 'cancelled', loop: false });
-export async function speakCard(
+export async function speakDialogue(id: string, rate?: number) {
+  const source = dialogueAudio[id];
+  if (!source) throw new Error('Missing dialogue clip');
+  return playPronunciation({ id, front: '' }, { rate, requireBundled: true }, source);
+}
+export function speakCard(
+  card: PronunciationCard,
+  options?: Parameters<typeof playPronunciation>[1],
+) {
+  return playPronunciation(card, options);
+}
+async function playPronunciation(
   card: PronunciationCard,
   options: {
     rate?: number;
@@ -72,6 +84,7 @@ export async function speakCard(
     requireBundled?: boolean;
     onPlaybackEnd?: (error?: Error) => void;
   } = {},
+  recording?: number,
 ): Promise<PlaybackResult> {
   const { id, front } = card;
   const { rate: override, loop = false, requireBundled = false, onPlaybackEnd } = options;
@@ -97,9 +110,10 @@ export async function speakCard(
   // Legacy recordings contain literal slash notation. Use them only after they
   // have been regenerated with a matching expanded transcript.
   const source =
-    spokenText === front || pronunciationAudioText[id] === spokenText
+    recording ??
+    (spokenText === front || pronunciationAudioText[id] === spokenText
       ? pronunciationAudio[id]
-      : undefined;
+      : undefined);
   if (source) {
     try {
       const player = createAudioPlayer(source);

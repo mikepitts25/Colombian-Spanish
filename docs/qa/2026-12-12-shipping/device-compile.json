@@ -1,0 +1,19 @@
+{
+  "build": "Unsigned local preview · Release · iphoneos · arm64",
+  "date": "2026-12-12",
+  "appId": "com.mikepitts.colombianspanish",
+  "minOS": "16.4",
+  "sdk": "iphoneos27.2",
+  "microphoneUsageDescription": false,
+  "executableSha256": "6c57d355d4617f278ec3c9ef2d8197b9d88a24d9da14a08ff49cc149fec4ab59",
+  "jsBundleSha256": "d4942248d654d42e6c2bcbc2155bdaff01a7be714fffd2a1c54c786d3d2bde9b",
+  "inputFilesCompared": 199,
+  "sourceSha256": "a61693680317c63ffd5231ad63b87574938507cee1ff575356ae7aefad38a6fc",
+  "dependencyVersionsAndIntegrityMatch": true,
+  "recordingsCompared": 1428,
+  "unreferencedRecordingsExcluded": 60,
+  "illustrationsCompared": 3,
+  "mediaSha256": "8d0fa6e42e832fe52ef8a6fa25f523fdeaf17f20769c9de67163011c9226c965",
+  "installedOnDevice": false,
+  "uploaded": false
+}

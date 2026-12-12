@@ -188,7 +188,7 @@ test('emits and verifies the actual proposed inventory with isolated synthetic r
     expect(first.cards.some(({ cardId }) => cardId === '1148')).toBe(true);
     run(['--emit-subset', output], root);
     run(['--check-subset', output], root);
-    expect(() => run(['--check'], root)).toThrow(/1331 cards/);
+    expect(() => run(['--check'], root)).toThrow(/1351 cards/);
 
     writeJson('generated/manifest.json', { ...first, cards: [] });
     expect(() => run(['--check-subset', output], root)).toThrow(/does not match/i);

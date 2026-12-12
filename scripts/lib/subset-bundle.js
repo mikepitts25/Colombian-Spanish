@@ -7,6 +7,9 @@ const { isSubsetBuild } = require('./subset-build-profile');
 
 const generatedParent = '.expo/christmas-subset';
 const replacements = {
+  'src/data/practiceArt.ts': 'practice-art.js',
+  'src/data/dialogueAudio.ts': 'dialogue-audio.js',
+  'src/exercises/dialoguePacks.json': 'dialogues.json',
   'src/data/decks/index.ts': 'decks.js',
   'src/data/catalogueScope.ts': 'catalogue-scope.js',
   'src/data/audioManifest.ts': 'audio.js',
@@ -83,6 +86,9 @@ function prepareSubsetBundle(root) {
     })),
   };
   const files = {
+    'practice-art.js': exportValue('marketArt', null) + exportValue('invitationArt', null),
+    'dialogue-audio.js': exportValue('dialogueAudio', {}),
+    'dialogues.json': '[]\n',
     'manifest.json': json(manifest) + '\n',
     'decks.js': exportValue('ALL_DECKS', manifest.decks),
     'catalogue-scope.js': exportValue('RELEASE_CATALOGUE', { stockCardIds, stockDeckIds }),
@@ -138,7 +144,9 @@ function configureSubsetMetro(config, root, env = process.env) {
       for (const file of resolved.filePaths) {
         const relative = path.relative(project, file).split(path.sep).join('/');
         const guarded =
-          relative.startsWith('assets/audio/pronunciation/') || relative.startsWith('assets/cafe/');
+          relative.startsWith('assets/practice/') ||
+          relative.startsWith('assets/audio/') ||
+          relative.startsWith('assets/cafe/');
         if (guarded && !allowedAssets.has(relative)) {
           throw new Error(`Unapproved asset cannot enter the Christmas bundle: ${relative}`);
         }

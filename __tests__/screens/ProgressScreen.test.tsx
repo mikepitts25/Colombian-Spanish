@@ -1,10 +1,11 @@
 import { renderWithTheme } from '../../testFixtures/renderWithTheme';
 import React from 'react';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import { act, render, fireEvent, waitFor } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import ProgressScreen from '../../src/screens/ProgressScreen';
 import { appendLearningEvent, LearningEvent } from '../../src/storage/learningEvents';
 
+let mockConversations = false;
 const mockNavigate = jest.fn();
 const mockReload = jest.fn().mockResolvedValue(undefined);
 jest.mock('@react-navigation/native', () => ({
@@ -17,24 +18,48 @@ jest.mock('../../src/hooks/useDeck', () => ({
   useDeck: () => ({
     ready: true,
     reload: mockReload,
-    decks: [
-      {
-        id: 'deck-greetings',
-        name: 'Test',
-        cards: [
-          { id: 'legacy', front: 'hola', back: 'hello', reps: 4, interval: 21, ease: 2.5, due: 1 },
-          { id: 'fresh', front: 'adiós', back: 'goodbye', reps: 0, interval: 0, ease: 2.5, due: 1 },
+    decks: mockConversations
+      ? require('../../src/data/decks').ALL_DECKS
+      : [
+          {
+            id: 'deck-greetings',
+            name: 'Test',
+            cards: [
+              {
+                id: 'legacy',
+                front: 'hola',
+                back: 'hello',
+                reps: 4,
+                interval: 21,
+                ease: 2.5,
+                due: 1,
+              },
+              {
+                id: 'fresh',
+                front: 'adiós',
+                back: 'goodbye',
+                reps: 0,
+                interval: 0,
+                ease: 2.5,
+                due: 1,
+              },
+            ],
+          },
         ],
-      },
-    ],
   }),
 }));
 jest.mock('../../src/context/LanguageContext', () => {
   const { translate } = jest.requireActual('../../src/i18n/translations');
-  return { useLanguage: () => ({ t: (key: any, values: any) => translate('en', key, values) }) };
+  return {
+    useLanguage: () => ({
+      language: 'en',
+      t: (key: any, values: any) => translate('en', key, values),
+    }),
+  };
 });
 
 beforeEach(async () => {
+  mockConversations = false;
   mockNavigate.mockClear();
   mockReload.mockClear();
   await AsyncStorage.clear();
@@ -252,4 +277,62 @@ it('repaints evidence labels without changing counters or observations', async (
   expect(await AsyncStorage.getItem('SRS_LEARNING_EVENTS_V1')).toBe(before);
   ui.applyTheme({ themeId: 'classic', appearanceMode: 'dark' });
   expect(label).toHaveStyle({ color: '#cbd5e1' });
+});
+it('offers a previous-day memory check only for an accessible card and hides the solution', async () => {
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  yesterday.setHours(12, 0, 0, 0);
+  await appendLearningEvent(
+    observation('previous-day', { deckId: 'deck-greetings', occurredAt: yesterday.getTime() }),
+  );
+  await appendLearningEvent(
+    observation('inaccessible', {
+      deckId: 'other',
+      cardId: 'unavailable',
+      occurredAt: yesterday.getTime() + 1,
+    }),
+  );
+  const ui = render(<ProgressScreen />);
+  const reveal = await ui.findByText('Reveal answer');
+  expect(ui.getByText('hello')).toBeTruthy();
+  expect(ui.queryByText('hola')).toBeNull();
+  fireEvent.press(reveal);
+  expect(ui.getByText('hola')).toBeTruthy();
+  fireEvent.press(ui.getByText('Hide answer'));
+  expect(ui.queryByText('hola')).toBeNull();
+});
+
+it('replays the meaning of the actual dialogue turn from yesterday and respects access loss', async () => {
+  const past = new Date();
+  past.setDate(past.getDate() - 1);
+  past.setHours(12, 0, 0, 0);
+  const event = observation('typed', {
+    deckId: 'deck-boyacense',
+    cardId: 'boy-003',
+    modality: 'recall',
+    exercise: { id: 'dialogue:tunja:2', contentVersion: 1, kind: 'typed-recall' },
+    occurredAt: past.getTime(),
+  });
+  await appendLearningEvent(event);
+  await appendLearningEvent({
+    ...event,
+    id: 'greeting',
+    cardId: '0010',
+    deckId: 'deck-greetings',
+    occurredAt: Date.now(),
+    exercise: { ...event.exercise!, id: 'dialogue:tunja:0' },
+  });
+  mockConversations = true;
+  const ui = render(<ProgressScreen />);
+  await ui.findByText('You practiced written replies in a conversation.');
+  expect(ui.getByText('Ask for just a tiny bit of sugar.')).toBeTruthy();
+  expect(ui.queryByText('Solo una mincha')).toBeNull();
+  fireEvent.press(ui.getByText('Reveal answer'));
+  expect(ui.getByText('Solo una mincha')).toBeTruthy();
+  mockConversations = false;
+  await act(async () => {
+    ui.rerender(<ProgressScreen />);
+  });
+  expect(ui.queryByText('Solo una mincha')).toBeNull();
+  expect(ui.queryByText('You practiced written replies in a conversation.')).toBeNull();
 });

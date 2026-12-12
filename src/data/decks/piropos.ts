@@ -60,11 +60,11 @@ export const PiroposDeck: Deck = {
     },
     {
       id: 'pirop-005',
+      register: 'vulgar',
       front: `Qué chimba eres`,
       back: `You're awesome / amazing`,
       example: `Qué chimba eres, siempre tan divertida. | You're awesome, always so fun.`,
       tags: ['compliments', 'slang'],
-      register: 'casual',
       createdAt: 1754759195954,
       due: 1754759195954,
       reps: 0,

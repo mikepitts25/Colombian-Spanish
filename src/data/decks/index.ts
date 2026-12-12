@@ -4,6 +4,7 @@ import { Deck } from '../../types';
 import { ActionsDeck } from './actions';
 import { AccommodationPhrasesDeck } from './accommodation_phrases';
 import { CoreVerbsDeck } from './core_verbs';
+import { BoyacenseDeck } from './boyacense';
 import { BodyDeck } from './body';
 import { BusinessDeck } from './business';
 import { ClothingDeck } from './clothing';
@@ -54,6 +55,7 @@ export {
   AccommodationPhrasesDeck,
   CoreVerbsDeck,
   BodyDeck,
+  BoyacenseDeck,
   BusinessDeck,
   ClothingDeck,
   ColombianFoodDeck,
@@ -104,6 +106,7 @@ export const ALL_DECKS: Deck[] = [
   ActionsDeck,
   AccommodationPhrasesDeck,
   BodyDeck,
+  BoyacenseDeck,
   BusinessDeck,
   ClothingDeck,
   ColombianFoodDeck,

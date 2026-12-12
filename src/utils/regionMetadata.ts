@@ -1,6 +1,14 @@
 import type { CardRegion } from '../types';
 
-export const CARD_REGIONS = ['general', 'paisa', 'rolo', 'costeno', 'valluno', 'llanero'] as const;
+export const CARD_REGIONS = [
+  'general',
+  'paisa',
+  'rolo',
+  'costeno',
+  'valluno',
+  'llanero',
+  'boyacense',
+] as const;
 
 export function isValidCardRegions(value: unknown): value is CardRegion[] {
   return (

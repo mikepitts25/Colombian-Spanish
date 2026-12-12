@@ -1,0 +1,210 @@
+[
+  {
+    "id": "driver",
+    "en": "The wrong turn",
+    "es": "Un giro equivocado",
+    "repair": "Perdón, no le entendí. ¿Me dice otra vez para qué lado giro?",
+    "repairEn": "Sorry, I didn’t understand. Could you tell me again which way to turn?",
+    "turns": [
+      {
+        "cardId": "phrase-022",
+        "en": "The square is on the right. Tell the driver where to turn.",
+        "es": "La plaza queda a mano derecha. Dale la indicación al conductor.",
+        "translation": "Do I go straight or turn here? Which way is the square?",
+        "answers": [
+          "Gire a la derecha",
+          "A la derecha",
+          "A la derecha, por favor",
+          "Gire a la derecha, por favor",
+          "Por la derecha"
+        ],
+        "line": "¿Sigo derecho o giro aquí? ¿Para qué lado queda la plaza?"
+      },
+      {
+        "cardId": "phrase-022",
+        "en": "Correct the misunderstanding. Start with “No”.",
+        "es": "Corrige el malentendido. Empieza con «No».",
+        "translation": "To the left, then?",
+        "answers": [
+          "No, a la derecha",
+          "No, gire a la derecha",
+          "No, a la derecha, por favor",
+          "No, a mano derecha",
+          "No, es a la derecha"
+        ],
+        "line": "¿A la izquierda, entonces?"
+      },
+      {
+        "cardId": "phrase-008",
+        "en": "Thank the driver.",
+        "es": "Dale las gracias al conductor.",
+        "translation": "We’re at the square. You can get out here.",
+        "answers": ["Gracias", "Muchas gracias", "Mil gracias", "Gracias, muy amable"],
+        "line": "Ya llegamos a la plaza. Aquí puede bajar."
+      }
+    ]
+  },
+  {
+    "id": "lunch",
+    "en": "When lunch sells out",
+    "es": "Se acabó el pollo",
+    "repair": "Disculpe, no le escuché bien. ¿Me repite el pedido?",
+    "repairEn": "Sorry, I didn’t hear you clearly. Could you repeat your order?",
+    "turns": [
+      {
+        "cardId": "rest-002",
+        "en": "Ask the server for a recommendation.",
+        "es": "Pide una sugerencia.",
+        "translation": "Good afternoon. We’ve run out of chicken. What can I get you?",
+        "answers": [
+          "¿Qué recomienda?",
+          "¿Qué me recomienda?",
+          "¿Qué me recomienda usted?",
+          "¿Qué recomienda usted?"
+        ],
+        "line": "Buenas tardes. Se nos acabó el pollo. ¿Qué le traigo?"
+      },
+      {
+        "cardId": "rest-007",
+        "en": "Order the daily special.",
+        "es": "Pide el almuerzo del día.",
+        "translation": "I recommend the daily special. It comes with soup, fish and juice.",
+        "answers": [
+          "Para mí, el menú del día",
+          "El menú del día, por favor",
+          "Quiero el menú del día",
+          "Me regala el menú del día",
+          "El menú del día",
+          "Para mí el menú del día, por favor"
+        ],
+        "line": "Le recomiendo el menú del día. Trae sopa, pescado y jugo."
+      },
+      {
+        "cardId": "rest-022",
+        "en": "Lunch is over. Ask for the bill politely.",
+        "es": "Ya terminaste. Pide la cuenta con cortesía.",
+        "translation": "Did you enjoy lunch? Can I get you anything else?",
+        "answers": [
+          "La cuenta, por favor",
+          "¿Me regala la cuenta?",
+          "¿Me trae la cuenta, por favor?",
+          "¿Me regala la cuenta, por favor?",
+          "Sí, la cuenta por favor"
+        ],
+        "line": "¿Le gustó el almuerzo? ¿Le traigo algo más?"
+      }
+    ]
+  },
+  {
+    "id": "plan",
+    "en": "A fast invitation",
+    "es": "Una invitación por teléfono",
+    "repair": "Se cortó la llamada un momento. ¿Me repite lo que dijo?",
+    "repairEn": "The call cut out. Could you repeat what you said?",
+    "turns": [
+      {
+        "cardId": "phrase-034",
+        "en": "You missed the details. Ask them to repeat.",
+        "es": "No entendiste los detalles. Pide que los digan otra vez.",
+        "translation": "Shall we meet tomorrow at a quarter past six by the theater entrance?",
+        "answers": [
+          "¿Puede repetir?",
+          "¿Puede repetir, por favor?",
+          "¿Me puede repetir?",
+          "¿Me puedes repetir?",
+          "¿Me lo puede repetir, por favor?",
+          "¿Puedes repetir?",
+          "¿Cómo dijo?"
+        ],
+        "line": "Oiga, ¿nos vemos mañana a las seis y cuarto al lado de la entrada del teatro?"
+      },
+      {
+        "cardId": "1112",
+        "en": "Confirm that the plan works for you.",
+        "es": "Confirma que el plan te parece bien.",
+        "translation": "Of course. Tomorrow at a quarter past six at the theater entrance. Does that work?",
+        "answers": [
+          "Estoy de acuerdo",
+          "Sí, me parece bien",
+          "Me parece bien",
+          "De acuerdo",
+          "Sí",
+          "Listo",
+          "Perfecto",
+          "De una",
+          "Está bien"
+        ],
+        "line": "Claro. Mañana, a las seis y cuarto, en la entrada del teatro. ¿Le parece bien?"
+      },
+      {
+        "cardId": "0016",
+        "en": "Say goodbye until tomorrow.",
+        "es": "Despídete hasta mañana.",
+        "translation": "Great! See you tomorrow. Have a good one!",
+        "answers": [
+          "Hasta mañana",
+          "Nos vemos mañana",
+          "Hasta luego",
+          "Igualmente, hasta mañana",
+          "Gracias, hasta mañana"
+        ],
+        "line": "¡Listo! Entonces nos vemos mañana. ¡Que esté muy bien!"
+      }
+    ]
+  },
+  {
+    "id": "tunja",
+    "en": "A morning in Tunja",
+    "es": "Una mañana en Tunja",
+    "repair": "Con tanto ruido no le oí. ¿Me dice otra vez, por favor?",
+    "repairEn": "I couldn’t hear you over the noise. Could you say that again?",
+    "turns": [
+      {
+        "cardId": "0010",
+        "en": "Return the morning greeting.",
+        "es": "Devuelve el saludo de la mañana.",
+        "translation": "Good morning! How are you this morning? “Sumercé” here conveys warmth and respect.",
+        "answers": [
+          "Buenos días",
+          "Buen día",
+          "Buenos días, muy bien, gracias",
+          "Muy bien, gracias",
+          "Buenos días, sumercé"
+        ],
+        "line": "¡Buenos días! ¿Cómo amaneció sumercé?"
+      },
+      {
+        "cardId": "boy-002",
+        "en": "Ask for the small coffee with milk.",
+        "es": "Pide el café pequeño con leche.",
+        "translation": "What would you like with your bread? Black coffee or a small coffee with milk?",
+        "answers": [
+          "Un perico, por favor",
+          "Un perico",
+          "Me regala un perico",
+          "Me regala un perico, por favor",
+          "Para mí, un perico",
+          "Un café con leche, por favor"
+        ],
+        "line": "¿Qué le sirvo para acompañar el pan? ¿Un tinto o un perico?"
+      },
+      {
+        "cardId": "boy-003",
+        "en": "Ask for just a tiny bit of sugar.",
+        "es": "Pide solo un poquito de azúcar.",
+        "translation": "And sugar? Should I add a whole spoonful?",
+        "answers": [
+          "Solo una mincha",
+          "Una mincha",
+          "Una mincha, por favor",
+          "No, solo una mincha",
+          "Solo una mincha de azúcar",
+          "Solo un poquito",
+          "Un poquito, por favor",
+          "No, solo un poquito"
+        ],
+        "line": "¿Y de azúcar? ¿Le pongo una cucharada entera?"
+      }
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import SituationsScreen from '../screens/SituationsScreen';
 import AdventuresScreen from '../screens/AdventuresScreen';
 import AdventureScreen from '../screens/AdventureScreen';
 import Pressable from '../components/ThemedPressable';
@@ -274,6 +275,11 @@ export default function RootNavigator() {
         name="Phrases"
         component={PhrasesScreen}
         options={{ ...stackHeaderOpts, title: t('nav.phrases') }}
+      />
+      <Stack.Screen
+        name="Situations"
+        component={SituationsScreen}
+        options={{ ...stackHeaderOpts, title: t('situations.title') }}
       />
       <Stack.Screen
         name="PhraseTopic"

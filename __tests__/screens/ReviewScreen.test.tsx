@@ -240,7 +240,7 @@ test('retains the failed save intent across a live text-size change', async () =
 test('Barrio selected filters use on-fill ink and preserve Classic white', () => {
   const screen = renderReviewScreen();
   screen.applyTheme({ themeId: 'barrio', appearanceMode: 'dark' });
-  for (const label of ['Todas', 'Todos los decks']) {
+  for (const label of ['Todas', 'Todos los mazos']) {
     const labels = screen.getAllByText(label);
     expect(labels[labels.length - 1]).toHaveStyle({ color: '#14291F' });
   }

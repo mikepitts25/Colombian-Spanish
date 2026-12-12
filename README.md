@@ -1,17 +1,19 @@
 # 🇨🇴 Colombian Spanish SRS
 
-A Spanish practice app focused on everyday situations in Colombia. The development library contains 47 decks and 1,392 cards; the accepted release library is still pending human editorial review.
+A Spanish practice app focused on everyday situations in Colombia. The development library contains 48 decks and 1,412 cards; the accepted release library is still pending human editorial review.
 
-[![Cards](https://img.shields.io/badge/Cards-1,392-blue)](./src/data/decks)
-[![Decks](https://img.shields.io/badge/Decks-47-green)](./src/data/decks)
+[![Cards](https://img.shields.io/badge/Cards-1,412-blue)](./src/data/decks)
+[![Decks](https://img.shields.io/badge/Decks-48-green)](./src/data/decks)
 
 ## 📱 Screenshots
 
-_(Coming soon - app is in development)_
+[Simulator screenshots and product assessment](docs/product/2026-12-12-shipping.md)
 
 ## ✨ Features
 
-- **1,392 flashcards** across 47 themed decks
+- **Real-life practice** with 15 short choice rounds and four recorded conversations across the full development library. Listen slowly, type a reply and recover from misunderstandings. See [Boyacá and listening review](docs/editorial/BOYACA.md).
+
+- **1,412 flashcards** across 48 themed decks
 - **Spaced repetition** with bounded daily review and resumable queues
 - **Bundled generated pronunciation** with saved speed and opt-in speech after answer reveal; device speech is a fallback for ordinary cards, not a verified Colombian voice
 - **Local learning and backups** — bundled card content/audio and portable progress; signed offline cold-launch/device checks remain open
@@ -27,6 +29,7 @@ _(Coming soon - app is in development)_
 - Rolo slang (Bogotá-specific)
 - Costeño slang (Caribbean coast)
 - Valluno/Caleño slang (Cali-specific)
+- Boyacá expressions and local life (20 cards, three rounds and one listening conversation)
 - Llanero slang (Eastern Plains, needs native review)
 - Piropos & compliments
 - Colombian expressions & sayings
@@ -80,7 +83,7 @@ npm run android
 
 ## Release readiness
 
-This is a development project. All 1,392 library cards currently await acceptance in the versioned editorial ledger; region tags can be inferred. The text mission and generated listening exercise are development-only previews. Human dialogue recordings, assessed speaking, learner efficacy and signed physical-device acceptance are not established.
+This is a development project. All 1,412 library cards currently await acceptance in the versioned editorial ledger; region tags can be inferred. The text mission and generated listening exercise are development-only previews. Human dialogue recordings, assessed speaking, learner efficacy and signed physical-device acceptance are not established.
 
 Follow [MASTER_PLAN.md](MASTER_PLAN.md) for work and evidence, [COMPETITIVE_ANALYSIS.md](COMPETITIVE_ANALYSIS.md) for dated positioning, and [APP_STORE_CHECKLIST.md](APP_STORE_CHECKLIST.md) for candidate gates. File backups and local learning do not imply that the entire app never communicates externally; see [PRIVACY_POLICY.md](PRIVACY_POLICY.md) and its linked data inventory.
 
@@ -105,7 +108,7 @@ eas build --platform android
 src/
 ├── components/       # Reusable UI components
 ├── context/         # React context providers
-├── data/decks/      # Flashcard content (47 decks, 1,392 cards)
+├── data/decks/      # Flashcard content (48 decks, 1,412 cards)
 ├── hooks/           # Custom React hooks
 ├── navigation/      # Navigation configuration
 ├── screens/         # App screens

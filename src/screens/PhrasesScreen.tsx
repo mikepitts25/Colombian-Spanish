@@ -1,3 +1,8 @@
+import ThemedTextInput from '../components/ThemedTextInput';
+import { availableSituations } from '../exercises/situations';
+import { getCardRegister, REGISTER_LABEL_KEYS } from '../utils/register';
+import { getDeckDisplayName } from '../utils/deckCategories';
+import { normalizeSearch } from '../utils/normalizeSearch';
 import ThemeIcon from '../components/ThemeIcon';
 import Pressable from '../components/ThemedPressable';
 import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
@@ -15,12 +20,33 @@ import { radius, spacing } from '../styles/theme';
 
 export default function PhrasesScreen() {
   const styles = useThemedStyles(makeStyles);
-  const { ready, decks } = useDeck();
-  const { t } = useLanguage();
+  const { ready, decks, toggleFavorite } = useDeck();
+  const { colors } = useAppTheme();
+  const { t, language } = useLanguage();
   const nav = useNavigation<any>();
   const { fontScale } = useWindowDimensions();
 
   const topics = useMemo(() => getAvailablePhraseTopics(decks || []), [decks]);
+
+  const [query, setQuery] = React.useState('');
+  const search = normalizeSearch(query);
+  const rounds = useMemo(() => availableSituations(decks || []), [decks]);
+  const matches = useMemo(
+    () =>
+      !search
+        ? []
+        : (decks || []).flatMap((deck) => {
+            const name = getDeckDisplayName(deck, language);
+            return deck.cards
+              .filter((card) =>
+                normalizeSearch(
+                  [card.front, card.back, name, ...(card.tags || [])].join(' '),
+                ).includes(search),
+              )
+              .map((card) => ({ deck, card, name }));
+          }),
+    [search, decks, language],
+  );
 
   if (!ready) {
     return (
@@ -33,65 +59,118 @@ export default function PhrasesScreen() {
   const openFavorites = () => nav.navigate('Phrasebook');
 
   return (
-    <SafeAreaView key={fontScale} style={styles.wrap}>
-      <FlatList
-        ListHeaderComponent={
-          <View style={styles.header}>
-            <View style={styles.headerCopy}>
-              <Text style={styles.title}>{t('phrases.title')}</Text>
-              <Text style={styles.sub}>{t('phrases.sub')}</Text>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('phrases.openFavorites')}
-              style={styles.favoritesButton}
-              onPress={openFavorites}
-            >
-              <Text allowFontScaling={false} style={styles.favoritesIcon}>
-                ★
-              </Text>
-            </Pressable>
-          </View>
-        }
-        data={topics}
-        keyExtractor={(topic) => topic.id}
-        contentContainerStyle={styles.topicList}
-        renderItem={({ item: topic }) => (
-          <Pressable
-            accessibilityRole="button"
-            style={({ pressed }) => [styles.topicCard, pressed && styles.topicCardPressed]}
-            onPress={() => nav.navigate('PhraseTopic', { topicId: topic.id })}
-          >
-            <View style={styles.topicEmojiWrap}>
-              <Text allowFontScaling={false} style={styles.topicEmoji}>
-                {topic.emoji}
-              </Text>
-            </View>
-            <View style={styles.topicCopy}>
-              <Text style={styles.topicTitle}>{t(topic.titleKey as TranslationKey)}</Text>
-              <Text style={styles.topicSub}>{t(topic.descriptionKey as TranslationKey)}</Text>
-              <Text style={styles.topicCount}>
-                {t('phrases.cardCount', { count: topic.cards.length })}
-              </Text>
-            </View>
-            <Text allowFontScaling={false} style={styles.chevron}>
-              ›
-            </Text>
-          </Pressable>
-        )}
-        ListEmptyComponent={
-          <View>
-            <Text style={styles.empty}>{t('phrases.empty')}</Text>
+    <SafeAreaView edges={['left', 'right', 'bottom']} key={fontScale} style={styles.wrap}>
+      <ThemedTextInput
+        accessibilityLabel={t('phrases.find')}
+        placeholder={t('phrases.find')}
+        placeholderTextColor={colors.textSecondary}
+        autoCorrect={false}
+        value={query}
+        onChangeText={setQuery}
+        style={styles.search}
+      />
+      {search ? (
+        <FlatList
+          keyboardShouldPersistTaps="handled"
+          data={matches}
+          keyExtractor={({ deck, card }) => JSON.stringify([deck.id, card.id])}
+          ListHeaderComponent={
             <Pressable
               accessibilityRole="button"
               style={styles.backButton}
-              onPress={() => nav.navigate('Root', { screen: 'Study' }, { pop: true })}
+              onPress={() => setQuery('')}
             >
-              <Text style={styles.backText}>{t('phrases.openStudy')}</Text>
+              <Text style={styles.backText}>{t('phrasebook.clearSearch')}</Text>
             </Pressable>
-          </View>
-        }
-      />
+          }
+          ListEmptyComponent={<Text style={styles.empty}>{t('phrases.noMatch')}</Text>}
+          renderItem={({ item: { deck, card, name } }) => (
+            <View>
+              <Text style={styles.source}>{name}</Text>
+              <PhraseCard
+                expanded={fontScale >= 1.4}
+                card={card}
+                playLabel={t('phrases.playLabel', { phrase: card.front })}
+                saveLabel={t('phrases.saveLabel', { phrase: card.front })}
+                removeLabel={t('phrases.removeLabel', { phrase: card.front })}
+                onPlay={() => void speakCard(card)}
+                onToggleFavorite={() => toggleFavorite(card.id, deck.id)}
+              />
+            </View>
+          )}
+        />
+      ) : (
+        <FlatList
+          ListHeaderComponent={
+            <>
+              <View style={styles.header}>
+                <View style={styles.headerCopy}>
+                  <Text style={styles.sub}>{t('phrases.sub')}</Text>
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('phrases.openFavorites')}
+                  style={styles.favoritesButton}
+                  onPress={openFavorites}
+                >
+                  <Text allowFontScaling={false} style={styles.favoritesIcon}>
+                    ★
+                  </Text>
+                </Pressable>
+              </View>
+              {rounds.length > 0 && (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('situations.title')}
+                  style={styles.practice}
+                  onPress={() => nav.navigate('Situations')}
+                >
+                  <Text style={styles.practiceText}>{t('situations.title')} ›</Text>
+                </Pressable>
+              )}
+            </>
+          }
+          keyboardShouldPersistTaps="handled"
+          data={topics}
+          keyExtractor={(topic) => topic.id}
+          contentContainerStyle={styles.topicList}
+          renderItem={({ item: topic }) => (
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.topicCard, pressed && styles.topicCardPressed]}
+              onPress={() => nav.navigate('PhraseTopic', { topicId: topic.id })}
+            >
+              <View style={styles.topicEmojiWrap}>
+                <Text allowFontScaling={false} style={styles.topicEmoji}>
+                  {topic.emoji}
+                </Text>
+              </View>
+              <View style={styles.topicCopy}>
+                <Text style={styles.topicTitle}>{t(topic.titleKey as TranslationKey)}</Text>
+                <Text style={styles.topicSub}>{t(topic.descriptionKey as TranslationKey)}</Text>
+                <Text style={styles.topicCount}>
+                  {t('phrases.cardCount', { count: topic.cards.length })}
+                </Text>
+              </View>
+              <Text allowFontScaling={false} style={styles.chevron}>
+                ›
+              </Text>
+            </Pressable>
+          )}
+          ListEmptyComponent={
+            <View>
+              <Text style={styles.empty}>{t('phrases.empty')}</Text>
+              <Pressable
+                accessibilityRole="button"
+                style={styles.backButton}
+                onPress={() => nav.navigate('Root', { screen: 'Study' }, { pop: true })}
+              >
+                <Text style={styles.backText}>{t('phrases.openStudy')}</Text>
+              </Pressable>
+            </View>
+          }
+        />
+      )}
     </SafeAreaView>
   );
 }
@@ -234,9 +313,12 @@ function PhraseCard({
 }) {
   const styles = useThemedStyles(makeStyles);
   const theme = useAppTheme();
+  const { t } = useLanguage();
+  const register = getCardRegister(card);
   return (
     <View style={[styles.phraseCard, expanded && styles.stacked]}>
       <View style={[styles.phraseCopy, expanded && styles.unflexed]}>
+        {register && <Text style={styles.source}>{t(REGISTER_LABEL_KEYS[register])}</Text>}
         <Text style={styles.phraseFront}>{card.front}</Text>
         <Text style={styles.phraseBack}>{card.back}</Text>
         {card.example ? <Text style={styles.example}>“{card.example}”</Text> : null}
@@ -275,6 +357,19 @@ function PhraseCard({
 const makeStyles = ({ colors }: AppTheme) =>
   StyleSheet.create({
     wrap: { flex: 1, backgroundColor: colors.bg, padding: spacing(2) },
+    search: {
+      minHeight: 48,
+      padding: 12,
+      borderWidth: 1,
+      borderRadius: 14,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+      color: colors.textPrimary,
+      marginBottom: 12,
+    },
+    practice: { backgroundColor: colors.brand, borderRadius: 14, padding: 15, minHeight: 50 },
+    practiceText: { fontSize: 17, fontWeight: '800', color: colors.onBrand, textAlign: 'center' },
+    source: { color: colors.textSecondary, fontWeight: '700', marginBottom: 6 },
     loading: { color: colors.textPrimary, fontSize: 16 },
     header: {
       flexDirection: 'row',
@@ -283,7 +378,6 @@ const makeStyles = ({ colors }: AppTheme) =>
       marginBottom: spacing(2),
     },
     headerCopy: { flex: 1 },
-    title: { color: colors.textPrimary, fontSize: 28, fontWeight: '900' },
     sub: { color: colors.textSecondary, fontSize: 15, lineHeight: 21, marginTop: 4 },
     favoritesButton: {
       alignItems: 'center',

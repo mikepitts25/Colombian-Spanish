@@ -2,7 +2,7 @@ import Pressable from '../components/ThemedPressable';
 import { useThemedStyles } from '../context/ThemeContext';
 import { AppTheme } from '../styles/appTheme';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
@@ -69,6 +69,12 @@ const REGIONS: {
     labelKey: 'onboarding.region.llanero',
     subKey: 'onboarding.region.llaneroSub',
     emoji: '🐎',
+  },
+  {
+    id: 'boyacense',
+    labelKey: 'onboarding.region.boyacense',
+    subKey: 'onboarding.region.boyacenseSub',
+    emoji: '⛰️',
   },
   { id: 'all', labelKey: 'onboarding.region.all', subKey: 'onboarding.region.allSub', emoji: '🇨🇴' },
 ];
@@ -383,7 +389,16 @@ export default function OnboardingScreen({
   if (!languageChosen) {
     return (
       <SafeAreaView style={styles.wrap}>
-        <ScrollView key={fontScale} contentContainerStyle={styles.scroll}>
+        <ScrollView key={fontScale} contentContainerStyle={[styles.scroll, styles.welcome]}>
+          {fontScale < 1.6 && (
+            <View style={styles.welcomeArt}>
+              <Image
+                accessible={false}
+                style={{ width: '100%', height: '100%' }}
+                source={require('../../assets/cafe/morning.jpg')}
+              />
+            </View>
+          )}
           <Text accessibilityRole="header" style={styles.heroTitle}>
             Colombian Spanish
           </Text>
@@ -392,18 +407,32 @@ export default function OnboardingScreen({
             <Pressable
               accessibilityRole="button"
               disabled={saving}
-              style={styles.option}
+              style={[styles.option, { justifyContent: 'space-between' }]}
               onPress={() => void chooseLanguage('en')}
             >
               <Text style={styles.optionLabel}>English</Text>
+              <Text
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+                style={styles.optionLabelActive}
+              >
+                →
+              </Text>
             </Pressable>
             <Pressable
               accessibilityRole="button"
               disabled={saving}
-              style={styles.option}
+              style={[styles.option, { justifyContent: 'space-between' }]}
               onPress={() => void chooseLanguage('es')}
             >
               <Text style={styles.optionLabel}>Español</Text>
+              <Text
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+                style={styles.optionLabelActive}
+              >
+                →
+              </Text>
             </Pressable>
           </View>
           {languageError && (
@@ -579,6 +608,21 @@ const makeStyles = ({ colors }: AppTheme) =>
     saveError: { color: colors.textPrimary, marginVertical: 8 },
     scroll: { padding: 20, paddingBottom: 24 },
 
+    welcome: {
+      width: '100%',
+      maxWidth: 620,
+      alignSelf: 'center',
+      flexGrow: 1,
+      justifyContent: 'center',
+      gap: 10,
+    },
+    welcomeArt: {
+      width: '100%',
+      aspectRatio: 1.5,
+      overflow: 'hidden',
+      borderRadius: 24,
+      marginBottom: 14,
+    },
     hero: { alignItems: 'center', gap: 6, marginBottom: 20, marginTop: 10 },
     heroTitle: { color: colors.textPrimary, fontSize: 26, fontWeight: '900', textAlign: 'center' },
     heroSub: { color: colors.textSecondary, fontSize: 14, textAlign: 'center', lineHeight: 20 },

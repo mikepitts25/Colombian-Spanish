@@ -154,7 +154,9 @@ function valid(name: keyof PortableState, value: unknown): boolean {
         'homeRegion',
         (v) =>
           v === null ||
-          ['all', 'paisa', 'rolo', 'costeno', 'valluno', 'llanero'].includes(v as string),
+          ['all', 'paisa', 'rolo', 'costeno', 'valluno', 'llanero', 'boyacense'].includes(
+            v as string,
+          ),
       )
     );
   if (name === 'daily')

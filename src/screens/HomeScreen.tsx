@@ -1,3 +1,4 @@
+import { availableSituations } from '../exercises/situations';
 import ReminderOffer from '../components/ReminderOffer';
 import { readAdventures } from '../storage/adventures';
 import type { AdventureState } from '../adventures/state';
@@ -189,6 +190,7 @@ export default function HomeScreen() {
     adventures: { state: undefined as AdventureState | undefined, error: false },
   });
   const { count: dailyCount, target: dailyTarget, streak, freezes } = activity;
+  const hasSituations = useMemo(() => availableSituations(decks || []).length > 0, [decks]);
   const workload = useMemo<DeckWithDue[]>(
     () =>
       (decks || []).map((deck) => ({
@@ -472,6 +474,16 @@ export default function HomeScreen() {
       {activity.loaded && !error && (
         <>
           {(activity.reminderSuccess || completedToday) && <ReminderOffer />}
+          {hasSituations && (
+            <Pressable
+              accessibilityRole="button"
+              style={styles.situationLink}
+              onPress={() => nav.navigate('Situations')}
+            >
+              <Text style={styles.sectionTitle}>{t('situations.title')}</Text>
+              <Text style={styles.todaySub}>{t('situations.intro')} ›</Text>
+            </Pressable>
+          )}
           <View style={styles.todayCard}>
             <Text accessibilityRole="header" style={styles.sectionTitle}>
               {t('home.cafe.details')}
@@ -894,6 +906,14 @@ const makeStyles = ({ colors }: AppTheme) =>
     wordFront: { color: colors.textPrimary, fontSize: 22, fontWeight: '900' },
     wordBack: { color: colors.textSecondary, fontSize: 13, lineHeight: 18 },
 
+    situationLink: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 16,
+      padding: 16,
+      marginBottom: 12,
+    },
     quickActions: {
       flexDirection: 'row',
       flexWrap: 'wrap',

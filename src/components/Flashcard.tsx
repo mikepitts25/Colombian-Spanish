@@ -157,6 +157,7 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
   }, [instantMotion, cancelMotion, rot, showFace, stopAudio]);
   useEffect(() => () => cancelMotion(), [cancelMotion]);
 
+  // Study asks for a reveal before grading. Other review surfaces allow quick swipes.
   const panResponder = useMemo(
     () =>
       // RN registers these callbacks; create does not read or invoke their refs during render.
@@ -165,9 +166,15 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
         // Claim horizontal movement before the face's press target. Leave vertical
         // movement to the study page, including the content-sized large-text face.
         onMoveShouldSetPanResponderCapture: (_e, gs) =>
-          !gestureBusy.current && Math.abs(gs.dx) > 8 && Math.abs(gs.dx) > Math.abs(gs.dy),
+          (!latest.current.onReveal || hasRevealed.current) &&
+          !gestureBusy.current &&
+          Math.abs(gs.dx) > 8 &&
+          Math.abs(gs.dx) > Math.abs(gs.dy),
         onMoveShouldSetPanResponder: (_e, gs) =>
-          !gestureBusy.current && Math.abs(gs.dx) > 8 && Math.abs(gs.dx) > Math.abs(gs.dy),
+          (!latest.current.onReveal || hasRevealed.current) &&
+          !gestureBusy.current &&
+          Math.abs(gs.dx) > 8 &&
+          Math.abs(gs.dx) > Math.abs(gs.dy),
         onPanResponderTerminationRequest: () => false,
         onPanResponderMove: (_e, gs) => {
           if (!gestureBusy.current) translateX.setValue(latest.current.reducedMotion ? 0 : gs.dx);
@@ -179,7 +186,7 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
           showFace(intendedFront.current);
         },
         onPanResponderRelease: (_e, gs) => {
-          if (gestureBusy.current) return;
+          if (gestureBusy.current || (latest.current.onReveal && !hasRevealed.current)) return;
           if (Math.abs(gs.dx) <= 80) {
             if (latest.current.reducedMotion) translateX.setValue(0);
             else {

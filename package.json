@@ -16,7 +16,7 @@
     "test": "jest",
     "test:coverage": "jest --coverage",
     "test:watch": "jest --watch",
-    "validate:data": "node scripts/validate-project.js",
+    "validate:data": "node scripts/validate-project.js && node scripts/check-dialogue-audio.js",
     "content:review": "node scripts/export-content-review.js --output docs/editorial/content-review.json",
     "content:validate-reviews": "node scripts/release-content.js --validate",
     "content:release": "node scripts/release-content.js",
@@ -24,7 +24,8 @@
     "eas-build-post-install": "node scripts/release-content.js --build-hook",
     "test:calendar": "node scripts/test-calendar-zones.js",
     "security:pack-braces": "node scripts/pack-braces-patch.js",
-    "test:fixtures": "jest --runInBand --watchman=false --runTestsByPath __tests__/context/DeckContext.test.tsx __tests__/context/LargeLibraryIntegration.test.tsx __tests__/screens/StudyLifecycleIntegration.test.tsx __tests__/screens/DifficultWordsScreen.test.tsx __tests__/screens/QuizScreen.test.tsx __tests__/storage/legacyBackupRecovery.test.ts __tests__/storage/portableBackup.test.ts"
+    "test:fixtures": "jest --runInBand --watchman=false --runTestsByPath __tests__/context/DeckContext.test.tsx __tests__/context/LargeLibraryIntegration.test.tsx __tests__/screens/StudyLifecycleIntegration.test.tsx __tests__/screens/DifficultWordsScreen.test.tsx __tests__/screens/QuizScreen.test.tsx __tests__/storage/legacyBackupRecovery.test.ts __tests__/storage/portableBackup.test.ts",
+    "content:player": "node scripts/review-player.js"
   },
   "dependencies": {
     "@expo/config-plugins": "~57.0.0",
@@ -38,18 +39,18 @@
     "expo": "~57.0.30",
     "expo-application": "~57.0.3",
     "expo-audio": "~57.0.5",
-    "expo-build-properties": "~57.0.22",
+    "expo-build-properties": "~57.0.24",
     "expo-clipboard": "~57.0.2",
     "expo-constants": "~57.0.22",
     "expo-document-picker": "~57.0.3",
     "expo-file-system": "~57.0.7",
-    "expo-linking": "~57.0.13",
-    "expo-notifications": "~57.0.23",
-    "expo-sharing": "~57.0.23",
+    "expo-linking": "~57.0.14",
+    "expo-notifications": "~57.0.26",
+    "expo-sharing": "~57.0.27",
     "expo-speech": "~57.0.3",
     "expo-status-bar": "~57.0.1",
     "expo-system-ui": "~57.0.4",
-    "expo-updates": "~57.0.26",
+    "expo-updates": "~57.0.29",
     "react": "19.2.3",
     "react-native": "0.86.3",
     "react-native-gesture-handler": "~2.32.0",
@@ -79,12 +80,17 @@
     "typescript": "~6.0.3"
   },
   "overrides": {
-    "xcode@3.0.1": {
-      "uuid": "11.1.1"
-    },
     "@istanbuljs/load-nyc-config@1.1.0": {
       "js-yaml": "4.3.2"
     },
-    "braces": "$braces"
+    "braces": "$braces",
+    "@expo/fingerprint@0.20.17": {
+      "minimatch": "11.0.12"
+    },
+    "test-exclude@6.0.0": {
+      ".": "8.0.0",
+      "glob": "14.0.9",
+      "minimatch": "11.0.12"
+    }
   }
 }

@@ -95,26 +95,35 @@ beforeEach(async () => {
   (shareBackupFile as jest.Mock).mockResolvedValue(undefined);
 });
 
+// Let the initial focus read finish before a test enters waitFor or triggers another action.
+async function renderSettings() {
+  const view = render(<SettingsScreen />);
+  await act(async () => {
+    await Promise.resolve();
+  });
+  return view;
+}
+
 describe('SettingsScreen rendering', () => {
   it('renders the Spanish Settings title by default', async () => {
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => expect(getByText('⚙️  Ajustes')).toBeTruthy());
   });
 
   it('renders the current daily goal from storage', async () => {
     mockGetDailyProgress.mockResolvedValue({ date: '2026-01-01', count: 0, target: 15 });
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => expect(getByText('Meta de 15 tarjetas · Hasta 10 nuevas')).toBeTruthy());
   });
 
   it('renders the UI language row in Spanish by default', async () => {
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => expect(getByText('Idioma de interfaz')).toBeTruthy());
     expect(getByText('Español')).toBeTruthy();
   });
 
   it('does not render profile identity or session controls', async () => {
-    const { getByText, queryByText } = render(<SettingsScreen />);
+    const { getByText, queryByText } = await renderSettings();
     await waitFor(() => expect(getByText('⚙️  Ajustes')).toBeTruthy());
 
     expect(queryByText('Mike Pitts')).toBeNull();
@@ -125,7 +134,7 @@ describe('SettingsScreen rendering', () => {
   });
 
   it('groups language and backup controls as app preferences', async () => {
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => expect(getByText('APARIENCIA Y AUDIO')).toBeTruthy());
 
     expect(getByText('Idioma de interfaz')).toBeTruthy();
@@ -134,7 +143,7 @@ describe('SettingsScreen rendering', () => {
   });
 
   it('renders all Settings UI labels in Spanish', async () => {
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => expect(getByText('⚙️  Ajustes')).toBeTruthy());
 
     [
@@ -143,13 +152,13 @@ describe('SettingsScreen rendering', () => {
       'Meta de 10 tarjetas · Hasta 10 nuevas',
       'Recordatorios',
       'Recordatorios de estudio por la mañana y por la noche',
-      'Gestionar Decks',
-      'Organiza y edita tus decks',
+      'Gestionar mazos',
+      'Organiza y edita tus mazos',
       'APARIENCIA Y AUDIO',
       'Idioma de interfaz',
       'Español',
       'Copiar respaldo al portapapeles',
-      'Copia tus decks y resultados de práctica al portapapeles',
+      'Copia tus mazos y resultados de práctica al portapapeles',
       'Pegar respaldo del portapapeles',
       'Restaurar desde portapapeles',
       'DATOS Y SOPORTE',
@@ -159,7 +168,7 @@ describe('SettingsScreen rendering', () => {
   });
 
   it('calls toggleLanguage when the UI language row is pressed', async () => {
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Idioma de interfaz'));
     await act(async () => fireEvent.press(getByText('Idioma de interfaz')));
     expect(mockToggleLanguage).toHaveBeenCalledTimes(1);
@@ -167,7 +176,7 @@ describe('SettingsScreen rendering', () => {
 
   it('renders Settings copy in English when language is English', async () => {
     mockLanguage = 'en';
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => expect(getByText('⚙️  Settings')).toBeTruthy());
 
     [
@@ -192,10 +201,10 @@ describe('SettingsScreen rendering', () => {
   });
 
   it('opens Manage Decks from the learning section below Reminders', async () => {
-    const { getByText } = render(<SettingsScreen />);
-    await waitFor(() => expect(getByText('Gestionar Decks')).toBeTruthy());
+    const { getByText } = await renderSettings();
+    await waitFor(() => expect(getByText('Gestionar mazos')).toBeTruthy());
 
-    fireEvent.press(getByText('Gestionar Decks'));
+    fireEvent.press(getByText('Gestionar mazos'));
 
     expect(mockNavigate).toHaveBeenCalledWith('ManageDecks');
   });
@@ -206,7 +215,7 @@ describe('SettingsScreen export backup', () => {
     const decks = [{ id: 'd1', name: 'Test', cards: [] }];
     mockLoadDecks.mockResolvedValue(decks);
 
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Copiar respaldo al portapapeles'));
     await act(async () => {
       fireEvent.press(getByText('Copiar respaldo al portapapeles'));
@@ -215,7 +224,7 @@ describe('SettingsScreen export backup', () => {
   });
 
   it('exported JSON contains kind: "colombian-spanish-backup"', async () => {
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Copiar respaldo al portapapeles'));
     await act(async () => {
       fireEvent.press(getByText('Copiar respaldo al portapapeles'));
@@ -245,7 +254,7 @@ describe('SettingsScreen export backup', () => {
     ];
     mockLoadDecks.mockResolvedValue(decks);
 
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Copy backup to clipboard'));
     await act(async () => {
       fireEvent.press(getByText('Copy backup to clipboard'));
@@ -258,7 +267,7 @@ describe('SettingsScreen export backup', () => {
   });
 
   it('shows a localized success alert after copying backup', async () => {
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Copiar respaldo al portapapeles'));
     await act(async () => {
       fireEvent.press(getByText('Copiar respaldo al portapapeles'));
@@ -272,7 +281,7 @@ describe('SettingsScreen export backup', () => {
 describe('SettingsScreen import backup', () => {
   it('shows localized error alert when clipboard is empty', async () => {
     mockGetStringAsync.mockResolvedValue('');
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Pegar respaldo del portapapeles'));
     await act(async () => {
       fireEvent.press(getByText('Pegar respaldo del portapapeles'));
@@ -284,7 +293,7 @@ describe('SettingsScreen import backup', () => {
 
   it('shows localized error alert when clipboard contains invalid JSON', async () => {
     mockGetStringAsync.mockResolvedValue('{{not valid json}}');
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Pegar respaldo del portapapeles'));
     await act(async () => {
       fireEvent.press(getByText('Pegar respaldo del portapapeles'));
@@ -296,7 +305,7 @@ describe('SettingsScreen import backup', () => {
 
   it('shows localized error alert when JSON has wrong kind field', async () => {
     mockGetStringAsync.mockResolvedValue(JSON.stringify({ kind: 'wrong-app', decks: [] }));
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Pegar respaldo del portapapeles'));
     await act(async () => {
       fireEvent.press(getByText('Pegar respaldo del portapapeles'));
@@ -310,7 +319,7 @@ describe('SettingsScreen import backup', () => {
     mockGetStringAsync.mockResolvedValue(
       JSON.stringify({ kind: 'colombian-spanish-backup', version: 1 }),
     );
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Pegar respaldo del portapapeles'));
     await act(async () => {
       fireEvent.press(getByText('Pegar respaldo del portapapeles'));
@@ -328,7 +337,7 @@ describe('SettingsScreen import backup', () => {
         decks: [{ id: 'd1', name: 'Test', cards: [] }],
       }),
     );
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Pegar respaldo del portapapeles'));
     await act(async () => {
       fireEvent.press(getByText('Pegar respaldo del portapapeles'));
@@ -345,7 +354,7 @@ describe('SettingsScreen import backup', () => {
   it('uses English alert copy when language is English', async () => {
     mockLanguage = 'en';
     mockGetStringAsync.mockResolvedValue('');
-    const { getByText } = render(<SettingsScreen />);
+    const { getByText } = await renderSettings();
     await waitFor(() => getByText('Paste backup from clipboard'));
     await act(async () => {
       fireEvent.press(getByText('Paste backup from clipboard'));
@@ -373,7 +382,7 @@ const observation: LearningEvent = {
 describe('learning-history backup compatibility', () => {
   it('includes recorded observations in the new backup format', async () => {
     await appendLearningEvent(observation);
-    const screen = render(<SettingsScreen />);
+    const screen = await renderSettings();
     fireEvent.press(await screen.findByText('Copiar respaldo al portapapeles'));
     await waitFor(() => expect(mockSetStringAsync).toHaveBeenCalled());
     const payload = JSON.parse(mockSetStringAsync.mock.calls[0][0]);
@@ -382,7 +391,7 @@ describe('learning-history backup compatibility', () => {
   });
 
   it('restores observations and still accepts a legacy backup without erasing newer evidence', async () => {
-    const screen = render(<SettingsScreen />);
+    const screen = await renderSettings();
     await screen.findByText('Pegar respaldo del portapapeles');
     for (const payload of [{ version: 2, learningEvents: [observation] }, { version: 1 }]) {
       mockAlert.mockClear();
@@ -403,7 +412,7 @@ describe('learning-history backup compatibility', () => {
 
   it('rejects invalid history or an unsupported backup version before changing data', async () => {
     await appendLearningEvent(observation);
-    const screen = render(<SettingsScreen />);
+    const screen = await renderSettings();
     await screen.findByText('Pegar respaldo del portapapeles');
     for (const payload of [
       { version: 2, learningEvents: [{ id: 'broken' }] },
@@ -480,7 +489,7 @@ describe('backup input safety', () => {
         learningEvents: [],
       }),
     );
-    const screen = render(<SettingsScreen />);
+    const screen = await renderSettings();
     await act(async () =>
       fireEvent.press(await screen.findByText('Pegar respaldo del portapapeles')),
     );
@@ -491,7 +500,7 @@ describe('backup input safety', () => {
 
   it('rejects oversized clipboard input before attempting JSON parsing', async () => {
     mockGetStringAsync.mockResolvedValue(' '.repeat(10_000_001) + '{');
-    const screen = render(<SettingsScreen />);
+    const screen = await renderSettings();
     await act(async () =>
       fireEvent.press(await screen.findByText('Pegar respaldo del portapapeles')),
     );
@@ -501,7 +510,7 @@ describe('backup input safety', () => {
 
   it('handles clipboard read failure without changing data', async () => {
     mockGetStringAsync.mockRejectedValueOnce(new Error('clipboard unavailable'));
-    const screen = render(<SettingsScreen />);
+    const screen = await renderSettings();
     await act(async () =>
       fireEvent.press(await screen.findByText('Pegar respaldo del portapapeles')),
     );
@@ -538,7 +547,7 @@ describe('backup input safety', () => {
         ...(version === 2 ? { learningEvents: [observation] } : {}),
       }),
     );
-    const screen = render(<SettingsScreen />);
+    const screen = await renderSettings();
     await act(async () =>
       fireEvent.press(await screen.findByText('Pegar respaldo del portapapeles')),
     );
@@ -561,7 +570,7 @@ it('accepts a full built-in library backup without changing its content', async 
       learningEvents: [],
     }),
   );
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   await act(async () =>
     fireEvent.press(await screen.findByText('Pegar respaldo del portapapeles')),
   );
@@ -581,17 +590,17 @@ it('previews a file backup in the app and exposes explicit merge and replace cho
       learningEvents: [],
     }),
   );
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   await act(async () => fireEvent.press(await screen.findByText('Importar archivo de respaldo')));
   expect(await screen.findByText('Vista previa del respaldo')).toBeTruthy();
   expect(screen.getByText(/Exportado: 2026-10-15/)).toBeTruthy();
-  expect(screen.getByText('Reemplazar decks')).toBeTruthy();
+  expect(screen.getByText('Reemplazar mazos')).toBeTruthy();
   expect(restoreBackup).not.toHaveBeenCalled();
   await act(async () => fireEvent.press(screen.getByText('Añadir tarjetas nuevas')));
   expect(restoreBackup).toHaveBeenCalledWith([validBackupDeck], [], 'merge-new');
 });
 it('shares a dated file snapshot without overwriting clipboard contents', async () => {
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   await act(async () => fireEvent.press(await screen.findByText('Guardar archivo de respaldo')));
   expect(shareBackupFile).toHaveBeenCalledWith(expect.any(String), 'Guardar archivo de respaldo');
   const payload = JSON.parse((shareBackupFile as jest.Mock).mock.calls[0][0]);
@@ -601,14 +610,14 @@ it('shares a dated file snapshot without overwriting clipboard contents', async 
 });
 
 it('leaves data unchanged when file selection is cancelled', async () => {
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   await act(async () => fireEvent.press(await screen.findByText('Importar archivo de respaldo')));
   expect(restoreBackup).not.toHaveBeenCalled();
   expect(mockAlert).not.toHaveBeenCalled();
 });
 it('rejects an invalid file before presenting restore choices', async () => {
   (pickBackupFile as jest.Mock).mockResolvedValue('{}');
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   await act(async () => fireEvent.press(await screen.findByText('Importar archivo de respaldo')));
   expect(await screen.findByText(/Respaldo inválido/)).toBeTruthy();
   expect(restoreBackup).not.toHaveBeenCalled();
@@ -618,7 +627,7 @@ it('keeps preview controls guarded through font changes until restore finishes',
   (pickBackupFile as jest.Mock).mockResolvedValue(
     JSON.stringify({ kind: 'colombian-spanish-backup', version: 2, decks: [], learningEvents: [] }),
   );
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   await act(async () => fireEvent.press(await screen.findByText('Importar archivo de respaldo')));
   let finish!: () => void;
   (restoreBackup as jest.Mock).mockImplementationOnce(
@@ -643,7 +652,7 @@ it('keeps preview controls guarded through font changes until restore finishes',
     act(() => Dimensions.set({ window, screen: screenMetrics }));
   }
   fireEvent.press(screen.getByText('Cancelar'));
-  await act(async () => fireEvent.press(screen.getByText('Reemplazar decks')));
+  await act(async () => fireEvent.press(screen.getByText('Reemplazar mazos')));
   expect(screen.getByText('Vista previa del respaldo')).toBeTruthy();
   expect(shareBackupFile).not.toHaveBeenCalled();
   await act(async () => finish());
@@ -671,7 +680,7 @@ it.each(['file', 'clipboard'])(
     });
     (pickBackupFile as jest.Mock).mockResolvedValue(raw);
     mockGetStringAsync.mockResolvedValue(raw);
-    const screen = render(<SettingsScreen />);
+    const screen = await renderSettings();
     await act(async () =>
       fireEvent.press(
         await screen.findByText(
@@ -688,7 +697,7 @@ it.each(['file', 'clipboard'])(
 );
 
 it('shows the native application build instead of placeholder version or an inactive store action', async () => {
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   expect(await screen.findByText('1.2.3 · compilación 99')).toBeTruthy();
   expect(screen.queryByText('v2.0.0 (build 42)')).toBeNull();
   expect(screen.queryByText('App Store')).toBeNull();
@@ -700,7 +709,7 @@ it('identifies Expo Go host metadata in English rather than claiming it is the a
     nativeBuildVersion: '123',
   });
   jest.requireMock('expo-constants').default.executionEnvironment = 'storeClient';
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   expect(await screen.findByText('Expo Go host: 55.0.34 · build 123')).toBeTruthy();
 });
 it('shows unavailable when native build values are missing or blank', async () => {
@@ -708,14 +717,14 @@ it('shows unavailable when native build values are missing or blank', async () =
     nativeApplicationVersion: null,
     nativeBuildVersion: '  ',
   });
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   expect(await screen.findByText('No disponible · compilación No disponible')).toBeTruthy();
 });
 
 test('refreshes saved goal and cap when returning to Settings and ignores stale focus reads', async () => {
   await AsyncStorage.setItem('SRS_PREFS_V1', JSON.stringify({ newCardsPerDay: 10 }));
   mockGetDailyProgress.mockResolvedValue({ target: 5, count: 1 });
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   await screen.findByText('Meta de 5 tarjetas · Hasta 10 nuevas');
   let resolveOld!: (value: { target: number }) => void;
   mockGetDailyProgress.mockImplementationOnce(
@@ -736,7 +745,7 @@ test('refreshes saved goal and cap when returning to Settings and ignores stale 
 });
 
 test('marks goal summaries unavailable on focus read failure and recovers on the next focus', async () => {
-  const screen = render(<SettingsScreen />);
+  const screen = await renderSettings();
   await screen.findByText('Meta de 10 tarjetas · Hasta 10 nuevas');
   mockGetDailyProgress.mockRejectedValueOnce(new Error('read failed'));
   mockFocusEpoch++;
@@ -752,7 +761,7 @@ test('marks goal summaries unavailable on focus read failure and recovers on the
 });
 
 test('opens the theme picker with Classic as the default theme identity', async () => {
-  const ui = render(<SettingsScreen />);
+  const ui = await renderSettings();
   await ui.findByText('Tema');
   expect(ui.getByText('Clásico · Oscuro')).toBeTruthy();
   fireEvent.press(ui.getByText('Tema'));
@@ -760,7 +769,7 @@ test('opens the theme picker with Classic as the default theme identity', async 
 });
 
 test('exposes settings destinations as named buttons and version metadata as static information', async () => {
-  const ui = render(<SettingsScreen />);
+  const ui = await renderSettings();
   await ui.findByText('Meta de 10 tarjetas · Hasta 10 nuevas');
   expect(ui.getByRole('button', { name: /Tema/ })).toBeTruthy();
   expect(ui.queryByRole('button', { name: /1.2.3/ })).toBeNull();
@@ -768,7 +777,7 @@ test('exposes settings destinations as named buttons and version metadata as sta
 
 test('reports a failed language save and unlocks the control for retry', async () => {
   mockToggleLanguage.mockRejectedValueOnce(new Error('disk full'));
-  const ui = render(<SettingsScreen />);
+  const ui = await renderSettings();
   await ui.findByText('Meta de 10 tarjetas · Hasta 10 nuevas');
   await act(async () => fireEvent.press(ui.getByText('Idioma de interfaz')));
   expect(mockAlert).toHaveBeenCalledWith('No se pudo cambiar el idioma', expect.any(String));
@@ -785,7 +794,7 @@ test('prevents a second language change until the first change finishes saving',
         finish = resolve;
       }),
   );
-  const ui = render(<SettingsScreen />);
+  const ui = await renderSettings();
   await ui.findByText('Meta de 10 tarjetas · Hasta 10 nuevas');
   fireEvent.press(ui.getByRole('button', { name: /Idioma de interfaz/ }));
   expect(ui.getByRole('button', { name: /Idioma de interfaz/ })).toBeDisabled();
@@ -805,14 +814,14 @@ test.each([
   ['audio.title', 'AudioPreferences'],
 ] as const)('connects %s to its working settings screen', async (key, route) => {
   const { translate } = require('../../src/i18n/translations');
-  const ui = render(<SettingsScreen />);
+  const ui = await renderSettings();
   await ui.findByText('Meta de 10 tarjetas · Hasta 10 nuevas');
   fireEvent.press(ui.getByRole('button', { name: new RegExp(translate('es', key)) }));
   expect(mockNavigate).toHaveBeenCalledWith(route);
 });
 
 test('offers a full file backup before clipboard actions', async () => {
-  const ui = render(<SettingsScreen />);
+  const ui = await renderSettings();
   const buttons = ui.getAllByRole('button');
   const file = await ui.findByRole('button', { name: /^Guardar archivo de respaldo/ });
   const clipboard = ui.getByRole('button', { name: /^Copiar respaldo al portapapeles/ });
@@ -822,7 +831,7 @@ test('offers a full file backup before clipboard actions', async () => {
 test('opens the published privacy policy and support contact', async () => {
   const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   try {
-    const ui = render(<SettingsScreen />);
+    const ui = await renderSettings();
     await act(async () =>
       fireEvent.press(ui.getByRole('link', { name: 'Política de privacidad' })),
     );

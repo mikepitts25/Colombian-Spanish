@@ -575,7 +575,7 @@ test.each([
       await revealStudyCard(screen);
       await waitFor(() => expect(screen.getByText('Bien')).not.toBeDisabled());
     } else {
-      await screen.findByText('Selecciona un deck');
+      await screen.findByText('Selecciona un mazo');
     }
     expect(screen.queryByText('phrase first', { includeHiddenElements: true })).toBeNull();
     expect(screen.queryByText('phrase second', { includeHiddenElements: true })).toBeNull();
@@ -606,7 +606,7 @@ test.each([
       await waitFor(() => expect(screen.getByText('Bien')).not.toBeDisabled());
       expect((await getLastStudySession())?.queue).toEqual(remaining?.queue);
     } else {
-      await screen.findByText('Selecciona un deck');
+      await screen.findByText('Selecciona un mazo');
       expect(screen.queryByText('Continuar')).toBeNull();
       expect(screen.queryByText('Bien')).toBeNull();
     }
@@ -1023,7 +1023,7 @@ test.each([
     });
     if (target === 'capped')
       await screen.findByText(
-        'Alcanzaste el límite diario de tarjetas nuevas. Vuelve a los decks para repasar tarjetas estudiadas.',
+        'Alcanzaste el límite diario de tarjetas nuevas. Vuelve a los mazos para repasar tarjetas estudiadas.',
       );
     else
       await screen.findByText(

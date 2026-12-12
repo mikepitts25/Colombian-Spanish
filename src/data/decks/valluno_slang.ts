@@ -104,7 +104,7 @@ export const VallunoDeck: Deck = {
     },
     {
       id: 'val-009',
-      front: ` hacer la vuelta`,
+      front: `hacer la vuelta`,
       back: `to hang out`,
       example: `Vamos a hacer la vuelta en el parque. | Let's hang out at the park.`,
       tags: ['valluno', 'Cali', 'slang'],

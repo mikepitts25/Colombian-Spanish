@@ -36,7 +36,7 @@ function loadDataModule(file, cache = new Map()) {
   return module.exports;
 }
 
-function readAudioEntries(file) {
+function readAudioEntries(file, name = 'pronunciationAudio') {
   const source = ts.createSourceFile(
     file,
     fs.readFileSync(file, 'utf8'),
@@ -45,12 +45,16 @@ function readAudioEntries(file) {
   );
   const entries = [];
   function visit(node) {
-    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'pronunciationAudio') {
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === name) {
       if (!node.initializer || !ts.isObjectLiteralExpression(node.initializer)) {
         throw new Error('Audio manifest must be a static object');
       }
       for (const property of node.initializer.properties) {
-        if (!ts.isPropertyAssignment(property) || !ts.isStringLiteral(property.name)) {
+        if (
+          !ts.isPropertyAssignment(property) ||
+          (!ts.isStringLiteral(property.name) &&
+            !(name === 'dialogueAudio' && ts.isIdentifier(property.name)))
+        ) {
           throw new Error('Audio manifest entries must have literal IDs');
         }
         const call = property.initializer;

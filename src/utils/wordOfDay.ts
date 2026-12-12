@@ -4,6 +4,7 @@
 // future days, e.g. to schedule push notifications).
 
 import { Deck, FlashCard } from '../types';
+import { getCardRegister } from './register';
 import { localDayKey } from './calendarDay';
 
 export type WordOfDayPick = {
@@ -13,7 +14,7 @@ export type WordOfDayPick = {
 };
 
 // Prefer distinctly Colombian content for the daily word.
-const COLOMBIAN_PATTERN = /(slang|jerga|coloquial|colombia|paisa|coste[nñ]o|rolo|valluno)/;
+const COLOMBIAN_PATTERN = /(slang|jerga|coloquial|colombia|paisa|coste[nñ]o|rolo|valluno|boyac)/;
 
 export function dateKey(date: Date = new Date()): string {
   return localDayKey(date);
@@ -35,7 +36,7 @@ export function pickWordOfDay(
   getDeckName: (deck: Deck) => string = (deck) => deck.name,
 ): WordOfDayPick | undefined {
   const rows: WordOfDayPick[] = (decks || []).flatMap((deck) =>
-    (deck.cards || []).map((card) => ({
+    (deck.cards || []).filter(canSuggestCard).map((card) => ({
       deckId: deck.id,
       deckName: getDeckName(deck),
       card,
@@ -52,4 +53,14 @@ export function pickWordOfDay(
   // Sort by card id so the pick is independent of deck/storage order.
   const sorted = [...pool].sort((a, b) => a.card.id.localeCompare(b.card.id));
   return sorted[hashKey(dateKey(date)) % sorted.length];
+}
+
+export function canSuggestCard(card: FlashCard) {
+  const register = getCardRegister(card);
+  return (
+    !card.flagged &&
+    card.reviewStatus !== 'needs_native' &&
+    register !== 'vulgar' &&
+    register !== 'flirty'
+  );
 }

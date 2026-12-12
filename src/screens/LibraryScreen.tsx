@@ -10,6 +10,7 @@ import { useDeck } from '../hooks/useDeck';
 import { ALL_DECKS } from '../data/decks';
 import { FREE_DECK_IDS, isFreeOnlyRelease } from '../billing/catalog';
 import { AppTheme } from '../styles/appTheme';
+import { canSuggestCard } from '../utils/wordOfDay';
 import { getDeckDisplayName } from '../utils/deckCategories';
 
 export default function LibraryScreen() {
@@ -19,10 +20,27 @@ export default function LibraryScreen() {
   const { fontScale } = useWindowDimensions();
   const billing = usePurchases();
   const { ready, hasFullLibrary, legacyLibrary } = useDeck();
-  const [sampleId, setSampleId] = useState<string | null>(null);
+  const [selection, setSelection] = useState<{ id: string | null }>({ id: null });
+  const sampleId = selection.id;
+  const [expanded, setExpanded] = useState(false);
   const free = ALL_DECKS.filter((deck) => FREE_DECK_IDS.has(deck.id));
   const paid = isFreeOnlyRelease ? [] : ALL_DECKS.filter((deck) => !FREE_DECK_IDS.has(deck.id));
-  const previewable = isFreeOnlyRelease ? free : paid;
+  const sampleFor = (deck: (typeof ALL_DECKS)[number]) => deck.cards.find(canSuggestCard);
+  const featured =
+    paid.find((deck) => deck.id === sampleId) ??
+    paid.find((deck) => deck.id === 'deck-social-phrases') ??
+    paid[0];
+  const featuredCard = featured && sampleFor(featured);
+  const previewable = isFreeOnlyRelease
+    ? free
+    : expanded
+      ? paid
+      : paid.filter((deck) =>
+          ['deck-social-phrases', 'deck-paisa', 'deck-colombian-food', 'deck-boyacense'].includes(
+            deck.id,
+          ),
+        );
+  const top = React.useRef<ScrollView>(null);
   const blocked = billing.busy || !ready;
   function button(label: string, action: () => void, disabled = false, primary = false) {
     return (
@@ -67,20 +85,44 @@ export default function LibraryScreen() {
       <Text style={styles.note}>{t('library.restoreNote')}</Text>
     </>
   );
+  const freeSummary = (
+    <View style={styles.card}>
+      <Text accessibilityRole="header" style={styles.heading}>
+        {t('library.freeTitle')}
+      </Text>
+      <Text style={styles.body}>
+        {t('library.freeCount', {
+          decks: free.length,
+          cards: free.reduce((n, deck) => n + deck.cards.length, 0),
+        })}
+      </Text>
+      <Text style={styles.body}>{t('library.freeTools')}</Text>
+      {expanded &&
+        free.map((deck) => (
+          <Text key={deck.id} style={styles.body}>
+            {getDeckDisplayName(deck, language)}
+          </Text>
+        ))}
+    </View>
+  );
+  function preview(id: string) {
+    setSelection({ id: isFreeOnlyRelease && sampleId === id ? null : id });
+  }
+  React.useEffect(() => {
+    if (!isFreeOnlyRelease && selection.id) top.current?.scrollTo({ y: 0, animated: false });
+  }, [selection]);
   const collections = previewable.map((deck) => {
     const name = getDeckDisplayName(deck, language);
-    const sample = deck.cards[0];
+    const sample = sampleFor(deck);
     return (
       <View style={styles.card} key={deck.id}>
         <Text accessibilityRole="header" style={styles.heading}>
           {name}
         </Text>
         <Text style={styles.body}>{t('library.cardCount', { count: deck.cards.length })}</Text>
-        {sample &&
-          button(t('library.preview', { name }), () =>
-            setSampleId(sampleId === deck.id ? null : deck.id),
-          )}
-        {sampleId === deck.id && sample && (
+        {!sample && <Text style={styles.note}>{t('library.pendingSample')}</Text>}
+        {sample && button(t('library.preview', { name }), () => preview(deck.id))}
+        {isFreeOnlyRelease && sampleId === deck.id && sample && (
           <View style={styles.sample}>
             <Text style={styles.heading}>{t('library.sample')}</Text>
             <Text style={styles.body}>{sample.front}</Text>
@@ -93,37 +135,18 @@ export default function LibraryScreen() {
   });
   return (
     <SafeAreaView style={styles.wrap}>
-      <ScrollView key={fontScale} contentContainerStyle={styles.content}>
+      <ScrollView ref={top} key={fontScale} contentContainerStyle={styles.content}>
         {button(
           t(hasFullLibrary && !isFreeOnlyRelease ? 'library.continue' : 'library.continueFree'),
           () => nav.goBack(),
         )}
-        <Text accessibilityRole="header" style={styles.title}>
-          {t('library.title')}
-        </Text>
-        <Text style={styles.body}>
-          {t(isFreeOnlyRelease ? 'library.freeOnlyIntro' : 'library.intro')}
-        </Text>
-        <View style={styles.card}>
-          <Text accessibilityRole="header" style={styles.heading}>
-            {t('library.freeTitle')}
-          </Text>
-          <Text style={styles.body}>
-            {t('library.freeCount', {
-              decks: free.length,
-              cards: free.reduce((n, deck) => n + deck.cards.length, 0),
-            })}
-          </Text>
-          <Text style={styles.body}>{t('library.freeTools')}</Text>
-          {!isFreeOnlyRelease &&
-            free.map((deck) => (
-              <Text key={deck.id} style={styles.body}>
-                {getDeckDisplayName(deck, language)}
-              </Text>
-            ))}
-        </View>
         {isFreeOnlyRelease ? (
           <>
+            <Text accessibilityRole="header" style={styles.title}>
+              {t('library.title')}
+            </Text>
+            <Text style={styles.body}>{t('library.freeOnlyIntro')}</Text>
+            {freeSummary}
             {collections}
             <View style={styles.card}>
               <Text accessibilityRole="header" style={styles.heading}>
@@ -151,13 +174,40 @@ export default function LibraryScreen() {
                   cards: paid.reduce((n, deck) => n + deck.cards.length, 0),
                 })}
               </Text>
-              <Text style={styles.body}>{t('library.scope')}</Text>
+              {featuredCard && (
+                <View style={styles.sample} accessibilityLiveRegion="polite">
+                  <Text style={styles.note}>{t('library.sample')}</Text>
+                  <Text style={styles.note}>{getDeckDisplayName(featured, language)}</Text>
+                  <Text style={styles.heading}>{featuredCard.front}</Text>
+                  <Text style={styles.body}>{featuredCard.back}</Text>
+                  {!!featuredCard.example && (
+                    <Text style={styles.note}>
+                      {featuredCard.example
+                        .split('|')
+                        .map((line) => line.trim())
+                        .join('\n')}
+                    </Text>
+                  )}
+                </View>
+              )}
               {hasFullLibrary ? (
                 <>
                   <Text accessibilityRole="alert" style={styles.heading}>
                     {t('library.unlocked')}
                   </Text>
                   {legacyLibrary && <Text style={styles.body}>{t('library.legacy')}</Text>}
+                  {featured &&
+                    button(
+                      t('library.openDeck', { name: getDeckDisplayName(featured, language) }),
+                      () =>
+                        nav.navigate(
+                          'Root',
+                          { screen: 'Study', params: { autoStartDeckId: featured.id } },
+                          { pop: true },
+                        ),
+                      !ready,
+                      true,
+                    )}
                 </>
               ) : (
                 <>
@@ -178,12 +228,17 @@ export default function LibraryScreen() {
                   )}
                 </>
               )}
+              <Text style={styles.note}>{t('library.scope')}</Text>
               {storeControls}
             </View>
             <Text accessibilityRole="header" style={styles.heading}>
               {t('library.collections')}
             </Text>
+            {button(t(expanded ? 'library.collapse' : 'library.browseAll'), () =>
+              setExpanded(!expanded),
+            )}
             {collections}
+            {freeSummary}
           </>
         )}
         <Text style={styles.note}>{t('library.audio')}</Text>

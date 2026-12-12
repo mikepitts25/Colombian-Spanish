@@ -27,6 +27,7 @@ describe('region filters', () => {
       'costeno',
       'valluno',
       'llanero',
+      'boyacense',
     ]);
   });
 

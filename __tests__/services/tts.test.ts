@@ -5,7 +5,7 @@ import { getPrefs } from '../../src/storage/prefs';
 jest.mock('../../src/storage/prefs', () => ({
   getPrefs: jest.fn(async () => ({ speechRate: 0.98 })),
 }));
-import { speak, speakCard, stop } from '../../src/services/tts';
+import { speak, speakCard, speakDialogue, stop } from '../../src/services/tts';
 
 jest.mock('../../src/data/audioManifest', () => ({
   pronunciationAudio: {
@@ -430,4 +430,21 @@ test('reports the device utterance ending to its preview', async () => {
   await speakCard({ id: 'missing-card', front: 'hola' }, { loop: true, onPlaybackEnd });
   mockSpeak.mock.calls[0][1].onDone();
   expect(onPlaybackEnd).toHaveBeenCalledTimes(1);
+});
+
+jest.mock('../../src/data/dialogueAudio', () => ({ dialogueAudio: { tunja1: 1111 } }));
+it('plays the conversation recording slowly, releases it and never synthesizes missing prompts', async () => {
+  const player = makePlayer();
+  mockCreateAudioPlayer.mockReturnValue(player);
+  await speakDialogue('tunja1', 0.76);
+  expect(mockCreateAudioPlayer).toHaveBeenCalledWith(1111);
+  expect(player.setPlaybackRate).toHaveBeenCalledWith(0.76, 'high');
+  stop();
+  expect(player.remove).toHaveBeenCalledTimes(1);
+  await expect(speakDialogue('missing')).rejects.toThrow('Missing dialogue clip');
+  mockCreateAudioPlayer.mockImplementationOnce(() => {
+    throw Error('offline');
+  });
+  await expect(speakDialogue('tunja1')).rejects.toThrow('Required bundled audio');
+  expect(mockSpeak).not.toHaveBeenCalled();
 });

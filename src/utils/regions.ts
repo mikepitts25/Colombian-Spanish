@@ -9,7 +9,8 @@ export type RegionFilterId =
   | 'rolo'
   | 'costeno'
   | 'valluno'
-  | 'llanero';
+  | 'llanero'
+  | 'boyacense';
 
 export const REGION_FILTERS: { id: RegionFilterId; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -19,6 +20,7 @@ export const REGION_FILTERS: { id: RegionFilterId; label: string }[] = [
   { id: 'costeno', label: 'Costeño' },
   { id: 'valluno', label: 'Valluno' },
   { id: 'llanero', label: 'Llanero' },
+  { id: 'boyacense', label: 'Boyacá' },
 ];
 
 export const REGION_LABEL_KEYS: Record<RegionFilterId, TranslationKey> = {
@@ -29,6 +31,7 @@ export const REGION_LABEL_KEYS: Record<RegionFilterId, TranslationKey> = {
   costeno: 'region.costeno',
   valluno: 'region.valluno',
   llanero: 'region.llanero',
+  boyacense: 'region.boyacense',
 };
 
 const REGION_PATTERNS: Record<Exclude<RegionFilterId, 'all' | 'general'>, RegExp> = {
@@ -36,6 +39,7 @@ const REGION_PATTERNS: Record<Exclude<RegionFilterId, 'all' | 'general'>, RegExp
   rolo: /\b(rolo|cachaco|bogota)\b/,
   costeno: /\b(costeno|costena|caribe|barranquilla|cartagena|santa marta|costa)\b/,
   valluno: /\b(valluno|valle|cali|caleno|calena)\b/,
+  boyacense: /\b(boyaca|boyacense|tunja|duitama|sogamoso)\b/,
   llanero: /\b(llanero|llanera|llanos|llano|meta|casanare|arauca|vichada)\b/,
 };
 

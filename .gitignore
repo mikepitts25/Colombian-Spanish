@@ -48,3 +48,4 @@ android/local.properties
 
 # Python QA tools
 __pycache__/
+/docs/editorial/*-listening-review.html

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Colombian Spanish · Starter review</title>
+  <style>
+    body {
+      max-width: 680px;
+      margin: 2em auto;
+      background: #faf5eb;
+      color: #213e37;
+      font: 17px/1.5 system-ui;
+      padding: 0 16px;
+    }
+    article {
+      background: white;
+      border: 1px solid #dcd6c7;
+      border-radius: 20px;
+      padding: 22px;
+    }
+    header,
+    footer,
+    label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      border: 1px solid #8a9c92;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      color: white;
+      background: #18564c;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    audio,
+    textarea,
+    progress {
+      width: 100%;
+      accent-color: #18564c;
+    }
+    h1,
+    h2,
+    p {
+      margin: 4px 0 12px;
+    }
+    small {
+      display: block;
+      color: #54635d;
+    }
+    #cue {
+      background: #fff3cb;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    #cue:empty {
+      display: none;
+    }
+  </style>
+  <h1>Starter review</h1>
+  <small
+    >Colombian Spanish · Review notes only. Export before closing this page. No decisions are sent
+    or applied automatically.</small
+  >
+  <label>Reviewer <input id="reviewer" autocomplete="off" /></label>
+  <details>
+    <summary>Resume from a downloaded review</summary>
+    <label
+      >Open your matching notes <input id="resume" type="file" accept=".json,application/json"
+    /></label>
+    <small role="status" id="resumeStatus"></small>
+  </details>
+  <header>
+    <button id="prev">Previous</button
+    ><select id="jump" aria-label="Select card"></select
+    ><button id="next">Next</button>
+  </header>
+  <button id="pending">Next unfinished</button>
+  <progress id="progress"></progress
+  ><small id="count"></small>
+  <article>
+    <small id="deck"></small>
+    <small id="context"></small>
+    <h2 lang="es" id="phrase"></h2>
+    <p id="meaning"></p>
+    <p id="example"></p>
+    <p id="cue"></p>
+    <audio id="clip" controls preload="metadata"></audio>
+    <small id="playback" role="status"></small>
+    <label
+      >Text, example and context
+      <select id="text"></select
+    ></label>
+    <label
+      >Clip after listening
+      <select id="audio"></select
+    ></label>
+    <small
+      >Check meaning, Colombian usage, tone and prompt fit. Listen for transcript match,
+      pronunciation, stress, naturalness and audibility.</small
+    >
+    <label>Comments or correction<textarea rows="3" id="note"></textarea></label>
+  </article>
+  <footer><button id="export">Download review notes</button><small id="status"></small></footer>
+  <script type="application/json" id="cards">
+    /* INVENTORY */
+  </script>
+  <script>
+    const el = (id) => document.getElementById(id);
+    const cards = JSON.parse(el('cards').textContent);
+    const notes = cards.map(({ id, fingerprint, hash, cues, context }) => ({
+      id,
+      fingerprint,
+      hash,
+      cues,
+      context,
+      text: 'Pending',
+      audio: 'Pending',
+      note: '',
+    }));
+    let i = 0;
+    cards.forEach((card, j) => el('jump').add(new Option(j + 1 + ' · ' + card.text, j)));
+    for (const name of ['text', 'audio'])
+      for (const label of ['Pending', 'Accept', 'Revise']) el(name).add(new Option(label, label));
+    function count() {
+      const n = notes.filter((x) => x.text !== 'Pending' && x.audio !== 'Pending').length;
+      el('progress').max = notes.length;
+      el('progress').value = n;
+      el('count').textContent = n + ' of ' + notes.length + ' assessed for both text and audio';
+    }
+    const heard = new Set();
+    function playback() {
+      const allowed = heard.has(i) || notes[i].audio === 'Accept';
+      el('audio').querySelector('option[value="Accept"]').disabled = !allowed;
+      el('playback').textContent = allowed
+        ? ''
+        : 'Listen through the clip to enable audio acceptance.';
+    }
+    function show(index) {
+      i = index;
+      const c = cards[i];
+      el('jump').value = i;
+      el('prev').disabled = i === 0;
+      el('next').disabled = i === cards.length - 1;
+      el('deck').textContent = c.id + ' · ' + c.deck;
+      el('context').textContent = c.context;
+      el('phrase').textContent = c.text;
+      el('meaning').textContent = c.meaning;
+      el('example').textContent = c.example;
+      el('cue').textContent = c.cues.join(' / ');
+      const player = el('clip');
+      player.pause();
+      player.src = 'data:audio/mpeg;base64,' + c.audio;
+      player.onended = () => {
+        if (
+          i !== index ||
+          !player.ended ||
+          !player.played.length ||
+          player.played.start(0) > 0.08 ||
+          player.played.end(0) < player.duration - 0.08
+        )
+          return;
+        heard.add(index);
+        playback();
+      };
+      player.onerror = () => {
+        el('playback').textContent = 'Audio failed to load. Mark Revise and describe the problem.';
+      };
+      playback();
+      for (const name of ['text', 'audio', 'note']) el(name).value = notes[i][name];
+      count();
+    }
+    for (const name of ['text', 'audio', 'note'])
+      el(name).oninput = () => {
+        notes[i][name] = el(name).value;
+        count();
+      };
+    el('jump').onchange = () => show(Number(el('jump').value));
+    el('next').onclick = () => show(i + 1);
+    el('prev').onclick = () => show(i - 1);
+    function unfinished(start) {
+      for (let offset = 0; offset < notes.length; offset++) {
+        const index = (start + offset) % notes.length;
+        const row = notes[index];
+        if (row.text === 'Pending' || row.audio === 'Pending') return index;
+      }
+      return i;
+    }
+    el('pending').onclick = () => show(unfinished(i + 1));
+    function resume(saved) {
+      if (
+        typeof saved.reviewer !== 'string' ||
+        !saved.reviewer.trim() ||
+        !Array.isArray(saved.notes) ||
+        saved.notes.length !== notes.length
+      )
+        throw Error();
+      const valid = ['Pending', 'Accept', 'Revise'];
+      const restored = notes.map((entry, j) => {
+        const row = saved.notes[j];
+        if (
+          row.id !== entry.id ||
+          row.fingerprint !== entry.fingerprint ||
+          row.hash !== entry.hash ||
+          row.context !== entry.context ||
+          JSON.stringify(entry.cues) !== JSON.stringify(row.cues) ||
+          !valid.includes(row.text) ||
+          !valid.includes(row.audio) ||
+          typeof row.note !== 'string'
+        )
+          throw Error();
+        return { ...entry, text: row.text, audio: row.audio, note: row.note };
+      });
+      if (
+        notes.some((x) => x.text !== 'Pending' || x.audio !== 'Pending' || x.note) &&
+        !confirm('Replace the current notes? Export first to keep your changes.')
+      )
+        return 'Current notes kept.';
+      notes.splice(0, notes.length, ...restored);
+      el('reviewer').value = saved.reviewer;
+      show(unfinished(0));
+      return 'Notes restored.';
+    }
+    el('resume').onchange = async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      event.target.value = '';
+      try {
+        el('resumeStatus').textContent = resume(JSON.parse(await file.text()));
+      } catch {
+        el('resumeStatus').textContent =
+          'These notes do not match this review. Check the file and version.';
+      }
+    };
+    el('export').onclick = () => {
+      const reviewer = el('reviewer').value.trim();
+      if (!reviewer) {
+        el('status').textContent = 'Enter your name before exporting.';
+        el('reviewer').focus();
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(
+        new Blob(
+          [JSON.stringify({ reviewer, exportedAt: new Date().toISOString(), notes }, null, 2)],
+          { type: 'application/json' },
+        ),
+      );
+      a.download = 'starter-review.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      el('status').textContent = 'Export requested. Check your downloads.';
+    };
+    show(0);
+  </script>
+</html>

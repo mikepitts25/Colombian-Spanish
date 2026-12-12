@@ -55,6 +55,8 @@ jobs:
       - run: npm ci
       - run: npx expo prebuild --platform ${{ matrix.platform }} --no-install
       - run: npx expo export --platform ${{ matrix.platform }} --output-dir dist/${{ matrix.platform }}
+      - name: Verify packaged recordings and illustrations
+        run: node scripts/verify-library-export.js ${{ matrix.platform }} dist/${{ matrix.platform }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.platform }}-javascript-bundle

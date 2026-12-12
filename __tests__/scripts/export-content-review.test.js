@@ -15,8 +15,8 @@ test('exports every indexed card, prioritizes native review, and keeps provenanc
   const result = spawnSync(process.execPath, [script, '--output', output], { encoding: 'utf8' });
   expect(result.status).toBe(0);
   const report = JSON.parse(fs.readFileSync(output, 'utf8'));
-  expect(report.cards).toHaveLength(1392);
-  expect(new Set(report.cards.map((card) => card.cardId)).size).toBe(1392);
+  expect(report.cards).toHaveLength(1412);
+  expect(new Set(report.cards.map((card) => card.cardId)).size).toBe(1412);
   expect(report.cards[0].reviewStatus).toBe('needs_native');
   expect(report.cards.filter((card) => card.reviewStatus === 'needs_native')).toHaveLength(20);
   expect(report.cards.every((card) => card.audio.kind === 'generated')).toBe(true);

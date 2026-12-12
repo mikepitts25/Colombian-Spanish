@@ -30,6 +30,12 @@ export default function ExploreScreen() {
         ),
     },
     {
+      id: 'phrases',
+      title: t('nav.phrases'),
+      description: t('phrases.sub'),
+      onPress: () => nav.navigate('Phrases'),
+    },
+    {
       id: 'phrasebook',
       title: t('explore.phrasebook'),
       description: t('explore.phrasebookSub'),
@@ -50,9 +56,8 @@ export default function ExploreScreen() {
   ];
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView edges={['left', 'right', 'bottom']} style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>{t('explore.title')}</Text>
         <Text style={styles.subtitle}>{t('explore.sub')}</Text>
       </View>
 
@@ -82,11 +87,6 @@ const makeStyles = ({ colors }: AppTheme) =>
     header: {
       padding: spacing(3),
       paddingBottom: spacing(2),
-    },
-    title: {
-      color: colors.textPrimary,
-      fontSize: 28,
-      fontWeight: '800',
     },
     subtitle: {
       color: colors.textSecondary,

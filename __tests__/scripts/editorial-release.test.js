@@ -93,7 +93,7 @@ it('allows development hook but blocks the current unreviewed production library
   expect(run('preview').status).toBe(0);
   const production = run('production');
   expect(production.status).toBe(1);
-  expect(production.stderr).toContain('1392');
+  expect(production.stderr).toContain('1412');
 });
 it('requires a reason for an editorial decision', () => {
   expect(() => evaluateEditorial([deck], ledger([{ ...record(), note: '' }]))).toThrow();
@@ -106,7 +106,7 @@ it('explicitly identifies the owner-authorized TestFlight catalogue as awaiting 
   });
   expect(result.status).toBe(0);
   expect(result.stdout).toContain('Editorial-review TestFlight beta');
-  expect(result.stdout).toContain('1392');
+  expect(result.stdout).toContain('1412');
   expect(result.stdout).toContain('not accepted for public release');
 });
 it('exports no empty pack and rejects unsupported ledger schema', () => {

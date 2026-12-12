@@ -99,13 +99,20 @@ test('the Metro graph resolves only the verified catalogue, audio and café defi
     expect(cardIds.slice().sort()).toEqual(rows.map(({ id }) => id).sort());
     expect(cardIds).not.toContain('0001');
     const catalogue = readExport(generated(originals.scope), 'RELEASE_CATALOGUE');
-    expect(catalogue.stockCardIds).toHaveLength(1392);
+    expect(catalogue.stockCardIds).toHaveLength(1412);
     expect(catalogue.stockCardIds).toContain('0001');
-    expect(catalogue.stockDeckIds).toHaveLength(47);
+    expect(catalogue.stockDeckIds).toHaveLength(48);
     expect(catalogue.stockDeckIds).toContain('deck-actions');
 
+    expect(JSON.parse(generated('src/exercises/dialoguePacks.json'))).toEqual([]);
+    expect(readExport(generated('src/data/dialogueAudio.ts'), 'dialogueAudio')).toEqual({});
+    expect(() => resolve(asset('assets/audio/dialogue/tunja1.mp3'))).toThrow(/Unapproved asset/);
     const audio = generated(originals.audio);
     expect(audio.match(/require\(/g)).toHaveLength(rows.length);
+    expect(generated('src/data/practiceArt.ts')).toBe(
+      'export const marketArt = null;\nexport const invitationArt = null;\n',
+    );
+    expect(() => resolve(asset('assets/practice/market.jpg'))).toThrow(/Unapproved asset/);
     expect(audio).toContain('assets/audio/pronunciation/1148.mp3');
     expect(audio).not.toContain('assets/audio/pronunciation/0001.mp3');
     const visits = readExport(generated(originals.visits), 'ADVENTURES');

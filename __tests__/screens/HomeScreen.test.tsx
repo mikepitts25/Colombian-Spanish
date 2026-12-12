@@ -289,7 +289,7 @@ describe('HomeScreen quick actions', () => {
 
     await waitFor(() => expect(getByText('Repasar tarjetas')).toBeTruthy());
     expect(getByText('Herramientas')).toBeTruthy();
-    expect(getByText('Decks para repasar')).toBeTruthy();
+    expect(getByText('Mazos para repasar')).toBeTruthy();
     expect(getByText('Ver todos los temas')).toBeTruthy();
   });
 

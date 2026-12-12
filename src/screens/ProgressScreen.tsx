@@ -1,3 +1,4 @@
+import { availableDialogues, recallTurn } from '../exercises/dialogues';
 import PracticePassport from '../components/PracticePassport';
 import Pressable from '../components/ThemedPressable';
 import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
@@ -10,12 +11,14 @@ import { getDailyProgress, getStudyStreak } from '../storage/storage';
 import { useDeck } from '../hooks/useDeck';
 import { useNavigation } from '@react-navigation/native';
 import { useLanguage } from '../context/LanguageContext';
-import { getLearningEvents } from '../storage/learningEvents';
+import type { Deck } from '../types';
+import { getLearningEvents, LearningEvent } from '../storage/learningEvents';
 import { useFocusedAsync } from '../hooks/useFocusedAsync';
 import { summarizePracticeEvidence } from '../utils/practiceEvidence';
 import { buildSessionQueue, isNewCard } from '../utils/srs';
 import { getPrefs } from '../storage/prefs';
-import { localDayKey } from '../utils/calendarDay';
+import { canSuggestCard } from '../utils/wordOfDay';
+import { dayDistance, localDayKey } from '../utils/calendarDay';
 import { readAdventures } from '../storage/adventures';
 import { resolveAdventure } from '../adventures/content';
 import { FREE_DECK_IDS, isPaidBundledCard } from '../billing/catalog';
@@ -138,8 +141,20 @@ export default function ProgressScreen() {
         !event.missionId &&
         isToday(event.occurredAt),
     );
+  const [revealedId, reveal] = useState('');
+  const dialogues = useMemo(() => availableDialogues(decks ?? []), [decks]);
+  const dialogueToday = snapshot.history.events.some(
+    (event) =>
+      event.exercise?.id.startsWith('dialogue:') &&
+      isToday(event.occurredAt) &&
+      recallTurn(event, dialogues),
+  );
+  const recall = useMemo(
+    () => yesterdayCard(snapshot.history.events, snapshot.now, today, decks, dialogues),
+    [snapshot.history.events, snapshot.now, today, decks, dialogues],
+  );
   const quizToday = recognition.some((event) => isToday(event.occurredAt));
-  const hasStory = !!lastVisit || reviewedToday || quizToday;
+  const hasStory = !!lastVisit || reviewedToday || quizToday || dialogueToday;
   const historyUnavailable = snapshot.history.unavailable || snapshot.passport.unavailable;
   const newLimit = Math.min(STARTER_REVIEW_LIMIT, snapshot.newRemaining);
   const freeDecks = (decks || []).filter(
@@ -285,6 +300,7 @@ export default function ProgressScreen() {
             </Text>
           )}
           {reviewedToday && <Text style={styles.dailySub}>{t('progress.story.reviewed')}</Text>}
+          {dialogueToday && <Text style={styles.dailySub}>{t('progress.story.dialogue')}</Text>}
           {quizToday && <Text style={styles.dailySub}>{t('progress.story.quiz')}</Text>}
           {historyUnavailable && (
             <Text accessibilityRole="alert" style={styles.dailySub}>
@@ -318,6 +334,38 @@ export default function ProgressScreen() {
           )}
         </View>
 
+        {ready && recall && (
+          <View style={styles.dailyCard}>
+            <Text accessibilityRole="header" style={styles.dailyTitle}>
+              {t('progress.recall.title')}
+            </Text>
+            <Text style={styles.dailySub}>{t('progress.recall.prompt')}</Text>
+            {recall.turn && <Text style={styles.dailySub}>{recall.turn.line}</Text>}
+            <Text style={styles.dailyTitle}>
+              {recall.turn ? recall.turn[language] : recall.card.back}
+            </Text>
+            {revealedId === recall.key && (
+              <View accessibilityLiveRegion="polite">
+                <Text style={styles.dailyTitle}>
+                  {recall.turn?.answers[0] ?? recall.card.front}
+                </Text>
+                {!recall.turn && !!recall.card.example && (
+                  <Text style={styles.dailySub}>{recall.card.example.split('|')[0].trim()}</Text>
+                )}
+              </View>
+            )}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ expanded: revealedId === recall.key }}
+              style={styles.studyMoreBtn}
+              onPress={() => reveal(revealedId === recall.key ? '' : recall.key)}
+            >
+              <Text style={styles.studyMoreText}>
+                {t(revealedId === recall.key ? 'progress.recall.hide' : 'progress.recall.show')}
+              </Text>
+            </Pressable>
+          </View>
+        )}
         <PracticePassport />
 
         {/* Streak hero */}
@@ -729,3 +777,29 @@ const makeStyles = ({ colors }: AppTheme) =>
     motivTitle: { color: colors.brand, fontSize: 14, fontWeight: '800' },
     motivText: { color: colors.textSecondary, fontSize: 13, lineHeight: 18 },
   });
+
+function yesterdayCard(
+  events: LearningEvent[],
+  now: number,
+  today: string,
+  decks: Deck[],
+  dialogues: ReturnType<typeof availableDialogues>,
+) {
+  const seen = new Set<string>();
+
+  for (let i = events.length - 1; i >= 0; i--) {
+    const event = events[i];
+    if (event.missionId || event.occurredAt > now || seen.has(event.cardId)) continue;
+    seen.add(event.cardId);
+    if (event.occurredAt < now - 3 * 86400000) break;
+    if (dayDistance(localDayKey(new Date(event.occurredAt)), today) !== 1) continue;
+    const card = decks
+      ?.find((d) => d.id === event.deckId)
+      ?.cards.find((c) => c.id === event.cardId);
+    if (card && canSuggestCard(card)) {
+      const turn = recallTurn(event, dialogues);
+      if (event.exercise?.id.startsWith('dialogue:') && !turn) continue;
+      return { key: event.id, card, turn };
+    }
+  }
+}

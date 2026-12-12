@@ -1,0 +1,18 @@
+export const dialogueAudio: Record<string, number> = {
+  driver1: require('../../assets/audio/dialogue/driver1.mp3'),
+  driver2: require('../../assets/audio/dialogue/driver2.mp3'),
+  driver3: require('../../assets/audio/dialogue/driver3.mp3'),
+  lunch1: require('../../assets/audio/dialogue/lunch1.mp3'),
+  lunch2: require('../../assets/audio/dialogue/lunch2.mp3'),
+  lunch3: require('../../assets/audio/dialogue/lunch3.mp3'),
+  plan1: require('../../assets/audio/dialogue/plan1.mp3'),
+  plan2: require('../../assets/audio/dialogue/plan2.mp3'),
+  plan3: require('../../assets/audio/dialogue/plan3.mp3'),
+  tunja1: require('../../assets/audio/dialogue/tunja1.mp3'),
+  tunja2: require('../../assets/audio/dialogue/tunja2.mp3'),
+  tunja3: require('../../assets/audio/dialogue/tunja3.mp3'),
+  driver4: require('../../assets/audio/dialogue/driver4.mp3'),
+  lunch4: require('../../assets/audio/dialogue/lunch4.mp3'),
+  plan4: require('../../assets/audio/dialogue/plan4.mp3'),
+  tunja4: require('../../assets/audio/dialogue/tunja4.mp3'),
+};

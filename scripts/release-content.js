@@ -93,6 +93,9 @@ function run(args, root = path.join(__dirname, '..'), env = process.env) {
         `Deck release blocked: ${report.blockedIds.length} cards lack current attributed text acceptance. See docs/editorial/RELEASE_WORKFLOW.md.`,
       );
     if (!report.cards.length) throw new Error('Cannot release an empty deck library');
+    const validation = require('./validate-project').validateProject(root);
+    if (validation.errors.length) throw Error(validation.errors.join('\n'));
+    require('./check-dialogue-audio').verifyDialogues(root);
     console.log(`All ${report.cards.length} bundled deck cards have current text acceptance.`);
   } else if (args.length === 2 && args[0] === '--output' && args[1]) {
     if (!report.releaseDecks.length)

@@ -13,7 +13,7 @@ const KEY = 'SRS_PREFS_V1';
 export type UiLanguage = 'es' | 'en';
 
 export type LearningReason = 'travel' | 'move' | 'love' | 'work' | 'culture' | 'general';
-export type HomeRegion = 'all' | 'paisa' | 'rolo' | 'costeno' | 'valluno' | 'llanero';
+export type HomeRegion = 'all' | 'paisa' | 'rolo' | 'costeno' | 'valluno' | 'llanero' | 'boyacense';
 
 export type Prefs = {
   themeId: ThemeId;
@@ -53,7 +53,15 @@ export const LEARNING_REASONS: LearningReason[] = [
   'culture',
   'general',
 ];
-export const HOME_REGIONS: HomeRegion[] = ['all', 'paisa', 'rolo', 'costeno', 'valluno', 'llanero'];
+export const HOME_REGIONS: HomeRegion[] = [
+  'all',
+  'paisa',
+  'rolo',
+  'costeno',
+  'valluno',
+  'llanero',
+  'boyacense',
+];
 
 function normalizeUiLanguage(value: unknown): UiLanguage {
   return value === 'en' || value === 'es' ? value : DEFAULTS.uiLanguage;

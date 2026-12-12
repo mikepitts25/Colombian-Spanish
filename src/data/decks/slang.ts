@@ -8,8 +8,9 @@ export const SlangDeck: Deck = {
   cards: [
     {
       id: '0161',
+      register: 'vulgar',
       front: 'chimba',
-      back: 'awesome / cool',
+      back: 'awesome / cool (can sound crude, avoid in formal settings)',
       example: '¡Qué chimba de concierto anoche! | What a great concert last night!',
       tags: ['slang', 'Colombia', 'coloquial'],
       createdAt: 1754759195954,
@@ -189,8 +190,9 @@ export const SlangDeck: Deck = {
     },
     {
       id: '0176',
+      register: 'vulgar',
       front: 'gonorrea',
-      back: 'jerk / intense',
+      back: 'a harsh insult / an intense situation (vulgar, avoid using it)',
       example: 'Ese man es un gonorrea. | That guy is awful.',
       tags: ['slang', 'Colombia', 'coloquial'],
       createdAt: 1754759195954,

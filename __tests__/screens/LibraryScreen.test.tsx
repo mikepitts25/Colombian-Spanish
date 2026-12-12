@@ -7,10 +7,11 @@ import { PurchaseProvider } from '../../src/context/PurchaseContext';
 import { DeckProvider, useDeckContext } from '../../src/context/DeckContext';
 import { BillingClient, PRODUCT_ID } from '../../src/billing/service';
 
+const mockNavigate = jest.fn();
 const mockBack = jest.fn();
 let mockLanguage = 'en';
 jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({ goBack: mockBack }),
+  useNavigation: () => ({ goBack: mockBack, navigate: mockNavigate }),
   useFocusEffect: (cb: () => void) => require('react').useEffect(cb, [cb]),
 }));
 jest.mock('../../src/context/LanguageContext', () => ({
@@ -61,12 +62,27 @@ it('shows localized one-time checkout, a real sample and free learning; purchase
   const buy = await ui.findByRole('button', { name: 'Unlock library · 19,99 €' });
   await waitFor(() => expect(ui.getByTestId('accessible-count').props.children).toBe(10));
   expect(ui.getByText('One-time purchase. No subscription.')).toBeTruthy();
-  fireEvent.press(ui.getAllByRole('button', { name: /Preview collection:/ })[0]);
+  expect(ui.getByText('¿Quieres tomar tinto?')).toBeTruthy();
+  expect(ui.getAllByRole('button', { name: /Preview collection:/ })).toHaveLength(4);
+  fireEvent.press(ui.getByText('Preview collection: Boyacá · Slang and local life'));
+  expect(ui.getByText('sumercé')).toBeTruthy();
+  fireEvent.press(ui.getByText('Show all collections'));
+  expect(ui.getAllByRole('button', { name: /Preview collection:/ })).toHaveLength(37);
+  expect(ui.queryByText('Preview collection: Llanero Slang')).toBeNull();
+  expect(ui.getByText('Sample awaiting review.')).toBeTruthy();
+  fireEvent.press(ui.getByText('Preview collection: Paisa Slang'));
+  expect(ui.getByText('parce')).toBeTruthy();
   expect(ui.getByText('Sample phrase')).toBeTruthy();
   fireEvent.press(buy);
   await ui.findByText('Your full library is unlocked.');
-  expect(ui.getByTestId('accessible-count').props.children).toBe(47);
+  expect(ui.getByTestId('accessible-count').props.children).toBe(48);
   expect(ui.queryByRole('button', { name: /Unlock library ·/ })).toBeNull();
+  fireEvent.press(ui.getByText('Practice Paisa Slang'));
+  expect(mockNavigate).toHaveBeenCalledWith(
+    'Root',
+    { screen: 'Study', params: { autoStartDeckId: 'deck-paisa' } },
+    { pop: true },
+  );
   fireEvent.press(ui.getByRole('button', { name: 'Continue learning' }));
   expect(mockBack).toHaveBeenCalledTimes(1);
 });
@@ -75,7 +91,7 @@ it('offers restore even when the store product cannot load', async () => {
   const restore = await ui.findByRole('button', { name: 'Restore purchases' });
   await act(async () => fireEvent.press(restore));
   await ui.findByText('Your full library is unlocked.');
-  expect(ui.getByTestId('accessible-count').props.children).toBe(47);
+  expect(ui.getByTestId('accessible-count').props.children).toBe(48);
 });
 it('never advertises a checkout price when billing is unconfigured', async () => {
   const ui = open(null);
