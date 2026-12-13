@@ -8866,116 +8866,165 @@
       "line": 770
     },
     {
-      "key": "src/screens/SettingsScreen.tsx|restoreDanger|1",
-      "base": "src/screens/SettingsScreen.tsx|restoreDanger",
-      "path": "src/screens/SettingsScreen.tsx",
-      "role": "restoreDanger",
-      "line": 316
-    },
-    {
       "key": "src/screens/SettingsScreen.tsx|brand|1",
       "base": "src/screens/SettingsScreen.tsx|brand",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "brand",
-      "line": 325
+      "line": 397
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|restoreDanger|1",
+      "base": "src/screens/SettingsScreen.tsx|restoreDanger",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "restoreDanger",
+      "line": 405
     },
     {
       "key": "src/screens/SettingsScreen.tsx|restoreDanger|2",
       "base": "src/screens/SettingsScreen.tsx|restoreDanger",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "restoreDanger",
-      "line": 333
+      "line": 414
     },
     {
       "key": "src/screens/SettingsScreen.tsx|textPrimary|1",
       "base": "src/screens/SettingsScreen.tsx|textPrimary",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "textPrimary",
-      "line": 344
+      "line": 426
     },
     {
       "key": "src/screens/SettingsScreen.tsx|surface|1",
       "base": "src/screens/SettingsScreen.tsx|surface",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "surface",
-      "line": 497
+      "line": 645
     },
     {
       "key": "src/screens/SettingsScreen.tsx|brand|2",
       "base": "src/screens/SettingsScreen.tsx|brand",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "brand",
-      "line": 499
-    },
-    {
-      "key": "src/screens/SettingsScreen.tsx|textPrimary|2",
-      "base": "src/screens/SettingsScreen.tsx|textPrimary",
-      "path": "src/screens/SettingsScreen.tsx",
-      "role": "textPrimary",
-      "line": 502
-    },
-    {
-      "key": "src/screens/SettingsScreen.tsx|bg|1",
-      "base": "src/screens/SettingsScreen.tsx|bg",
-      "path": "src/screens/SettingsScreen.tsx",
-      "role": "bg",
-      "line": 503
-    },
-    {
-      "key": "src/screens/SettingsScreen.tsx|textPrimary|3",
-      "base": "src/screens/SettingsScreen.tsx|textPrimary",
-      "path": "src/screens/SettingsScreen.tsx",
-      "role": "textPrimary",
-      "line": 507
-    },
-    {
-      "key": "src/screens/SettingsScreen.tsx|textTertiary|1",
-      "base": "src/screens/SettingsScreen.tsx|textTertiary",
-      "path": "src/screens/SettingsScreen.tsx",
-      "role": "textTertiary",
-      "line": 514
+      "line": 647
     },
     {
       "key": "src/screens/SettingsScreen.tsx|surface|2",
       "base": "src/screens/SettingsScreen.tsx|surface",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "surface",
-      "line": 522
+      "line": 654
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|textPrimary|2",
+      "base": "src/screens/SettingsScreen.tsx|textPrimary",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "textPrimary",
+      "line": 656
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|bg|1",
+      "base": "src/screens/SettingsScreen.tsx|bg",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "bg",
+      "line": 657
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|surface|3",
+      "base": "src/screens/SettingsScreen.tsx|surface",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "surface",
+      "line": 669
     },
     {
       "key": "src/screens/SettingsScreen.tsx|border|1",
       "base": "src/screens/SettingsScreen.tsx|border",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "border",
-      "line": 524
+      "line": 674
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|textPrimary|3",
+      "base": "src/screens/SettingsScreen.tsx|textPrimary",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "textPrimary",
+      "line": 688
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|brand|3",
+      "base": "src/screens/SettingsScreen.tsx|brand",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "brand",
+      "line": 693
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|onBrand|1",
+      "base": "src/screens/SettingsScreen.tsx|onBrand",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "onBrand",
+      "line": 694
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|surfacePressed|1",
+      "base": "src/screens/SettingsScreen.tsx|surfacePressed",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "surfacePressed",
+      "line": 695
     },
     {
       "key": "src/screens/SettingsScreen.tsx|textPrimary|4",
       "base": "src/screens/SettingsScreen.tsx|textPrimary",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "textPrimary",
-      "line": 539
+      "line": 700
     },
     {
       "key": "src/screens/SettingsScreen.tsx|textSecondary|1",
       "base": "src/screens/SettingsScreen.tsx|textSecondary",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "textSecondary",
-      "line": 540
+      "line": 707
     },
     {
-      "key": "src/screens/SettingsScreen.tsx|textSecondary|2",
-      "base": "src/screens/SettingsScreen.tsx|textSecondary",
+      "key": "src/screens/SettingsScreen.tsx|surface|4",
+      "base": "src/screens/SettingsScreen.tsx|surface",
       "path": "src/screens/SettingsScreen.tsx",
-      "role": "textSecondary",
-      "line": 541
+      "role": "surface",
+      "line": 715
     },
     {
       "key": "src/screens/SettingsScreen.tsx|border|2",
       "base": "src/screens/SettingsScreen.tsx|border",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "border",
-      "line": 542
+      "line": 717
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|textPrimary|5",
+      "base": "src/screens/SettingsScreen.tsx|textPrimary",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "textPrimary",
+      "line": 733
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|textSecondary|2",
+      "base": "src/screens/SettingsScreen.tsx|textSecondary",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "textSecondary",
+      "line": 734
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|textSecondary|3",
+      "base": "src/screens/SettingsScreen.tsx|textSecondary",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "textSecondary",
+      "line": 735
+    },
+    {
+      "key": "src/screens/SettingsScreen.tsx|border|3",
+      "base": "src/screens/SettingsScreen.tsx|border",
+      "path": "src/screens/SettingsScreen.tsx",
+      "role": "border",
+      "line": 738
     },
     {
       "key": "src/screens/SituationsScreen.tsx|bg|1",
