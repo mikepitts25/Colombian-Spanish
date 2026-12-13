@@ -1102,24 +1102,19 @@ export default function StudyScreen() {
           <Text accessibilityRole="header" style={styles.deckTitle}>
             {deckTitle}
           </Text>
-          <View style={[styles.studyHeaderActions, largeText && styles.wrapped]}>
-            {card && (
-              <Pressable
-                style={styles.favoriteBtn}
-                accessibilityLabel={
-                  card.favorite ? t('study.favorite.remove') : t('study.favorite.save')
-                }
-                onPress={() => toggleFavorite(card.id)}
-              >
-                <Text allowFontScaling={false} accessible={false} style={styles.favoriteBtnText}>
-                  {card.favorite ? '★' : '☆'}
-                </Text>
-              </Pressable>
-            )}
-            <View style={styles.cardsLeftPill}>
-              <Text style={styles.cardsLeftText}>{t('study.cardsLeft', { count: remaining })}</Text>
-            </View>
-          </View>
+          {card && (
+            <Pressable
+              style={styles.favoriteBtn}
+              accessibilityLabel={
+                card.favorite ? t('study.favorite.remove') : t('study.favorite.save')
+              }
+              onPress={() => toggleFavorite(card.id)}
+            >
+              <Text allowFontScaling={false} accessible={false} style={styles.favoriteBtnText}>
+                {card.favorite ? '★' : '☆'}
+              </Text>
+            </Pressable>
+          )}
         </View>
 
         <View style={[styles.deckTitleRow, styles.wrapped]}>
@@ -1146,8 +1141,11 @@ export default function StudyScreen() {
           </Pressable>
         </View>
 
-        <View style={styles.progressTrack}>
-          <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
+        <View style={styles.progressRow}>
+          <View style={styles.progressTrack}>
+            <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
+          </View>
+          <Text style={styles.cardsLeftText}>{t('study.cardsLeft', { count: remaining })}</Text>
         </View>
 
         {regionFiltersOpen && (
@@ -1502,12 +1500,21 @@ const makeStyles = ({ colors }: AppTheme) =>
     },
     resumeEmptyText: { color: colors.textSecondary, fontSize: 13, lineHeight: 18 },
 
+    progressRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'flex-end',
+      flexWrap: 'wrap',
+      gap: 10,
+      marginHorizontal: 18,
+      marginBottom: 12,
+    },
     progressTrack: {
+      flexGrow: 1,
+      flexBasis: 96,
       height: 8,
       backgroundColor: colors.neutralWash,
       borderRadius: 999,
-      marginHorizontal: 18,
-      marginBottom: 12,
       overflow: 'hidden',
     },
     progressFill: {
@@ -1543,12 +1550,6 @@ const makeStyles = ({ colors }: AppTheme) =>
       marginHorizontal: 18,
       marginBottom: 12,
     },
-    studyHeaderActions: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-      flexShrink: 1,
-    },
     favoriteBtn: {
       width: 48,
       height: 48,
@@ -1571,15 +1572,6 @@ const makeStyles = ({ colors }: AppTheme) =>
       fontSize: 22,
       fontWeight: '900',
       flexShrink: 1,
-    },
-    cardsLeftPill: {
-      flexShrink: 1,
-      paddingHorizontal: 12,
-      paddingVertical: 7,
-      borderRadius: 20,
-      backgroundColor: colors.selectedWash,
-      borderWidth: 1.5,
-      borderColor: colors.brand,
     },
     cardsLeftText: { color: colors.brand, fontSize: 13, fontWeight: '800' },
 
