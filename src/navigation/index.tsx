@@ -20,6 +20,7 @@ import VoicePracticeScreen from '../screens/VoicePracticeScreen';
 import MissionScreen from '../screens/MissionScreen';
 import HomeScreen from '../screens/HomeScreen';
 import DailyPlanScreen from '../screens/DailyPlanScreen';
+import ExtraPracticeScreen from '../screens/ExtraPracticeScreen';
 import StudyScreen from '../screens/StudyScreen';
 import ProgressScreen from '../screens/ProgressScreen';
 import SettingsScreen from '../screens/SettingsScreen';
@@ -261,6 +262,11 @@ export default function RootNavigator() {
           />
         </>
       )}
+      <Stack.Screen
+        name="ExtraPractice"
+        component={ExtraPracticeScreen}
+        options={{ ...stackHeaderOpts, title: t('study.extraPractice') }}
+      />
       <Stack.Screen
         name="Quiz"
         component={QuizScreen}

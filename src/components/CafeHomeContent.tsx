@@ -18,6 +18,7 @@ export default function CafeHomeContent({
   adventure,
   children,
   onPrimary,
+  onPractice,
   onBrowse,
   onManage,
 }: {
@@ -26,6 +27,7 @@ export default function CafeHomeContent({
   adventure: ReactNode;
   children: ReactNode;
   onPrimary: () => void;
+  onPractice?: () => void;
   onBrowse: () => void;
   onManage: (id: string) => void;
 }) {
@@ -183,6 +185,16 @@ export default function CafeHomeContent({
                 </Text>
               )}
             </Pressable>
+            {onPractice && (
+              <Pressable
+                accessibilityRole="button"
+                disabled={model.pending}
+                onPress={onPractice}
+                style={styles.link}
+              >
+                <Text style={styles.linkText}>{t('study.keepStudying')}</Text>
+              </Pressable>
+            )}
             {model.kind !== 'browse' && model.kind !== 'loading' && model.kind !== 'readError' && (
               <Pressable
                 accessibilityRole="button"

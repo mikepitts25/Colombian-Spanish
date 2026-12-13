@@ -379,6 +379,25 @@ export default function StudyScreen() {
     setTopicBrowserOpen(true);
   }
 
+  function studyNextBatch() {
+    if (!activeDeck || navigationBlocked || checkpointBlocked.current) return;
+    if (dailyPlan.current) {
+      nav.navigate('DailyPlan', { planId: dailyPlan.current });
+      return;
+    }
+    const matches = (item: FlashCard) => cardMatchesRegion(item, activeRegion, activeDeck.name);
+    // A session can end before the daily allowance runs out.
+    if (getStudyBatch(activeRegion === 'all' ? 15 : 100).some(matches)) {
+      if (startSession(activeDeck.id)) setActiveRegion(activeRegion);
+      return;
+    }
+    if (activeDeck.cards.some(matches)) {
+      nav.navigate('ExtraPractice', { deckId: activeDeck.id, region: activeRegion });
+    } else {
+      nav.navigate('ExtraPractice');
+    }
+  }
+
   async function continueCurrentSession() {
     if (navigationBlocked || checkpointBlocked.current || !activeDeck) return;
     const version = sessionVersion.current;
@@ -401,8 +420,14 @@ export default function StudyScreen() {
             ...(boundedLimits.current ? { limits: { ...boundedLimits.current } } : {}),
           },
         })
-      )
+      ) {
         setGradeError('stale');
+      } else if (!queuedCardIds.length) {
+        setResumeLoadError(false);
+        checkpointBlocked.current = false;
+        studyNextBatch();
+        return;
+      }
       setResumeLoadError(false);
       setTopicBrowserOpen(false);
     } catch {
@@ -1218,6 +1243,19 @@ export default function StudyScreen() {
             <Text style={styles.noDeckSub}>
               {t(sessionComplete ? 'study.sessionComplete.sub' : 'study.caughtUp.sub')}
             </Text>
+            {!dailyPlan.current &&
+              activeDeck.cards.some((item) =>
+                cardMatchesRegion(item, activeRegion, activeDeck.name),
+              ) && (
+                <Pressable
+                  accessibilityRole="button"
+                  style={styles.quizCta}
+                  disabled={navigationBlocked}
+                  onPress={studyNextBatch}
+                >
+                  <Text style={styles.quizCtaText}>{t('study.keepStudying')}</Text>
+                </Pressable>
+              )}
             <Pressable
               style={styles.quizCta}
               onPress={() =>

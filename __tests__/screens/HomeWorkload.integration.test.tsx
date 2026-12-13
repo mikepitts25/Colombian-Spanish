@@ -354,6 +354,7 @@ it('completed today remains optional, then a new day starts one fresh exact plan
     const setup = await setupHome(false, stored);
     ui = setup.ui;
     expect(ui.getByRole('button', { name: 'View completed plan' })).toBeTruthy();
+    expect(ui.getByRole('button', { name: 'Keep studying' })).toBeTruthy();
     expect(ui.queryByRole('button', { name: 'Review cards' })).toBeNull();
     jest.setSystemTime(new Date(2032, 0, 9, 12));
     const foreground = (state: AppStateStatus) =>

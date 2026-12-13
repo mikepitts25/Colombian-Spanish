@@ -115,6 +115,9 @@ test('completion describes the reviewed cards and lets the learner finish for to
   expect(done.queryByTestId('mission-identity')).toBeNull();
   expect(done.queryByRole('button', { name: 'End plan' })).toBeNull();
   expect(done.getByRole('button', { name: 'Browse practice' })).toBeTruthy();
+  fireEvent.press(done.getByRole('button', { name: 'Keep studying' }));
+  expect(mockNavigate).toHaveBeenCalledWith('ExtraPractice');
+  mockNavigate.mockClear();
   fireEvent.press(done.getByRole('button', { name: 'Finish for today' }));
   expect(mockNavigate).toHaveBeenCalledTimes(1);
   expect(mockNavigate).toHaveBeenCalledWith('Root', { screen: 'Home' }, { pop: true });

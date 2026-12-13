@@ -5,6 +5,7 @@ import '@testing-library/jest-native/extend-expect';
 import React from 'react';
 import { Dimensions, ScrollView } from 'react-native';
 import { render, fireEvent, waitFor, act, within } from '@testing-library/react-native';
+import ExtraPracticeScreen from '../../src/screens/ExtraPracticeScreen';
 import StudyScreen from '../../src/screens/StudyScreen';
 import { FlashCard, Deck } from '../../src/types';
 
@@ -342,7 +343,11 @@ describe('StudyScreen session', () => {
     fireEvent.press(await screen.findByText('Comunicación'));
 
     await waitFor(() => expect(screen.getByText('¡Bacano! Todo al día')).toBeTruthy());
-    expect(screen.getByText('No hay más tarjetas por ahora. Vuelve mañana.')).toBeTruthy();
+    fireEvent.press(screen.getByText('Seguir estudiando'));
+    expect(mockNavigate).toHaveBeenCalledWith('ExtraPractice', {
+      deckId: GREETINGS_DECK.id,
+      region: 'all',
+    });
     await waitFor(() => expect(mockGetDailyProgress).toHaveBeenCalled());
   });
 
@@ -614,6 +619,11 @@ describe('StudyScreen queue stability', () => {
       fireEvent.press(screen.getByText('Bien'));
     });
     await waitFor(() => expect(screen.getByText('Sesión terminada')).toBeTruthy());
+    fireEvent.press(screen.getByText('Seguir estudiando'));
+    expect(mockNavigate).toHaveBeenCalledWith('ExtraPractice', {
+      deckId: GREETINGS_DECK.id,
+      region: 'all',
+    });
     expect(context.recordAnswer).toHaveBeenCalledWith(
       'c1',
       4,
@@ -1635,4 +1645,74 @@ it('keeps the browser usable when checking the continuing session fails and allo
   expect(ui.getByText('Seguir estudiando')).not.toBeDisabled();
   await act(async () => fireEvent.press(ui.getByText('Seguir estudiando')));
   expect(ui.getByText('hola')).toBeTruthy();
+});
+
+it('cycles through extra practice without grading or replacing the study checkpoint', async () => {
+  const recordAnswer = jest.fn();
+  mockUseDeck.mockReturnValue({
+    ready: true,
+    decks: [{ ...GREETINGS_DECK, cards: MIXED_REGION_CARDS }, TECH_DECK],
+    recordAnswer,
+  });
+  mockRouteParams = { deckId: GREETINGS_DECK.id, region: 'paisa' };
+  const ui = render(<ExtraPracticeScreen />);
+  for (const action of ['Otra vez', 'Siguiente tarjeta']) {
+    expect(ui.getByText('que hubo')).toBeTruthy();
+    expect(ui.queryByText('Siguiente tarjeta')).toBeNull();
+    fireEvent.press(ui.getByTestId('study-reveal'));
+    fireEvent.press(await ui.findByText(action));
+  }
+  expect(ui.getByText('que hubo')).toBeTruthy();
+  expect(recordAnswer).not.toHaveBeenCalled();
+  expect(mockIncrementDailyProgress).not.toHaveBeenCalled();
+  expect(mockSaveLastStudySession).not.toHaveBeenCalled();
+});
+
+it('mixes decks in free practice and continues after the last card', async () => {
+  mockUseDeck.mockReturnValue({ ready: true, decks: [FOOD_DECK, TECH_DECK] });
+  const ui = render(<ExtraPracticeScreen />);
+  const first = ui.queryByText('arepa') ? 'arepa' : 'celular';
+  for (const word of [first, first === 'arepa' ? 'celular' : 'arepa', first]) {
+    expect(ui.getByText(word)).toBeTruthy();
+    fireEvent.press(ui.getByTestId('study-reveal'));
+    fireEvent.press(await ui.findByText('Siguiente tarjeta'));
+  }
+});
+
+it('Continue studying from the topic browser bypasses an exhausted daily queue and opens unseen cards first', async () => {
+  const decks = [
+    {
+      ...GREETINGS_DECK,
+      cards: [makeCard('known', { reps: 2, interval: 3, due: NOW + 86400000 }), makeCard('new')],
+    },
+  ];
+  const ui = renderStudyScreen({ decks, getStudyBatch: () => [] });
+  fireEvent.press(await ui.findByText('Comunicación'));
+  await waitFor(() => expect(ui.getByText('Cambiar tema')).not.toBeDisabled());
+  fireEvent.press(ui.getByText('Cambiar tema'));
+  await act(async () => fireEvent.press(ui.getByText('Seguir estudiando')));
+  expect(ui.queryByText('Hacer quiz')).toBeNull();
+  expect(mockNavigate).toHaveBeenCalledWith('ExtraPractice', {
+    deckId: GREETINGS_DECK.id,
+    region: 'all',
+  });
+  mockRouteParams = mockNavigate.mock.calls.at(-1)[1];
+  ui.unmount();
+  const practice = render(<ExtraPracticeScreen />);
+  expect(practice.getByText('front-new')).toBeTruthy();
+});
+
+it('Continue studying starts another graded batch while the daily budget allows it', async () => {
+  let eligible = [GREETING_CARDS[0]];
+  const ui = renderStudyScreen({ getStudyBatch: () => eligible });
+  await openCommunicationSession(ui);
+  await revealStudyCard(ui);
+  await act(async () => fireEvent.press(ui.getByText('Bien')));
+  eligible = [GREETING_CARDS[1]];
+  fireEvent.press(ui.getByText('Cambiar tema'));
+  await act(async () => fireEvent.press(ui.getByText('Seguir estudiando')));
+  expect(await ui.findByText('adios')).toBeTruthy();
+  await revealStudyCard(ui);
+  await act(async () => fireEvent.press(ui.getByText('Bien')));
+  expect(ui.recordAnswer).toHaveBeenCalledTimes(2);
 });

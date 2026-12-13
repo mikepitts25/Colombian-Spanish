@@ -158,6 +158,13 @@ export default function DailyPlanScreen() {
               {t(hasPractice ? 'plan.nextPractice' : 'plan.nextHome')}
             </Text>
             <PlanAction label={t('plan.finishToday')} onPress={home} disabled={busy} primary />
+            {hasPractice && (
+              <PlanAction
+                label={t('study.keepStudying')}
+                onPress={() => nav.navigate('ExtraPractice')}
+                disabled={busy}
+              />
+            )}
             {hasPractice && browseAction}
           </>
         ) : plan?.phase === 'review' ? (

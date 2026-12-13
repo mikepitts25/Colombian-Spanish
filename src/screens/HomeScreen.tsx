@@ -453,6 +453,14 @@ export default function HomeScreen() {
       presentation={presentation}
       recommendedDeckName={recommendedDeck && getDeckDisplayName(recommendedDeck, language)}
       onPrimary={primary}
+      onPractice={
+        activity.loaded &&
+        !error &&
+        workload.some((deck) => deck.cards.length) &&
+        (completedToday || (totalDue === 0 && newAvailableToday === 0))
+          ? () => nav.navigate('ExtraPractice')
+          : undefined
+      }
       onBrowse={() => {
         if (!starting.current) browseTopics();
       }}

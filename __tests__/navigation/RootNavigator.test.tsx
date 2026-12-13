@@ -210,6 +210,7 @@ describe('RootNavigator transitions', () => {
       'LearningPreferences',
       'DailyGoal',
       'ManageDecks',
+      'ExtraPractice',
       'Quiz',
       'Phrasebook',
       'Phrases',
