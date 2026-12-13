@@ -1,6 +1,7 @@
 /* eslint-env node */
 const path = require('path');
-const { spawnSync } = require('child_process');
+const fs = require('fs');
+const { run } = require('../../scripts/release-content');
 const { fingerprintCard, evaluateEditorial } = require('../../scripts/lib/editorial-release');
 const card = {
   id: 'c1',
@@ -83,44 +84,49 @@ it('needs-correction never appears in the filtered pack', () => {
   expect(report.cards[0].status).toBe('needs-correction');
   expect(report.releaseDecks).toEqual([]);
 });
-it('allows development hook but blocks the current unreviewed production library', () => {
-  const script = path.resolve(__dirname, '../../scripts/release-content.js');
-  const run = (profile) =>
-    spawnSync(process.execPath, [script, '--build-hook'], {
-      env: { ...process.env, EAS_BUILD_PROFILE: profile },
-      encoding: 'utf8',
-    });
-  expect(run('preview').status).toBe(0);
-  const production = run('production');
-  expect(production.status).toBe(1);
-  expect(production.stderr).toContain('1412');
+describe('unreviewed catalogue', () => {
+  let root;
+  beforeEach(() => {
+    root = fs.mkdtempSync(path.join(require('os').tmpdir(), 'editorial-test-'));
+    fs.mkdirSync(path.join(root, 'docs/editorial'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'docs/editorial/review-ledger.json'),
+      JSON.stringify(ledger()),
+    );
+    fs.mkdirSync(path.join(root, 'src/data/decks'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'src/data/decks/index.ts'),
+      'export const ALL_DECKS = ' +
+        JSON.stringify([deck, { ...deck, id: 'd2', cards: [{ ...card, id: 'c2' }] }]),
+    );
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+  const hook = (profile) => run(['--build-hook'], root, { EAS_BUILD_PROFILE: profile });
+  it('allows preview but blocks production without acceptance', () => {
+    expect(() => hook('preview')).not.toThrow();
+    expect(() => hook('production')).toThrow('2 cards lack current attributed text acceptance');
+  });
+  it('warns editorial TestFlight testers about outstanding decisions', () => {
+    const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+    hook('editorial-beta');
+    expect(log).toHaveBeenCalledWith(
+      expect.stringContaining(
+        'Editorial-review TestFlight beta: 2 cards await current acceptance; not accepted for public release.',
+      ),
+    );
+  });
+  it('refuses to write an empty pack', () => {
+    const output = path.join(root, 'pack.json');
+    expect(() => run(['--output', output], root, {})).toThrow('No currently reviewed cards');
+    expect(fs.existsSync(output)).toBe(false);
+  });
+});
+it('rejects unsupported ledger schema', () => {
+  expect(() => evaluateEditorial([deck], { schemaVersion: 9, records: [] })).toThrow();
 });
 it('requires a reason for an editorial decision', () => {
   expect(() => evaluateEditorial([deck], ledger([{ ...record(), note: '' }]))).toThrow();
-});
-it('explicitly identifies the owner-authorized TestFlight catalogue as awaiting editorial review', () => {
-  const script = path.resolve(__dirname, '../../scripts/release-content.js');
-  const result = spawnSync(process.execPath, [script, '--build-hook'], {
-    env: { ...process.env, EAS_BUILD_PROFILE: 'editorial-beta' },
-    encoding: 'utf8',
-  });
-  expect(result.status).toBe(0);
-  expect(result.stdout).toContain('Editorial-review TestFlight beta');
-  expect(result.stdout).toContain('1412');
-  expect(result.stdout).toContain('not accepted for public release');
-});
-it('exports no empty pack and rejects unsupported ledger schema', () => {
-  expect(() => evaluateEditorial([deck], { schemaVersion: 9, records: [] })).toThrow();
-  const script = path.resolve(__dirname, '../../scripts/release-content.js');
-  const result = spawnSync(
-    process.execPath,
-    [
-      script,
-      '--output',
-      path.join(require('os').tmpdir(), 'unreviewed-should-not-be-written.json'),
-    ],
-    { encoding: 'utf8' },
-  );
-  expect(result.status).toBe(1);
-  expect(result.stderr).toContain('No currently reviewed cards');
 });

@@ -24,7 +24,7 @@ Example shape (illustrative; no real acceptance is established by this document)
 }
 ```
 
-The example fingerprint is deliberately not valid: copy a real current value after actual review. The checked-in ledger starts empty. This makes all 1,412 seed cards effective drafts, without claiming that nobody previously reviewed them.
+The example fingerprint is deliberately not valid: copy a real current value after actual review. On 2026-12-13 Michael Pitts confirmed one catalogue-wide acceptance of vocabulary, translations, examples and regional slang. The ledger records that decision against each of the 1,412 current card fingerprints so future changes invalidate only the relevant decisions.
 
 ## Versions and changes
 
