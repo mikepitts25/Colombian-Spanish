@@ -6769,91 +6769,98 @@
       "base": "src/screens/LibraryScreen.tsx|bg",
       "path": "src/screens/LibraryScreen.tsx",
       "role": "bg",
-      "line": 261
+      "line": 308
     },
     {
       "key": "src/screens/LibraryScreen.tsx|textPrimary|1",
       "base": "src/screens/LibraryScreen.tsx|textPrimary",
       "path": "src/screens/LibraryScreen.tsx",
       "role": "textPrimary",
-      "line": 270
+      "line": 317
     },
     {
       "key": "src/screens/LibraryScreen.tsx|textPrimary|2",
       "base": "src/screens/LibraryScreen.tsx|textPrimary",
       "path": "src/screens/LibraryScreen.tsx",
       "role": "textPrimary",
-      "line": 271
+      "line": 318
     },
     {
       "key": "src/screens/LibraryScreen.tsx|textPrimary|3",
       "base": "src/screens/LibraryScreen.tsx|textPrimary",
       "path": "src/screens/LibraryScreen.tsx",
       "role": "textPrimary",
-      "line": 272
+      "line": 319
     },
     {
       "key": "src/screens/LibraryScreen.tsx|textSecondary|1",
       "base": "src/screens/LibraryScreen.tsx|textSecondary",
       "path": "src/screens/LibraryScreen.tsx",
       "role": "textSecondary",
-      "line": 273
+      "line": 320
     },
     {
       "key": "src/screens/LibraryScreen.tsx|surface|1",
       "base": "src/screens/LibraryScreen.tsx|surface",
       "path": "src/screens/LibraryScreen.tsx",
       "role": "surface",
-      "line": 275
+      "line": 322
     },
     {
       "key": "src/screens/LibraryScreen.tsx|panelEdge|1",
       "base": "src/screens/LibraryScreen.tsx|panelEdge",
       "path": "src/screens/LibraryScreen.tsx",
       "role": "panelEdge",
-      "line": 276
-    },
-    {
-      "key": "src/screens/LibraryScreen.tsx|border|1",
-      "base": "src/screens/LibraryScreen.tsx|border",
-      "path": "src/screens/LibraryScreen.tsx",
-      "role": "border",
-      "line": 288
-    },
-    {
-      "key": "src/screens/LibraryScreen.tsx|textPrimary|4",
-      "base": "src/screens/LibraryScreen.tsx|textPrimary",
-      "path": "src/screens/LibraryScreen.tsx",
-      "role": "textPrimary",
-      "line": 291
-    },
-    {
-      "key": "src/screens/LibraryScreen.tsx|brand|1",
-      "base": "src/screens/LibraryScreen.tsx|brand",
-      "path": "src/screens/LibraryScreen.tsx",
-      "role": "brand",
-      "line": 292
-    },
-    {
-      "key": "src/screens/LibraryScreen.tsx|brand|2",
-      "base": "src/screens/LibraryScreen.tsx|brand",
-      "path": "src/screens/LibraryScreen.tsx",
-      "role": "brand",
-      "line": 292
-    },
-    {
-      "key": "src/screens/LibraryScreen.tsx|onBrand|1",
-      "base": "src/screens/LibraryScreen.tsx|onBrand",
-      "path": "src/screens/LibraryScreen.tsx",
-      "role": "onBrand",
-      "line": 293
+      "line": 323
     },
     {
       "key": "src/screens/LibraryScreen.tsx|panelEdge|2",
       "base": "src/screens/LibraryScreen.tsx|panelEdge",
       "path": "src/screens/LibraryScreen.tsx",
       "role": "panelEdge",
-      "line": 295
+      "line": 335
+    },
+    {
+      "key": "src/screens/LibraryScreen.tsx|border|1",
+      "base": "src/screens/LibraryScreen.tsx|border",
+      "path": "src/screens/LibraryScreen.tsx",
+      "role": "border",
+      "line": 345
+    },
+    {
+      "key": "src/screens/LibraryScreen.tsx|textPrimary|4",
+      "base": "src/screens/LibraryScreen.tsx|textPrimary",
+      "path": "src/screens/LibraryScreen.tsx",
+      "role": "textPrimary",
+      "line": 348
+    },
+    {
+      "key": "src/screens/LibraryScreen.tsx|brand|1",
+      "base": "src/screens/LibraryScreen.tsx|brand",
+      "path": "src/screens/LibraryScreen.tsx",
+      "role": "brand",
+      "line": 349
+    },
+    {
+      "key": "src/screens/LibraryScreen.tsx|brand|2",
+      "base": "src/screens/LibraryScreen.tsx|brand",
+      "path": "src/screens/LibraryScreen.tsx",
+      "role": "brand",
+      "line": 349
+    },
+    {
+      "key": "src/screens/LibraryScreen.tsx|onBrand|1",
+      "base": "src/screens/LibraryScreen.tsx|onBrand",
+      "path": "src/screens/LibraryScreen.tsx",
+      "role": "onBrand",
+      "line": 350
+    },
+    {
+      "key": "src/screens/LibraryScreen.tsx|panelEdge|3",
+      "base": "src/screens/LibraryScreen.tsx|panelEdge",
+      "path": "src/screens/LibraryScreen.tsx",
+      "role": "panelEdge",
+      "line": 352
     },
     {
       "key": "src/screens/ManageDecksScreen.tsx|textSecondary|1",
@@ -7777,63 +7784,63 @@
       "base": "src/screens/PremiumPreviewScreen.tsx|bg",
       "path": "src/screens/PremiumPreviewScreen.tsx",
       "role": "bg",
-      "line": 72
+      "line": 76
     },
     {
       "key": "src/screens/PremiumPreviewScreen.tsx|textPrimary|1",
       "base": "src/screens/PremiumPreviewScreen.tsx|textPrimary",
       "path": "src/screens/PremiumPreviewScreen.tsx",
       "role": "textPrimary",
-      "line": 85
+      "line": 89
     },
     {
       "key": "src/screens/PremiumPreviewScreen.tsx|surface|1",
       "base": "src/screens/PremiumPreviewScreen.tsx|surface",
       "path": "src/screens/PremiumPreviewScreen.tsx",
       "role": "surface",
-      "line": 91
+      "line": 95
     },
     {
       "key": "src/screens/PremiumPreviewScreen.tsx|panelEdge|1",
       "base": "src/screens/PremiumPreviewScreen.tsx|panelEdge",
       "path": "src/screens/PremiumPreviewScreen.tsx",
       "role": "panelEdge",
-      "line": 93
+      "line": 97
     },
     {
       "key": "src/screens/PremiumPreviewScreen.tsx|textPrimary|2",
       "base": "src/screens/PremiumPreviewScreen.tsx|textPrimary",
       "path": "src/screens/PremiumPreviewScreen.tsx",
       "role": "textPrimary",
-      "line": 101
+      "line": 105
     },
     {
       "key": "src/screens/PremiumPreviewScreen.tsx|textPrimary|3",
       "base": "src/screens/PremiumPreviewScreen.tsx|textPrimary",
       "path": "src/screens/PremiumPreviewScreen.tsx",
       "role": "textPrimary",
-      "line": 103
+      "line": 107
     },
     {
       "key": "src/screens/PremiumPreviewScreen.tsx|textSecondary|1",
       "base": "src/screens/PremiumPreviewScreen.tsx|textSecondary",
       "path": "src/screens/PremiumPreviewScreen.tsx",
       "role": "textSecondary",
-      "line": 104
+      "line": 108
     },
     {
       "key": "src/screens/PremiumPreviewScreen.tsx|brand|1",
       "base": "src/screens/PremiumPreviewScreen.tsx|brand",
       "path": "src/screens/PremiumPreviewScreen.tsx",
       "role": "brand",
-      "line": 106
+      "line": 110
     },
     {
       "key": "src/screens/PremiumPreviewScreen.tsx|audioSurface|1",
       "base": "src/screens/PremiumPreviewScreen.tsx|audioSurface",
       "path": "src/screens/PremiumPreviewScreen.tsx",
       "role": "audioSurface",
-      "line": 113
+      "line": 117
     },
     {
       "key": "src/screens/ProgressScreen.tsx|slateTrack|1",
@@ -9072,154 +9079,154 @@
       "base": "src/screens/SettingsScreen.tsx|brand",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "brand",
-      "line": 398
+      "line": 400
     },
     {
       "key": "src/screens/SettingsScreen.tsx|restoreDanger|1",
       "base": "src/screens/SettingsScreen.tsx|restoreDanger",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "restoreDanger",
-      "line": 406
+      "line": 408
     },
     {
       "key": "src/screens/SettingsScreen.tsx|restoreDanger|2",
       "base": "src/screens/SettingsScreen.tsx|restoreDanger",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "restoreDanger",
-      "line": 415
+      "line": 417
     },
     {
       "key": "src/screens/SettingsScreen.tsx|textPrimary|1",
       "base": "src/screens/SettingsScreen.tsx|textPrimary",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "textPrimary",
-      "line": 427
+      "line": 429
     },
     {
       "key": "src/screens/SettingsScreen.tsx|surface|1",
       "base": "src/screens/SettingsScreen.tsx|surface",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "surface",
-      "line": 644
+      "line": 656
     },
     {
       "key": "src/screens/SettingsScreen.tsx|brand|2",
       "base": "src/screens/SettingsScreen.tsx|brand",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "brand",
-      "line": 646
+      "line": 658
     },
     {
       "key": "src/screens/SettingsScreen.tsx|surface|2",
       "base": "src/screens/SettingsScreen.tsx|surface",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "surface",
-      "line": 653
+      "line": 665
     },
     {
       "key": "src/screens/SettingsScreen.tsx|textPrimary|2",
       "base": "src/screens/SettingsScreen.tsx|textPrimary",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "textPrimary",
-      "line": 655
+      "line": 667
     },
     {
       "key": "src/screens/SettingsScreen.tsx|bg|1",
       "base": "src/screens/SettingsScreen.tsx|bg",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "bg",
-      "line": 656
+      "line": 668
     },
     {
       "key": "src/screens/SettingsScreen.tsx|surface|3",
       "base": "src/screens/SettingsScreen.tsx|surface",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "surface",
-      "line": 668
+      "line": 680
     },
     {
       "key": "src/screens/SettingsScreen.tsx|panelEdge|1",
       "base": "src/screens/SettingsScreen.tsx|panelEdge",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "panelEdge",
-      "line": 673
+      "line": 685
     },
     {
       "key": "src/screens/SettingsScreen.tsx|textPrimary|3",
       "base": "src/screens/SettingsScreen.tsx|textPrimary",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "textPrimary",
-      "line": 687
+      "line": 699
     },
     {
       "key": "src/screens/SettingsScreen.tsx|brand|3",
       "base": "src/screens/SettingsScreen.tsx|brand",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "brand",
-      "line": 692
+      "line": 704
     },
     {
       "key": "src/screens/SettingsScreen.tsx|onBrand|1",
       "base": "src/screens/SettingsScreen.tsx|onBrand",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "onBrand",
-      "line": 693
+      "line": 705
     },
     {
       "key": "src/screens/SettingsScreen.tsx|surfacePressed|1",
       "base": "src/screens/SettingsScreen.tsx|surfacePressed",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "surfacePressed",
-      "line": 694
+      "line": 706
     },
     {
       "key": "src/screens/SettingsScreen.tsx|textSecondary|1",
       "base": "src/screens/SettingsScreen.tsx|textSecondary",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "textSecondary",
-      "line": 699
+      "line": 711
     },
     {
       "key": "src/screens/SettingsScreen.tsx|surface|4",
       "base": "src/screens/SettingsScreen.tsx|surface",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "surface",
-      "line": 707
+      "line": 719
     },
     {
       "key": "src/screens/SettingsScreen.tsx|panelEdge|2",
       "base": "src/screens/SettingsScreen.tsx|panelEdge",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "panelEdge",
-      "line": 709
+      "line": 721
     },
     {
       "key": "src/screens/SettingsScreen.tsx|textPrimary|4",
       "base": "src/screens/SettingsScreen.tsx|textPrimary",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "textPrimary",
-      "line": 725
+      "line": 737
     },
     {
       "key": "src/screens/SettingsScreen.tsx|textSecondary|2",
       "base": "src/screens/SettingsScreen.tsx|textSecondary",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "textSecondary",
-      "line": 726
+      "line": 738
     },
     {
       "key": "src/screens/SettingsScreen.tsx|textSecondary|3",
       "base": "src/screens/SettingsScreen.tsx|textSecondary",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "textSecondary",
-      "line": 727
+      "line": 739
     },
     {
       "key": "src/screens/SettingsScreen.tsx|border|1",
       "base": "src/screens/SettingsScreen.tsx|border",
       "path": "src/screens/SettingsScreen.tsx",
       "role": "border",
-      "line": 730
+      "line": 742
     },
     {
       "key": "src/screens/SituationsScreen.tsx|bg|1",
@@ -9492,406 +9499,406 @@
       "base": "src/screens/StudyScreen.tsx|textPrimary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textPrimary",
-      "line": 1368
+      "line": 1374
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|4",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1379
+      "line": 1385
     },
     {
       "key": "src/screens/StudyScreen.tsx|textPrimary|4",
       "base": "src/screens/StudyScreen.tsx|textPrimary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textPrimary",
-      "line": 1385
+      "line": 1391
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|5",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1401
+      "line": 1407
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|6",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1409
+      "line": 1415
     },
     {
       "key": "src/screens/StudyScreen.tsx|bg|1",
       "base": "src/screens/StudyScreen.tsx|bg",
       "path": "src/screens/StudyScreen.tsx",
       "role": "bg",
-      "line": 1490
+      "line": 1496
     },
     {
       "key": "src/screens/StudyScreen.tsx|textSecondary|1",
       "base": "src/screens/StudyScreen.tsx|textSecondary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textSecondary",
-      "line": 1494
+      "line": 1500
     },
     {
       "key": "src/screens/StudyScreen.tsx|textPrimary|5",
       "base": "src/screens/StudyScreen.tsx|textPrimary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textPrimary",
-      "line": 1498
+      "line": 1504
     },
     {
       "key": "src/screens/StudyScreen.tsx|textSecondary|2",
       "base": "src/screens/StudyScreen.tsx|textSecondary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textSecondary",
-      "line": 1503
+      "line": 1509
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|7",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1509
+      "line": 1515
     },
     {
       "key": "src/screens/StudyScreen.tsx|onBrand|1",
       "base": "src/screens/StudyScreen.tsx|onBrand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "onBrand",
-      "line": 1511
+      "line": 1517
     },
     {
       "key": "src/screens/StudyScreen.tsx|surface|1",
       "base": "src/screens/StudyScreen.tsx|surface",
       "path": "src/screens/StudyScreen.tsx",
       "role": "surface",
-      "line": 1518
+      "line": 1524
     },
     {
       "key": "src/screens/StudyScreen.tsx|border|1",
       "base": "src/screens/StudyScreen.tsx|border",
       "path": "src/screens/StudyScreen.tsx",
       "role": "border",
-      "line": 1520
+      "line": 1526
     },
     {
       "key": "src/screens/StudyScreen.tsx|textPrimary|6",
       "base": "src/screens/StudyScreen.tsx|textPrimary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textPrimary",
-      "line": 1530
+      "line": 1536
     },
     {
       "key": "src/screens/StudyScreen.tsx|textSecondary|3",
       "base": "src/screens/StudyScreen.tsx|textSecondary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textSecondary",
-      "line": 1534
+      "line": 1540
     },
     {
       "key": "src/screens/StudyScreen.tsx|textPrimary|7",
       "base": "src/screens/StudyScreen.tsx|textPrimary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textPrimary",
-      "line": 1541
+      "line": 1547
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|8",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1549
+      "line": 1555
     },
     {
       "key": "src/screens/StudyScreen.tsx|border|2",
       "base": "src/screens/StudyScreen.tsx|border",
       "path": "src/screens/StudyScreen.tsx",
       "role": "border",
-      "line": 1550
+      "line": 1556
     },
     {
       "key": "src/screens/StudyScreen.tsx|textSecondary|4",
       "base": "src/screens/StudyScreen.tsx|textSecondary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textSecondary",
-      "line": 1573
+      "line": 1579
     },
     {
       "key": "src/screens/StudyScreen.tsx|surface|2",
       "base": "src/screens/StudyScreen.tsx|surface",
       "path": "src/screens/StudyScreen.tsx",
       "role": "surface",
-      "line": 1577
+      "line": 1583
     },
     {
       "key": "src/screens/StudyScreen.tsx|border|3",
       "base": "src/screens/StudyScreen.tsx|border",
       "path": "src/screens/StudyScreen.tsx",
       "role": "border",
-      "line": 1579
+      "line": 1585
     },
     {
       "key": "src/screens/StudyScreen.tsx|textPrimary|8",
       "base": "src/screens/StudyScreen.tsx|textPrimary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textPrimary",
-      "line": 1594
+      "line": 1600
     },
     {
       "key": "src/screens/StudyScreen.tsx|textSecondary|5",
       "base": "src/screens/StudyScreen.tsx|textSecondary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textSecondary",
-      "line": 1595
+      "line": 1601
     },
     {
       "key": "src/screens/StudyScreen.tsx|textTertiary|2",
       "base": "src/screens/StudyScreen.tsx|textTertiary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textTertiary",
-      "line": 1597
+      "line": 1603
     },
     {
       "key": "src/screens/StudyScreen.tsx|textTertiary|3",
       "base": "src/screens/StudyScreen.tsx|textTertiary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textTertiary",
-      "line": 1602
+      "line": 1608
     },
     {
       "key": "src/screens/StudyScreen.tsx|accentBlue|1",
       "base": "src/screens/StudyScreen.tsx|accentBlue",
       "path": "src/screens/StudyScreen.tsx",
       "role": "accentBlue",
-      "line": 1607
+      "line": 1613
     },
     {
       "key": "src/screens/StudyScreen.tsx|surface|3",
       "base": "src/screens/StudyScreen.tsx|surface",
       "path": "src/screens/StudyScreen.tsx",
       "role": "surface",
-      "line": 1618
+      "line": 1624
     },
     {
       "key": "src/screens/StudyScreen.tsx|border|4",
       "base": "src/screens/StudyScreen.tsx|border",
       "path": "src/screens/StudyScreen.tsx",
       "role": "border",
-      "line": 1620
+      "line": 1626
     },
     {
       "key": "src/screens/StudyScreen.tsx|textPrimary|9",
       "base": "src/screens/StudyScreen.tsx|textPrimary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textPrimary",
-      "line": 1625
+      "line": 1631
     },
     {
       "key": "src/screens/StudyScreen.tsx|textSecondary|6",
       "base": "src/screens/StudyScreen.tsx|textSecondary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textSecondary",
-      "line": 1626
+      "line": 1632
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|9",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1627
+      "line": 1633
     },
     {
       "key": "src/screens/StudyScreen.tsx|surface|4",
       "base": "src/screens/StudyScreen.tsx|surface",
       "path": "src/screens/StudyScreen.tsx",
       "role": "surface",
-      "line": 1629
+      "line": 1635
     },
     {
       "key": "src/screens/StudyScreen.tsx|border|5",
       "base": "src/screens/StudyScreen.tsx|border",
       "path": "src/screens/StudyScreen.tsx",
       "role": "border",
-      "line": 1631
+      "line": 1637
     },
     {
       "key": "src/screens/StudyScreen.tsx|textSecondary|7",
       "base": "src/screens/StudyScreen.tsx|textSecondary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textSecondary",
-      "line": 1635
+      "line": 1641
     },
     {
       "key": "src/screens/StudyScreen.tsx|neutralWash|1",
       "base": "src/screens/StudyScreen.tsx|neutralWash",
       "path": "src/screens/StudyScreen.tsx",
       "role": "neutralWash",
-      "line": 1650
+      "line": 1656
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|10",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1656
+      "line": 1662
     },
     {
       "key": "src/screens/StudyScreen.tsx|surface|5",
       "base": "src/screens/StudyScreen.tsx|surface",
       "path": "src/screens/StudyScreen.tsx",
       "role": "surface",
-      "line": 1675
+      "line": 1681
     },
     {
       "key": "src/screens/StudyScreen.tsx|neutralEdge|1",
       "base": "src/screens/StudyScreen.tsx|neutralEdge",
       "path": "src/screens/StudyScreen.tsx",
       "role": "neutralEdge",
-      "line": 1677
+      "line": 1683
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|11",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1679
+      "line": 1685
     },
     {
       "key": "src/screens/StudyScreen.tsx|highlightWash|1",
       "base": "src/screens/StudyScreen.tsx|highlightWash",
       "path": "src/screens/StudyScreen.tsx",
       "role": "highlightWash",
-      "line": 1691
+      "line": 1697
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|12",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1693
+      "line": 1699
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|13",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1698
+      "line": 1704
     },
     {
       "key": "src/screens/StudyScreen.tsx|textPrimary|10",
       "base": "src/screens/StudyScreen.tsx|textPrimary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textPrimary",
-      "line": 1705
+      "line": 1711
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|14",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1710
+      "line": 1716
     },
     {
       "key": "src/screens/StudyScreen.tsx|surface|6",
       "base": "src/screens/StudyScreen.tsx|surface",
       "path": "src/screens/StudyScreen.tsx",
       "role": "surface",
-      "line": 1727
+      "line": 1733
     },
     {
       "key": "src/screens/StudyScreen.tsx|neutralEdge|2",
       "base": "src/screens/StudyScreen.tsx|neutralEdge",
       "path": "src/screens/StudyScreen.tsx",
       "role": "neutralEdge",
-      "line": 1729
+      "line": 1735
     },
     {
       "key": "src/screens/StudyScreen.tsx|regionFill|1",
       "base": "src/screens/StudyScreen.tsx|regionFill",
       "path": "src/screens/StudyScreen.tsx",
       "role": "regionFill",
-      "line": 1732
+      "line": 1738
     },
     {
       "key": "src/screens/StudyScreen.tsx|regionEdge|1",
       "base": "src/screens/StudyScreen.tsx|regionEdge",
       "path": "src/screens/StudyScreen.tsx",
       "role": "regionEdge",
-      "line": 1733
+      "line": 1739
     },
     {
       "key": "src/screens/StudyScreen.tsx|textSecondary|8",
       "base": "src/screens/StudyScreen.tsx|textSecondary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textSecondary",
-      "line": 1735
+      "line": 1741
     },
     {
       "key": "src/screens/StudyScreen.tsx|regionInk|1",
       "base": "src/screens/StudyScreen.tsx|regionInk",
       "path": "src/screens/StudyScreen.tsx",
       "role": "regionInk",
-      "line": 1736
+      "line": 1742
     },
     {
       "key": "src/screens/StudyScreen.tsx|swipeHardInk|1",
       "base": "src/screens/StudyScreen.tsx|swipeHardInk",
       "path": "src/screens/StudyScreen.tsx",
       "role": "swipeHardInk",
-      "line": 1745
+      "line": 1751
     },
     {
       "key": "src/screens/StudyScreen.tsx|textSecondary|9",
       "base": "src/screens/StudyScreen.tsx|textSecondary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textSecondary",
-      "line": 1747
+      "line": 1753
     },
     {
       "key": "src/screens/StudyScreen.tsx|swipeEasyInk|1",
       "base": "src/screens/StudyScreen.tsx|swipeEasyInk",
       "path": "src/screens/StudyScreen.tsx",
       "role": "swipeEasyInk",
-      "line": 1754
+      "line": 1760
     },
     {
       "key": "src/screens/StudyScreen.tsx|brand|15",
       "base": "src/screens/StudyScreen.tsx|brand",
       "path": "src/screens/StudyScreen.tsx",
       "role": "brand",
-      "line": 1774
+      "line": 1780
     },
     {
       "key": "src/screens/StudyScreen.tsx|textInverse|1",
       "base": "src/screens/StudyScreen.tsx|textInverse",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textInverse",
-      "line": 1776
+      "line": 1782
     },
     {
       "key": "src/screens/StudyScreen.tsx|surface|7",
       "base": "src/screens/StudyScreen.tsx|surface",
       "path": "src/screens/StudyScreen.tsx",
       "role": "surface",
-      "line": 1779
+      "line": 1785
     },
     {
       "key": "src/screens/StudyScreen.tsx|dividerEdge|1",
       "base": "src/screens/StudyScreen.tsx|dividerEdge",
       "path": "src/screens/StudyScreen.tsx",
       "role": "dividerEdge",
-      "line": 1781
+      "line": 1787
     },
     {
       "key": "src/screens/StudyScreen.tsx|textSecondary|10",
       "base": "src/screens/StudyScreen.tsx|textSecondary",
       "path": "src/screens/StudyScreen.tsx",
       "role": "textSecondary",
-      "line": 1788
+      "line": 1794
     },
     {
       "key": "src/screens/ThemeSettingsScreen.tsx|bg|1",

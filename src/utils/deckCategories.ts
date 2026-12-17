@@ -1,3 +1,4 @@
+import { getCardRegionIds, type RegionFilterId } from './regions';
 import type { Deck } from '../types';
 
 export type CategoryKey =
@@ -233,7 +234,7 @@ const DISPLAY_NAME_BY_DECK_ID: Record<string, string> = {
   'deck-professions': 'Professions',
   'deck-restaurant-phrases': 'Restaurant & Dining Phrases',
   'deck-rolo': 'Rolo Slang',
-  'deck-rolo-slang': 'Rolo Slang',
+  'deck-rolo-slang': 'More Rolo Slang',
   'deck-routines': 'Routines',
   'deck-school': 'School',
   'deck-shopping': 'Shopping',
@@ -315,7 +316,7 @@ const SPANISH_DISPLAY_NAME_BY_DECK_ID: Record<string, string> = {
   'deck-professions': 'Profesiones',
   'deck-restaurant-phrases': 'Frases de restaurante',
   'deck-rolo': 'Jerga rola (Bogotá)',
-  'deck-rolo-slang': 'Jerga rola (Bogotá)',
+  'deck-rolo-slang': 'Más jerga rola (Bogotá)',
   'deck-school': 'Escuela',
   'deck-shopping': 'Compras',
   'deck-social-phrases': 'Frases para salir y socializar',
@@ -332,10 +333,37 @@ export function getDeckDisplayName(deck: Pick<Deck, 'id' | 'name'>, language: 'e
 }
 
 export function getPreferredDeckForCategory(decks: readonly Deck[], category: CategoryKey) {
-  const matchingDecks = getDecksForCategory(decks, category);
+  const matchingDecks = getDecksForCategory(decks, category).filter((deck) => deck.cards.length);
   const preferredIds = PREFERRED_DECK_IDS[category] || [];
   return (
     preferredIds.map((id) => matchingDecks.find((deck) => deck.id === id)).find(Boolean) ||
     matchingDecks[0]
   );
+}
+
+// Use only accessible collections. Custom decks keep their own filters even if
+// their name happens to match a bundled category.
+export function studyRegionDecks(decks: readonly Deck[], current: Deck) {
+  const category = CATEGORY_BY_DECK_ID[current.id];
+  const siblings = category
+    ? decks.filter(
+        (d) => d.id !== current.id && CATEGORY_BY_DECK_ID[d.id] === category && d.cards.length,
+      )
+    : [];
+  const collections = [current, ...siblings];
+  const targets = new Map<RegionFilterId, Deck>();
+  const primary = category && getPreferredDeckForCategory(collections, category);
+  targets.set('all', primary ?? current);
+  // Prefer a dedicated collection over a mixed one with incidental matches.
+  const dedicated = new Set<RegionFilterId>();
+  for (const deck of collections) {
+    const regions = new Set(deck.cards.flatMap((card) => getCardRegionIds(card, deck.name)));
+    for (const region of regions) {
+      if (!targets.has(region) || (regions.size === 1 && !dedicated.has(region))) {
+        targets.set(region, deck);
+      }
+      if (regions.size === 1) dedicated.add(region);
+    }
+  }
+  return targets;
 }

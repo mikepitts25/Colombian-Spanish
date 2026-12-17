@@ -82,7 +82,13 @@ it('shows localized one-time checkout, a real sample and free learning; purchase
   await ui.findByText('Your full library is unlocked.');
   expect(ui.getByTestId('accessible-count').props.children).toBe(48);
   expect(ui.queryByRole('button', { name: /Unlock library ·/ })).toBeNull();
-  fireEvent.press(ui.getByText('Practice Paisa Slang'));
+  expect(ui.getByText('48 collections · 1412 cards')).toBeTruthy();
+  expect(ui.getAllByRole('button', { name: /^Practice / })).toHaveLength(48);
+  expect(ui.queryByText('Sample phrase')).toBeNull();
+  expect(ui.queryByText(/Unlock the additional collections/)).toBeNull();
+  expect(ui.queryByText('Restore purchases')).toBeNull();
+  expect(ui.queryByText('Refresh store')).toBeNull();
+  fireEvent.press(ui.getByRole('button', { name: 'Practice Paisa Slang' }));
   expect(mockNavigate).toHaveBeenCalledWith(
     'Root',
     { screen: 'Study', params: { autoStartDeckId: 'deck-paisa' } },
@@ -167,4 +173,27 @@ describe('free-only release', () => {
     expect(ui.queryByText('Tu biblioteca completa está desbloqueada.')).toBeNull();
     expect(ui.queryByRole('button', { name: /Desbloquear biblioteca/ })).toBeNull();
   });
+});
+
+it('shows owned decks on relaunch and restores the storefront if access is revoked', async () => {
+  let update!: (owned: boolean) => void;
+  const ui = open(
+    billing({
+      customer: async () => true,
+      subscribe: (fn) => {
+        update = fn;
+        return () => {};
+      },
+    }),
+  );
+  await ui.findByText('My library');
+  await ui.findByText('Paisa Slang');
+  expect(ui.queryByText('One-time purchase. No subscription.')).toBeNull();
+  act(() => update(false));
+  await ui.findByText('Restore purchases');
+  expect(ui.queryByText('My library')).toBeNull();
+  expect(ui.getByTestId('accessible-count').props.children).toBe(10);
+  act(() => update(true));
+  await ui.findByText('My library');
+  expect(ui.queryByText('Restore purchases')).toBeNull();
 });

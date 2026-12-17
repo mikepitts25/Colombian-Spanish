@@ -30,6 +30,10 @@ jest.mock('../../src/storage/backupRestore', () => {
   return { restoreBackup: jest.fn(actual.restoreBackup) };
 });
 
+let mockHasFullLibrary = false;
+jest.mock('../../src/hooks/useDeck', () => ({
+  useDeck: () => ({ hasFullLibrary: mockHasFullLibrary }),
+}));
 const mockNavigate = jest.fn();
 let mockFocusEpoch = 0;
 
@@ -80,6 +84,7 @@ beforeEach(async () => {
   await AsyncStorage.clear();
   jest.clearAllMocks();
   mockFocusEpoch = 0;
+  mockHasFullLibrary = false;
   mockLanguage = 'es';
   Object.assign(jest.requireMock('expo-application'), {
     nativeApplicationVersion: '1.2.3',
@@ -921,4 +926,13 @@ test('lets a learner cancel a deck replacement without writing data', async () =
   fireEvent.press(ui.getByText('Cancel'));
   expect(ui.queryByText('Backup preview')).toBeNull();
   expect(restoreBackup).not.toHaveBeenCalled();
+});
+
+it('takes unlocked learners to their library without advertising a purchase', async () => {
+  mockHasFullLibrary = true;
+  const ui = await renderSettings();
+  expect(ui.queryByText('Explorar la biblioteca completa')).toBeNull();
+  expect(ui.getByText('Tu biblioteca completa está desbloqueada.')).toBeTruthy();
+  fireEvent.press(ui.getByText('Mi biblioteca'));
+  expect(mockNavigate).toHaveBeenCalledWith('Library');
 });

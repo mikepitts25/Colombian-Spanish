@@ -1,3 +1,4 @@
+import { PracticeRound } from './ExtraPracticeScreen';
 import BarrioHeader from '../components/BarrioHeader';
 import { premiumCategories } from '../billing/previews';
 import { normalizeSearch } from '../utils/normalizeSearch';
@@ -43,6 +44,7 @@ import {
   getCategoryForDeck,
   getDecksForCategory,
   getPreferredDeckForCategory,
+  studyRegionDecks,
 } from '../utils/deckCategories';
 import type { CategoryKey } from '../utils/deckCategories';
 import type { FlashCard } from '../types';
@@ -215,9 +217,9 @@ export default function StudyScreen() {
 
   const visibleCategories = useMemo(
     () =>
-      CATEGORY_DISPLAY.filter((cat) => getDecksForCategory(decks || [], cat.key).length > 0).map(
-        (cat) => (theme.id === 'classic' ? cat : { ...cat, ...topicColors(cat.key, theme) }),
-      ),
+      CATEGORY_DISPLAY.filter((cat) =>
+        getDecksForCategory(decks || [], cat.key).some((deck) => deck.cards.length > 0),
+      ).map((cat) => (theme.id === 'classic' ? cat : { ...cat, ...topicColors(cat.key, theme) })),
     [decks, theme],
   );
 
@@ -253,6 +255,13 @@ export default function StudyScreen() {
   // Snapshot membership/order at session boundaries. Grading changes the provider's
   // eligible queue, but must not remove a card before this screen advances its index.
   const activeDeckId = activeDeck?.id;
+  const regionDecks = useMemo(
+    () => (activeDeck ? studyRegionDecks(decks, activeDeck) : undefined),
+    [decks, activeDeck],
+  );
+  const regionOptions = REGION_FILTERS.filter(({ id }) => regionDecks?.has(id));
+  const showRegions =
+    activeRegion !== 'all' || regionOptions.some(({ id }) => id !== 'all' && id !== 'general');
   useEffect(() => {
     // Reload can publish replacement decks before its budget read completes.
     // Preserve the imported checkpoint through recovery, including read failure.
@@ -282,10 +291,17 @@ export default function StudyScreen() {
       setQueuedCardIds([]);
       return;
     }
+    if (externalDeckChange && activeRegion !== 'all') {
+      setActiveRegion('all');
+      setQueuedCardIds([]);
+      return;
+    }
     const eligible =
       activeRegion === 'all' && newCardRegion.current !== 'all'
         ? getStudyBatch(15, { preferredRegion: newCardRegion.current })
-        : getStudyBatch(activeRegion === 'all' ? 15 : 100);
+        : activeRegion === 'all'
+          ? getStudyBatch(15)
+          : getStudyBatch(15, { region: activeRegion });
     const filtered = eligible.filter((card) =>
       cardMatchesRegion(card, activeRegion, activeDeck.name),
     );
@@ -410,7 +426,12 @@ export default function StudyScreen() {
     }
     const matches = (item: FlashCard) => cardMatchesRegion(item, activeRegion, activeDeck.name);
     // A session can end before the daily allowance runs out.
-    if (getStudyBatch(activeRegion === 'all' ? 15 : 100).some(matches)) {
+    if (
+      (activeRegion === 'all'
+        ? getStudyBatch(15)
+        : getStudyBatch(15, { region: activeRegion })
+      ).some(matches)
+    ) {
       if (startSession(activeDeck.id)) setActiveRegion(activeRegion);
       return;
     }
@@ -700,6 +721,13 @@ export default function StudyScreen() {
       checkpointBlocked.current
     )
       return;
+    if (!activeDeck) return;
+    const target = regionDecks?.get(region);
+    if (!target) return;
+    if (target.id !== activeDeck.id) {
+      queueDeckId.current = target.id;
+      setActiveDeckId(target.id);
+    }
     sessionVersion.current += 1;
     pendingGrade.current = undefined;
     learningSession.current = createLearningSessionId();
@@ -1177,7 +1205,13 @@ export default function StudyScreen() {
             onPress={() => nav.navigate('Library')}
           >
             <Text style={{ color: colors.brand, fontSize: 16, fontWeight: '700' }}>
-              {t(isFreeOnlyRelease ? 'library.freeOnlyLink' : 'library.link')}
+              {t(
+                isFreeOnlyRelease
+                  ? 'library.freeOnlyLink'
+                  : hasFullLibrary
+                    ? 'library.mine'
+                    : 'library.link',
+              )}
             </Text>
           </Pressable>
         </ScrollView>
@@ -1185,6 +1219,16 @@ export default function StudyScreen() {
     );
   }
 
+  // Keep collections usable when the day's allowance leaves unseen cards out.
+  // This round never grades a future review or advances the daily counter.
+  const regionalPractice =
+    !card &&
+    !sessionComplete &&
+    !navigationBlocked &&
+    !dailyPlan.current &&
+    (activeRegion !== 'all' || (!boundedLimits.current && activeDeck.cards.some(isNewCard)))
+      ? activeDeck.cards.filter((item) => cardMatchesRegion(item, activeRegion, activeDeck.name))
+      : [];
   return (
     <SafeAreaView style={styles.wrap}>
       {planStatus}
@@ -1243,31 +1287,37 @@ export default function StudyScreen() {
           >
             <Text style={styles.sessionBackText}>{t('study.topics.change')}</Text>
           </Pressable>
-          <Pressable
-            testID="study-region-filter"
-            accessibilityRole="button"
-            accessibilityState={{ expanded: regionFiltersOpen }}
-            style={styles.sessionBackBtn}
-            onPress={() => setRegionFiltersOpen((open) => !open)}
-          >
-            <Text style={styles.sessionBackText}>
-              {activeRegion === 'all'
-                ? t('study.regionFilter')
-                : t('study.regionFilterSelected', { region: t(REGION_LABEL_KEYS[activeRegion]) })}
-            </Text>
-          </Pressable>
+          {showRegions && (
+            <Pressable
+              testID="study-region-filter"
+              accessibilityRole="button"
+              accessibilityState={{ expanded: regionFiltersOpen }}
+              style={styles.sessionBackBtn}
+              onPress={() => setRegionFiltersOpen((open) => !open)}
+            >
+              <Text style={styles.sessionBackText}>
+                {activeRegion === 'all'
+                  ? t('study.regionFilter')
+                  : t('study.regionFilterSelected', { region: t(REGION_LABEL_KEYS[activeRegion]) })}
+              </Text>
+            </Pressable>
+          )}
         </View>
 
-        <View style={styles.progressRow}>
-          <View style={styles.progressTrack}>
-            <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
+        {!card && checkpointBusy ? null : regionalPractice.length ? (
+          <Text style={styles.sectionTitle}>{t('study.extraPractice')}</Text>
+        ) : (
+          <View style={styles.progressRow}>
+            <View style={styles.progressTrack}>
+              <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
+            </View>
+            <Text style={styles.cardsLeftText}>{t('study.cardsLeft', { count: remaining })}</Text>
           </View>
-          <Text style={styles.cardsLeftText}>{t('study.cardsLeft', { count: remaining })}</Text>
-        </View>
+        )}
 
-        {regionFiltersOpen && (
+        {showRegions && regionFiltersOpen && (
           <View testID="region-filters" style={styles.regionRow}>
-            {REGION_FILTERS.map((region) => (
+            {regionOptions.map((region) => (
               <Pressable
                 key={region.id}
                 accessibilityRole="button"
@@ -1326,6 +1376,15 @@ export default function StudyScreen() {
               expandForLargeText
             />
           </View>
+        ) : checkpointBusy ? (
+          <Text style={styles.noDeckSub}>{t('common.loading')}</Text>
+        ) : regionalPractice.length ? (
+          <PracticeRound
+            key={JSON.stringify([activeDeck.id, activeRegion, regionalPractice.map((c) => c.id)])}
+            cards={regionalPractice}
+            onAdvance={() => sessionScroll.current?.scrollTo({ y: 0, animated: false })}
+            onEnd={openTopicBrowser}
+          />
         ) : (
           <View style={[styles.cardArea, styles.center]}>
             <Text style={{ fontSize: 48 }}>🎉</Text>

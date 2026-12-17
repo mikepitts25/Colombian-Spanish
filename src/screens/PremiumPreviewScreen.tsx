@@ -1,3 +1,5 @@
+import LibraryScreen from './LibraryScreen';
+import { useDeck } from '../hooks/useDeck';
 import ThemeIcon from '../components/ThemeIcon';
 import { displayFace } from '../components/BarrioHeader';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
@@ -18,6 +20,8 @@ export default function PremiumPreviewScreen() {
   const navigation = useNavigation<any>();
   const { t, language } = useLanguage();
   const styles = useThemedStyles(makeStyles);
+  const { hasFullLibrary } = useDeck();
+  if (hasFullLibrary) return <LibraryScreen />;
   const category = premiumCategories.find((c) => c.key === route.params.category);
   return (
     <SafeAreaView style={styles.wrap}>

@@ -1,3 +1,4 @@
+import { useDeck } from '../hooks/useDeck';
 import BarrioHeader from '../components/BarrioHeader';
 import Pressable from '../components/ThemedPressable';
 import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
@@ -93,6 +94,7 @@ function Divider() {
 }
 
 export default function SettingsScreen() {
+  const { hasFullLibrary } = useDeck();
   const styles = useThemedStyles(makeStyles);
   const { fontScale } = useWindowDimensions();
   const appTheme = useAppTheme();
@@ -543,9 +545,19 @@ export default function SettingsScreen() {
             <Divider />
             <SettingsRow
               emoji="📖"
-              title={t(isFreeOnlyRelease ? 'library.freeOnlyLink' : 'library.link')}
+              title={t(
+                isFreeOnlyRelease
+                  ? 'library.freeOnlyLink'
+                  : hasFullLibrary
+                    ? 'library.mine'
+                    : 'library.link',
+              )}
               subtitle={t(
-                isFreeOnlyRelease ? 'library.freeOnlyLinkSubtitle' : 'library.linkSubtitle',
+                isFreeOnlyRelease
+                  ? 'library.freeOnlyLinkSubtitle'
+                  : hasFullLibrary
+                    ? 'library.unlocked'
+                    : 'library.linkSubtitle',
               )}
               onPress={() => nav.navigate('Library')}
             />

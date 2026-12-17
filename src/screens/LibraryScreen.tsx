@@ -12,7 +12,7 @@ import { ALL_DECKS } from '../data/decks';
 import { FREE_DECK_IDS, isFreeOnlyRelease } from '../billing/catalog';
 import { AppTheme } from '../styles/appTheme';
 import { canSuggestCard } from '../utils/wordOfDay';
-import { getDeckDisplayName } from '../utils/deckCategories';
+import { CATEGORY_DISPLAY, getDecksForCategory, getDeckDisplayName } from '../utils/deckCategories';
 
 export default function LibraryScreen() {
   const styles = useThemedStyles(makeStyles);
@@ -20,7 +20,7 @@ export default function LibraryScreen() {
   const { t, language } = useLanguage();
   const { fontScale } = useWindowDimensions();
   const billing = usePurchases();
-  const { ready, hasFullLibrary, legacyLibrary } = useDeck();
+  const { ready, hasFullLibrary, legacyLibrary, decks } = useDeck();
   const [selection, setSelection] = useState<{ id: string | null }>({ id: null });
   const sampleId = selection.id;
   const [expanded, setExpanded] = useState(false);
@@ -115,6 +115,78 @@ export default function LibraryScreen() {
   React.useEffect(() => {
     if (!isFreeOnlyRelease && selection.id) top.current?.scrollTo({ y: 0, animated: false });
   }, [selection]);
+  // Once access is verified, use the actual study library, including saved edits.
+  // Switching scroll views also resets a scrolled paywall on purchase or restore.
+  if (hasFullLibrary && !isFreeOnlyRelease) {
+    const available = decks.filter((deck) => deck.cards.length > 0);
+    return (
+      <SafeAreaView style={styles.wrap}>
+        <ScrollView key={`owned-${fontScale}`} contentContainerStyle={styles.content}>
+          {button(t('library.continue'), () => nav.goBack())}
+          <Text accessibilityRole="header" style={styles.title}>
+            {t('library.mine')}
+          </Text>
+          <Text accessibilityLiveRegion="polite" style={styles.body}>
+            {t('library.unlocked')}
+          </Text>
+          {legacyLibrary && !billing.fullLibrary && (
+            <Text style={styles.note}>{t('library.legacy')}</Text>
+          )}
+          {!ready ? (
+            <Text style={styles.body}>{t('common.loading')}</Text>
+          ) : (
+            <>
+              <Text style={styles.note}>
+                {t('library.ownedCount', {
+                  decks: available.length,
+                  cards: available.reduce((total, d) => total + d.cards.length, 0),
+                })}
+              </Text>
+              {CATEGORY_DISPLAY.map((category) => {
+                const group = getDecksForCategory(available, category.key);
+                if (!group.length) return null;
+                return (
+                  <View style={styles.card} key={category.key}>
+                    <Text accessibilityRole="header" style={styles.heading}>
+                      {category.emoji} {t(category.labelKey)}
+                    </Text>
+                    {group.map((deck) => {
+                      const name = getDeckDisplayName(deck, language);
+                      const count = t('library.cardCount', { count: deck.cards.length });
+                      return (
+                        <Pressable
+                          key={deck.id}
+                          accessibilityRole="button"
+                          accessibilityLabel={t('library.openDeck', { name })}
+                          accessibilityHint={count}
+                          style={styles.collection}
+                          onPress={() =>
+                            nav.navigate(
+                              'Root',
+                              { screen: 'Study', params: { autoStartDeckId: deck.id } },
+                              { pop: true },
+                            )
+                          }
+                        >
+                          <View style={styles.collectionName}>
+                            <Text style={styles.buttonText}>{name}</Text>
+                            <Text style={styles.note}>{count}</Text>
+                          </View>
+                          <Text accessible={false} style={styles.heading}>
+                            ›
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                );
+              })}
+            </>
+          )}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
   const collections = previewable.map((deck) => {
     const name = getDeckDisplayName(deck, language);
     const sample = sampleFor(deck);
@@ -140,10 +212,7 @@ export default function LibraryScreen() {
   return (
     <SafeAreaView style={styles.wrap}>
       <ScrollView ref={top} key={fontScale} contentContainerStyle={styles.content}>
-        {button(
-          t(hasFullLibrary && !isFreeOnlyRelease ? 'library.continue' : 'library.continueFree'),
-          () => nav.goBack(),
-        )}
+        {button(t('library.continueFree'), () => nav.goBack())}
         {isFreeOnlyRelease ? (
           <>
             <Text accessibilityRole="header" style={styles.title}>
@@ -200,44 +269,22 @@ export default function LibraryScreen() {
                     )}
                 </View>
               )}
-              {hasFullLibrary ? (
-                <>
-                  <Text accessibilityRole="alert" style={styles.heading}>
-                    {t('library.unlocked')}
-                  </Text>
-                  {legacyLibrary && <Text style={styles.body}>{t('library.legacy')}</Text>}
-                  {featured &&
-                    button(
-                      t('library.openDeck', { name: getDeckDisplayName(featured, language) }),
-                      () =>
-                        nav.navigate(
-                          'Root',
-                          { screen: 'Study', params: { autoStartDeckId: featured.id } },
-                          { pop: true },
-                        ),
-                      !ready,
-                      true,
-                    )}
-                </>
+              <Text style={styles.heading}>{t('library.oneTime')}</Text>
+              {billing.ready && billing.product ? (
+                button(
+                  t('library.buy', { price: billing.product.priceString }),
+                  () => {
+                    void billing.purchase();
+                  },
+                  blocked || billing.refreshing,
+                  true,
+                )
               ) : (
-                <>
-                  <Text style={styles.heading}>{t('library.oneTime')}</Text>
-                  {billing.ready && billing.product ? (
-                    button(
-                      t('library.buy', { price: billing.product.priceString }),
-                      () => {
-                        void billing.purchase();
-                      },
-                      blocked || billing.refreshing,
-                      true,
-                    )
-                  ) : (
-                    <Text style={styles.body}>
-                      {t(billing.ready ? 'library.unavailable' : 'common.loading')}
-                    </Text>
-                  )}
-                </>
+                <Text style={styles.body}>
+                  {t(billing.ready ? 'library.unavailable' : 'common.loading')}
+                </Text>
               )}
+
               <Text style={styles.note}>{t('library.scope')}</Text>
               {storeControls}
             </View>
@@ -279,6 +326,16 @@ const makeStyles = ({ colors }: AppTheme) =>
       padding: 18,
       gap: 12,
     },
+    collection: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      minHeight: 52,
+      borderTopWidth: 1,
+      borderTopColor: colors.panelEdge,
+      paddingTop: 10,
+    },
+    collectionName: { flex: 1, alignItems: 'flex-start' },
     button: {
       minHeight: 48,
       justifyContent: 'center',

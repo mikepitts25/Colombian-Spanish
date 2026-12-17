@@ -717,6 +717,9 @@ test('regional provider queues retain due reviews and enforce the stored daily n
       'local-new',
     ]);
     expect(context.getStudyBatch(4).map((card) => card.id)).toEqual(['due-other', 'other-new']);
+    expect(context.getStudyBatch(4, { region: 'paisa' }).map((card) => card.id)).toEqual([
+      'local-new',
+    ]);
   } finally {
     screen.unmount();
   }

@@ -79,7 +79,7 @@ function makeCard(id: string, overrides: Partial<FlashCard> = {}): FlashCard {
 const GREETING_CARDS = [
   makeCard('c1', { front: 'hola', back: 'hello', tags: ['greeting'] }),
   makeCard('c2', { front: 'adios', back: 'goodbye', tags: ['greeting'] }),
-  makeCard('c3', { front: 'como vas', back: 'how is it going', tags: ['greeting'] }),
+  makeCard('c3', { front: 'como vas', back: 'how is it going', tags: ['greeting', 'paisa'] }),
 ];
 
 const MIXED_REGION_CARDS = [
@@ -337,6 +337,12 @@ describe('StudyScreen landing', () => {
 describe('StudyScreen session', () => {
   it('shows the caught-up state when the session batch is empty', async () => {
     const screen = renderStudyScreen({
+      decks: [
+        {
+          ...GREETINGS_DECK,
+          cards: GREETING_CARDS.map((c) => ({ ...c, reps: 2, interval: 3, due: NOW + 86400000 })),
+        },
+      ],
       getStudyBatch: jest.fn().mockReturnValue([]),
     });
 
@@ -353,6 +359,12 @@ describe('StudyScreen session', () => {
 
   it('shows a quiz CTA when there are no more cards to study', async () => {
     const screen = renderStudyScreen({
+      decks: [
+        {
+          ...GREETINGS_DECK,
+          cards: GREETING_CARDS.map((c) => ({ ...c, reps: 2, interval: 3, due: NOW + 86400000 })),
+        },
+      ],
       getStudyBatch: jest.fn().mockReturnValue([]),
     });
 
@@ -396,7 +408,7 @@ describe('StudyScreen session', () => {
     expect(screen.queryByText('general-card')).toBeNull();
   });
 
-  it('renders every region filter without a clipped horizontal strip', async () => {
+  it('offers only regions with matching cards without a clipped horizontal strip', async () => {
     const screen = renderStudyScreen();
 
     await openCommunicationSession(screen);
@@ -407,9 +419,9 @@ describe('StudyScreen session', () => {
     expect(screen.queryByTestId('region-filter-scroll')).toBeNull();
     expect(screen.getByText('Todo')).toBeTruthy();
     expect(screen.getByText('Paisa')).toBeTruthy();
-    expect(screen.getByText('Valluno')).toBeTruthy();
-    expect(screen.getByText('Llanero')).toBeTruthy();
-    expect(screen.getByText('Boyacá')).toBeTruthy();
+    expect(screen.queryByText('Valluno')).toBeNull();
+    expect(screen.queryByText('Llanero')).toBeNull();
+    expect(screen.queryByText('Boyacá')).toBeNull();
   });
 
   it('uses clear tap-to-answer copy for the flashcard hint', async () => {
@@ -1310,7 +1322,7 @@ test('passes the Home regional preference to initial selection and clears it for
     );
     openRegionFilters(screen);
     fireEvent.press(screen.getByRole('button', { name: 'General' }));
-    await waitFor(() => expect(getStudyBatch).toHaveBeenLastCalledWith(100));
+    await waitFor(() => expect(getStudyBatch).toHaveBeenLastCalledWith(15, { region: 'general' }));
     expect(screen.recordAnswer).not.toHaveBeenCalled();
   } finally {
     screen.unmount();
@@ -1739,5 +1751,8 @@ describe('Premium previews', () => {
     const ui = renderStudyScreen({ hasFullLibrary: true });
     await ui.findByText('Comunicación');
     expect(ui.queryByText('Premium')).toBeNull();
+    expect(ui.queryByText('Explorar la biblioteca completa')).toBeNull();
+    fireEvent.press(ui.getByText('Mi biblioteca'));
+    expect(mockNavigate).toHaveBeenCalledWith('Library');
   });
 });

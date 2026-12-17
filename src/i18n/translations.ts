@@ -134,6 +134,8 @@ export const translations = {
     'library.status.restored': 'Tu compra de la biblioteca se ha restaurado.',
     'library.status.nothing':
       'No se encontró una compra de la biblioteca en esta cuenta. Si compraste con otra cuenta, cambia de cuenta y vuelve a restaurar.',
+    'library.mine': 'Mi biblioteca',
+    'library.ownedCount': '{decks} colecciones · {cards} tarjetas',
     'library.link': 'Explorar la biblioteca completa',
     'library.linkSubtitle': 'Compra única o restauración de compras',
     'home.barrio.intro': 'Un poco de práctica para hoy.',
@@ -1174,6 +1176,8 @@ export const translations = {
     'library.status.restored': 'Your library purchase has been restored.',
     'library.status.nothing':
       'No library purchase was found for this store account. If you bought it with another account, switch accounts and restore again.',
+    'library.mine': 'My library',
+    'library.ownedCount': '{decks} collections · {cards} cards',
     'library.link': 'Explore the full library',
     'library.linkSubtitle': 'One-time purchase or restore purchases',
     'home.barrio.intro': 'A little practice for today.',

@@ -20,7 +20,9 @@ import { Deck, FlashCard } from '../types';
 import { createLocalId } from '../utils/localId';
 import { StorageStatus } from '../components/StorageGate';
 import { buildSessionQueue } from '../utils/srs';
-import type { RegionFilterId } from '../utils/regions';
+import { cardMatchesRegion, type RegionFilterId } from '../utils/regions';
+
+type BatchOptions = { preferredRegion?: RegionFilterId; region?: RegionFilterId };
 
 // Try to import ALL_DECKS from src/data/decks (static build-time import)
 let SEED_DECKS: Deck[] = [];
@@ -41,7 +43,7 @@ type Ctx = {
   activeDeck: Deck | undefined;
   activeDeckId: string | undefined;
   setActiveDeckId: (id: string) => void;
-  getStudyBatch: (size?: number, options?: { preferredRegion?: RegionFilterId }) => FlashCard[];
+  getStudyBatch: (size?: number, options?: BatchOptions) => FlashCard[];
   recordAnswer: (
     cardId: string,
     quality: 0 | 1 | 2 | 3 | 4 | 5,
@@ -182,9 +184,15 @@ export function DeckProvider({ children }: { children: ReactNode }) {
     [decks, activeDeckId],
   );
 
-  function getStudyBatch(size = 15, options?: { preferredRegion?: RegionFilterId }) {
+  function getStudyBatch(size = 15, options?: BatchOptions) {
     if (!activeDeck) return [] as FlashCard[];
-    return buildSessionQueue(activeDeck.cards, {
+    // A selected filter must run before either due cards or new cards fill the batch.
+    const region = options?.region ?? 'all';
+    const cards =
+      region === 'all'
+        ? activeDeck.cards
+        : activeDeck.cards.filter((card) => cardMatchesRegion(card, region, activeDeck.name));
+    return buildSessionQueue(cards, {
       size,
       preferredRegion: options?.preferredRegion,
       deckName: activeDeck.name,

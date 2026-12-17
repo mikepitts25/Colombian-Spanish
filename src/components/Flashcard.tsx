@@ -64,7 +64,6 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
       testID="flashcard-register-badge"
       style={[
         styles.registerBadge,
-        largeText && styles.registerBadgeFlow,
         {
           backgroundColor: registerColors[register].bg,
           borderColor: registerColors[register].border,
@@ -298,7 +297,11 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
   return (
     <View>
       <Animated.View
-        style={[styles.cardWrap, { transform: [{ translateX }, { rotateZ: tilt }] }]}
+        style={[
+          styles.cardWrap,
+          register && styles.registeredCard,
+          { transform: [{ translateX }, { rotateZ: tilt }] },
+        ]}
         {...panResponder.panHandlers}
       >
         {/* FRONT */}
@@ -407,7 +410,7 @@ const makeStyles = ({ colors, id }: AppTheme) =>
       backgroundColor: colors.surfaceElevated,
       borderRadius: 16,
     },
-    registerBadgeFlow: { position: 'relative', top: 0 },
+    registeredCard: { height: 318 },
     cardWrap: { height: 278 },
     stopAudio: { minHeight: 48, marginTop: 8, alignItems: 'center', justifyContent: 'center' },
     stopAudioText: { color: colors.textSecondary, fontSize: 16 },
@@ -496,8 +499,6 @@ const makeStyles = ({ colors, id }: AppTheme) =>
     speakerIcon: { fontSize: 17 },
 
     registerBadge: {
-      position: 'absolute',
-      top: 14,
       alignSelf: 'center',
       paddingHorizontal: 10,
       paddingVertical: 4,

@@ -13,6 +13,8 @@ import { shuffle } from '../utils/shuffle';
 import type { FlashCard } from '../types';
 
 export default function ExtraPracticeScreen() {
+  const nav = useNavigation();
+  const scroll = useRef<ScrollView>(null);
   const { ready, decks } = useDeck();
   const { params } = useRoute<any>();
   const { t } = useLanguage();
@@ -28,7 +30,14 @@ export default function ExtraPracticeScreen() {
       style={{ flex: 1, backgroundColor: colors.bg }}
     >
       {ready && cards.length ? (
-        <PracticeRound cards={cards} key={JSON.stringify(cards.map((card) => card.id))} />
+        <ScrollView ref={scroll} contentContainerStyle={{ padding: 18, gap: 16, flexGrow: 1 }}>
+          <PracticeRound
+            cards={cards}
+            key={JSON.stringify(cards.map((card) => card.id))}
+            onAdvance={() => scroll.current?.scrollTo({ y: 0, animated: false })}
+            onEnd={() => nav.goBack()}
+          />
+        </ScrollView>
       ) : (
         <Text style={{ padding: 20, color: colors.textPrimary }}>
           {t(ready ? 'study.caughtUp.sub' : 'common.loading')}
@@ -39,11 +48,17 @@ export default function ExtraPracticeScreen() {
 }
 
 // This queue lives only on the practice screen. Swipes and buttons never submit a grade.
-function PracticeRound({ cards }: { cards: FlashCard[] }) {
+export function PracticeRound({
+  cards,
+  onAdvance,
+  onEnd,
+}: {
+  cards: FlashCard[];
+  onAdvance: () => void;
+  onEnd: () => void;
+}) {
   const { t } = useLanguage();
   const { colors } = useAppTheme();
-  const nav = useNavigation();
-  const scroll = useRef<ScrollView>(null);
   const [queue, setQueue] = useState(() => [
     ...shuffle(cards.filter(isNewCard)),
     ...shuffle(cards.filter((item) => !isNewCard(item))),
@@ -62,11 +77,11 @@ function PracticeRound({ cards }: { cards: FlashCard[] }) {
     setRevealed(false);
     setTurn(turn + 1);
     setQueue(rest);
-    scroll.current?.scrollTo({ y: 0, animated: false });
+    onAdvance();
   }
 
   return (
-    <ScrollView ref={scroll} contentContainerStyle={{ padding: 18, gap: 16, flexGrow: 1 }}>
+    <>
       <Text style={{ color: colors.textSecondary, fontSize: 16 }}>{t('study.extraHint')}</Text>
       <Flashcard
         key={turn}
@@ -104,11 +119,11 @@ function PracticeRound({ cards }: { cards: FlashCard[] }) {
           ))}
         </View>
       )}
-      <Pressable accessibilityRole="button" onPress={() => nav.goBack()} style={{ padding: 14 }}>
+      <Pressable accessibilityRole="button" onPress={onEnd} style={{ padding: 14 }}>
         <Text style={{ color: colors.textPrimary, textAlign: 'center', fontWeight: '700' }}>
           {t('study.endPractice')}
         </Text>
       </Pressable>
-    </ScrollView>
+    </>
   );
 }
