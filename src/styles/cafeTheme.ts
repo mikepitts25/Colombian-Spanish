@@ -1,26 +1,21 @@
-/** The illustrated café is a shared Home identity in both app themes.
- * Text stays on these opaque surfaces; artwork never supplies text contrast.
- */
+/** Decorative lighting only. All interface colors follow the selected app theme. */
 export const cafeColors = {
-  cream: '#FFF0D7',
-  secondary: '#E9DCC8',
-  greeting: '#FFDA70',
-  yellow: '#FFCF26',
-  yellowPressed: '#EABC15',
-  onYellow: '#182B32',
-  morning: '#183D4D',
-  afternoon: '#253F50',
-  evening: '#09263F',
   sunsetWash: '#F9AE55',
   lamplight: '#FFD36B',
   steam: '#FFF7E6',
-  card: '#17384F',
-  border: '#6D8BA1',
-  tabBorder: '#496174',
-  clear: 'transparent',
 } as const;
-export const cafePalette = {
-  morning: { background: cafeColors.morning },
-  afternoon: { background: cafeColors.afternoon },
-  evening: { background: cafeColors.evening },
-} as const;
+
+// Decorative hillside colors never sit behind text.
+const day = {
+  sun: '#F7BD52',
+  far: '#9DC7AB',
+  near: '#519580',
+  leaves: '#195747',
+  gold: '#FFCB62',
+  blue: '#6AA6C4',
+  coral: '#EE8961',
+  tile: '#A74C33',
+  window: '#FFF4D6',
+};
+const night = { ...day, far: '#426F68', near: '#2D574A', leaves: '#87C3A6' };
+export const puebloColors = { light: day, dark: night };

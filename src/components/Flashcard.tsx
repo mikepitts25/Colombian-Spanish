@@ -1,3 +1,4 @@
+import { displayFace } from './BarrioHeader';
 import Pressable from './ThemedPressable';
 import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
 import { AppTheme } from '../styles/appTheme';
@@ -385,7 +386,7 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
   );
 }
 
-const makeStyles = ({ colors }: AppTheme) =>
+const makeStyles = ({ colors, id }: AppTheme) =>
   StyleSheet.create({
     expandedCard: {
       minHeight: 278,
@@ -449,6 +450,7 @@ const makeStyles = ({ colors }: AppTheme) =>
     },
 
     frontWord: {
+      fontFamily: id === 'barrio' ? displayFace : undefined,
       color: colors.textPrimary,
       fontSize: 48,
       fontWeight: '900',
@@ -456,6 +458,7 @@ const makeStyles = ({ colors }: AppTheme) =>
       letterSpacing: 0,
     },
     backWord: {
+      fontFamily: id === 'barrio' ? displayFace : undefined,
       color: colors.textPrimary,
       fontSize: 34,
       fontWeight: '900',

@@ -272,7 +272,7 @@ it('repaints evidence labels without changing counters or observations', async (
   const count = ui.getByTestId('progress-in-review').props.children;
   const before = await AsyncStorage.getItem('SRS_LEARNING_EVENTS_V1');
   ui.applyTheme({ themeId: 'barrio', appearanceMode: 'light' });
-  expect(label).toHaveStyle({ color: '#486258' });
+  expect(label).toHaveStyle({ color: '#62544A' });
   expect(ui.getByTestId('progress-in-review').props.children).toBe(count);
   expect(await AsyncStorage.getItem('SRS_LEARNING_EVENTS_V1')).toBe(before);
   ui.applyTheme({ themeId: 'classic', appearanceMode: 'dark' });

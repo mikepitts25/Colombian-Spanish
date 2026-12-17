@@ -101,3 +101,16 @@ test('unmounted pending bootstrap cannot apply stale preferences over a later se
   expect(ui.getByText('barrio:dark')).toBeTruthy();
   expect(ui.queryByText('normal app')).toBeNull();
 });
+
+test('fresh install follows system in Barrio without writing a theme preference', async () => {
+  const ui = render(
+    <ThemeProvider>
+      <ThemeBootstrap>
+        <Probe />
+      </ThemeBootstrap>
+    </ThemeProvider>,
+  );
+  await ui.findByText(/^barrio:/);
+  expect(current.selection).toEqual({ themeId: 'barrio', appearanceMode: 'system' });
+  expect(await nativeRead('SRS_PREFS_V1')).toBeNull();
+});

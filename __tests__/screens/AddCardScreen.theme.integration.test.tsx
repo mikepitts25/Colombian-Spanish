@@ -92,7 +92,7 @@ test.each(['create', 'rename'] as const)(
       journal.entries.find(([key]: [string, string]) => key === 'SRS_DECKS_V3')[1],
     );
     act(() => current.applySelection({ themeId: 'barrio', appearanceMode: 'light' }));
-    expect(ui.getByDisplayValue('Theme test')).toHaveStyle({ color: '#18352F' });
+    expect(ui.getByDisplayValue('Theme test')).toHaveStyle({ color: '#38291F' });
     const saveLabel = kind === 'create' ? 'Save card' : 'Save';
     expect(ui.getByRole('button', { name: saveLabel })).toHaveStyle({
       backgroundColor: '#E8E5DD',

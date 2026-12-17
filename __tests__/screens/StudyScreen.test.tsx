@@ -1716,3 +1716,28 @@ it('Continue studying starts another graded batch while the daily budget allows 
   await act(async () => fireEvent.press(ui.getByText('Bien')));
   expect(ui.recordAnswer).toHaveBeenCalledTimes(2);
 });
+
+describe('Premium previews', () => {
+  it('opens five Colombian words without starting a study session or granting paid access', async () => {
+    const ui = renderStudyScreen({ hasFullLibrary: false });
+    expect(await ui.findByText('Premium')).toBeTruthy();
+    expect(ui.getAllByText('5 muestras gratis')).toHaveLength(13);
+    fireEvent.press(ui.getByRole('button', { name: 'Jerga Colombiana · 5 muestras gratis' }));
+    expect(mockNavigate).toHaveBeenCalledWith('PremiumPreview', { category: 'Colombianisms' });
+    mockRouteParams = { category: 'Colombianisms' };
+    const Preview = require('../../src/screens/PremiumPreviewScreen').default;
+    const preview = render(<Preview />);
+    expect(preview.getByText('sumercé')).toBeTruthy();
+    fireEvent.press(preview.getByRole('button', { name: /: parce$/ }));
+    expect(speakCard).toHaveBeenCalledWith(expect.objectContaining({ front: 'parce' }));
+    expect(ui.recordAnswer).not.toHaveBeenCalled();
+    expect(ui.setActiveDeckId).not.toHaveBeenCalled();
+    expect(mockSaveLastStudySession).not.toHaveBeenCalled();
+  });
+
+  it('hides the preview section after unlocking', async () => {
+    const ui = renderStudyScreen({ hasFullLibrary: true });
+    await ui.findByText('Comunicación');
+    expect(ui.queryByText('Premium')).toBeNull();
+  });
+});

@@ -1,9 +1,8 @@
-import { cafeColors } from '../styles/cafeTheme';
-import React, { ReactNode, useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
-import { setStatusBarStyle } from 'expo-status-bar';
-import { useAppTheme } from '../context/ThemeContext';
-import { Platform, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pueblo, displayFace } from './BarrioHeader';
+import React, { ReactNode } from 'react';
+import { useThemedStyles } from '../context/ThemeContext';
+import type { AppTheme } from '../styles/appTheme';
+import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLanguage } from '../context/LanguageContext';
 import { useCafeAtmosphere } from '../hooks/useCafeAtmosphere';
@@ -32,14 +31,8 @@ export default function CafeHomeContent({
   onManage: (id: string) => void;
 }) {
   const { t } = useLanguage();
-  const theme = useAppTheme();
-  useFocusEffect(
-    useCallback(() => {
-      setStatusBarStyle('light');
-      return () => setStatusBarStyle(theme.appearance === 'dark' ? 'light' : 'dark');
-    }, [theme.appearance]),
-  );
-  const { time, animate, reduceMotion, palette } = useCafeAtmosphere();
+  const styles = useThemedStyles(makeStyles);
+  const { time, animate, reduceMotion } = useCafeAtmosphere();
   const { fontScale } = useWindowDimensions();
   const largeText = fontScale >= 1.4;
   let heading: TranslationKey = 'home.cafe.invitation';
@@ -109,10 +102,7 @@ export default function CafeHomeContent({
           : '',
   });
   return (
-    <SafeAreaView
-      edges={['top', 'left', 'right']}
-      style={[styles.safe, { backgroundColor: palette.background }]}
-    >
+    <SafeAreaView edges={['top', 'left', 'right']} testID="home-surface" style={styles.safe}>
       <ScrollView
         key={fontScale}
         contentContainerStyle={styles.scroll}
@@ -133,14 +123,12 @@ export default function CafeHomeContent({
               </Text>
               {!largeText && <Text style={styles.welcome}>{t('home.cafe.welcome')}</Text>}
             </View>
+            <Pueblo />
           </View>
           {fontScale < 2 && (
-            <CafeScene
-              time={time}
-              animate={animate}
-              reduceMotion={reduceMotion}
-              background={palette.background}
-            />
+            <View style={styles.art}>
+              <CafeScene time={time} animate={animate} reduceMotion={reduceMotion} />
+            </View>
           )}
           <View style={styles.invitation}>
             <Text
@@ -228,61 +216,73 @@ export default function CafeHomeContent({
   );
 }
 
-const serif = Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia' });
-const styles = StyleSheet.create({
-  safe: { flex: 1 },
-  scroll: { paddingBottom: 28 },
-  page: { width: '100%', maxWidth: 680, alignSelf: 'center' },
-  header: {
-    paddingHorizontal: 24,
-    paddingTop: 12,
-    paddingBottom: 10,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 12,
-  },
-  greetingCopy: { flex: 1 },
-  eyebrow: {
-    color: cafeColors.greeting,
-    fontSize: 11,
-    letterSpacing: 2.6,
-    fontWeight: '700',
-    marginBottom: 8,
-  },
-  greeting: { color: cafeColors.cream, fontFamily: serif, fontSize: 36 },
-  welcome: { color: cafeColors.secondary, fontSize: 15, marginTop: 5, lineHeight: 22 },
-  invitation: { paddingHorizontal: 24, gap: 11, marginTop: -8 },
-  title: { color: cafeColors.cream, fontFamily: serif, fontSize: 31, lineHeight: 38 },
-  body: { color: cafeColors.secondary, fontSize: 15, lineHeight: 23 },
-  primary: {
-    flexDirection: 'row',
-    gap: 14,
-    backgroundColor: cafeColors.yellow,
-    borderRadius: 28,
-    minHeight: 56,
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 5,
-  },
-  primaryText: {
-    flexShrink: 1,
-    color: cafeColors.onYellow,
-    fontSize: 19,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
-  primaryPressed: { backgroundColor: cafeColors.yellowPressed },
-  disabled: { opacity: 0.55 },
-  pressed: { opacity: 0.7 },
-  link: { minHeight: 48, padding: 8, alignItems: 'center', justifyContent: 'center' },
-  linkText: {
-    color: cafeColors.cream,
-    fontSize: 15,
-    textDecorationLine: 'underline',
-    textAlign: 'center',
-  },
-  adventure: { marginHorizontal: 20, marginTop: 2 },
-  details: { marginTop: 24 },
-});
+const makeStyles = ({ colors, id }: AppTheme) =>
+  StyleSheet.create({
+    art: { marginHorizontal: 16, borderRadius: 16, overflow: 'hidden' },
+    safe: { flex: 1, backgroundColor: colors.bg },
+    scroll: { paddingBottom: 28 },
+    page: { width: '100%', maxWidth: 680, alignSelf: 'center' },
+    header: {
+      paddingHorizontal: 16,
+      paddingTop: 12,
+      paddingBottom: 10,
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: 12,
+    },
+    greetingCopy: { flex: 1 },
+    eyebrow: {
+      color: colors.terracotta,
+      fontSize: 11,
+      letterSpacing: 2.6,
+      fontWeight: '700',
+      marginBottom: 8,
+    },
+    greeting: {
+      color: colors.textPrimary,
+      fontWeight: '800',
+      fontFamily: id === 'barrio' ? displayFace : undefined,
+      fontSize: 32,
+    },
+    welcome: { color: colors.textSecondary, fontSize: 15, marginTop: 5, lineHeight: 22 },
+    invitation: { paddingHorizontal: 16, gap: 8, marginTop: 16 },
+    title: {
+      color: colors.textPrimary,
+      fontWeight: '800',
+      fontFamily: id === 'barrio' ? displayFace : undefined,
+      fontSize: 24,
+      lineHeight: 31,
+    },
+    body: { color: colors.textSecondary, fontSize: 15, lineHeight: 23 },
+    primary: {
+      flexDirection: 'row',
+      gap: 14,
+      backgroundColor: colors.brand,
+      borderRadius: 16,
+      minHeight: 56,
+      paddingHorizontal: 20,
+      paddingVertical: 15,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginTop: 5,
+    },
+    primaryText: {
+      flexShrink: 1,
+      color: colors.onBrand,
+      fontSize: 19,
+      fontWeight: '700',
+      textAlign: 'center',
+    },
+    primaryPressed: { backgroundColor: colors.brandPressed },
+    disabled: { opacity: 0.55 },
+    pressed: { opacity: 0.7 },
+    link: { minHeight: 48, padding: 8, alignItems: 'center', justifyContent: 'center' },
+    linkText: {
+      color: colors.brand,
+      fontSize: 15,
+      fontWeight: '700',
+      textAlign: 'center',
+    },
+    adventure: { marginHorizontal: 16, marginTop: 2 },
+    details: { marginTop: 12 },
+  });

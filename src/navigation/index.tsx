@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AudioPreferencesScreen from '../screens/AudioPreferencesScreen';
 import ThemeSettingsScreen from '../screens/ThemeSettingsScreen';
 
+import PremiumPreviewScreen from '../screens/PremiumPreviewScreen';
 import LibraryScreen from '../screens/LibraryScreen';
 import ListeningScreen from '../screens/ListeningScreen';
 import VoicePracticeScreen from '../screens/VoicePracticeScreen';
@@ -190,6 +191,11 @@ export default function RootNavigator() {
         component={ThemeSettingsScreen}
         options={{ headerShown: false }}
       />
+      <Stack.Screen
+        name="PremiumPreview"
+        component={PremiumPreviewScreen}
+        options={{ headerShown: false }}
+      />
       <Stack.Screen name="Library" component={LibraryScreen} options={{ headerShown: false }} />
       <Stack.Screen name="Root" component={Tabs} options={{ headerShown: false }} />
       <Stack.Screen
@@ -311,11 +317,11 @@ export default function RootNavigator() {
   );
 }
 
-const makeStyles = ({ colors }: AppTheme) =>
+const makeStyles = ({ colors, id }: AppTheme) =>
   StyleSheet.create({
     bootWrap: { flex: 1, backgroundColor: colors.bg },
     tabBarOuter: {
-      backgroundColor: colors.surface,
+      backgroundColor: id === 'classic' ? colors.surface : colors.bg,
       paddingHorizontal: 20,
       paddingTop: 10,
       borderTopWidth: 0,
@@ -325,7 +331,7 @@ const makeStyles = ({ colors }: AppTheme) =>
       backgroundColor: colors.surface,
       borderRadius: 36,
       borderWidth: 1,
-      borderColor: colors.tabBorder,
+      borderColor: id === 'classic' ? colors.tabBorder : colors.panelEdge,
       padding: 4,
       minHeight: 64,
     },

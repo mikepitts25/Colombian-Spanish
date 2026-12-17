@@ -1,3 +1,4 @@
+import { previewCards } from '../billing/previews';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -30,7 +31,9 @@ export default function LibraryScreen() {
     paid.find((deck) => deck.id === sampleId) ??
     paid.find((deck) => deck.id === 'deck-social-phrases') ??
     paid[0];
-  const featuredCard = featured && sampleFor(featured);
+  const [sampleIndex, setSampleIndex] = useState(0);
+  const samples = featured ? previewCards([featured]) : [];
+  const featuredCard = samples[sampleIndex]?.card;
   const previewable = isFreeOnlyRelease
     ? free
     : expanded
@@ -106,6 +109,7 @@ export default function LibraryScreen() {
     </View>
   );
   function preview(id: string) {
+    setSampleIndex(0);
     setSelection({ id: isFreeOnlyRelease && sampleId === id ? null : id });
   }
   React.useEffect(() => {
@@ -177,7 +181,9 @@ export default function LibraryScreen() {
               {featuredCard && (
                 <View style={styles.sample} accessibilityLiveRegion="polite">
                   <Text style={styles.note}>{t('library.sample')}</Text>
-                  <Text style={styles.note}>{getDeckDisplayName(featured, language)}</Text>
+                  <Text style={styles.note}>
+                    {getDeckDisplayName(featured, language)} · {sampleIndex + 1}/{samples.length}
+                  </Text>
                   <Text style={styles.heading}>{featuredCard.front}</Text>
                   <Text style={styles.body}>{featuredCard.back}</Text>
                   {!!featuredCard.example && (
@@ -188,6 +194,10 @@ export default function LibraryScreen() {
                         .join('\n')}
                     </Text>
                   )}
+                  {samples.length > 1 &&
+                    button(t('library.nextSample'), () =>
+                      setSampleIndex((i) => (i + 1) % samples.length),
+                    )}
                 </View>
               )}
               {hasFullLibrary ? (
@@ -263,7 +273,7 @@ const makeStyles = ({ colors }: AppTheme) =>
     note: { fontSize: 14, lineHeight: 22, color: colors.textSecondary },
     card: {
       backgroundColor: colors.surface,
-      borderColor: colors.border,
+      borderColor: colors.panelEdge,
       borderWidth: 1,
       borderRadius: 18,
       padding: 18,
@@ -282,5 +292,5 @@ const makeStyles = ({ colors }: AppTheme) =>
     primary: { backgroundColor: colors.brand, borderColor: colors.brand },
     primaryText: { fontSize: 17, fontWeight: '700', color: colors.onBrand, textAlign: 'center' },
     disabled: { opacity: 0.5 },
-    sample: { borderTopWidth: 1, borderColor: colors.border, paddingTop: 12, gap: 8 },
+    sample: { borderTopWidth: 1, borderColor: colors.panelEdge, paddingTop: 12, gap: 8 },
   });

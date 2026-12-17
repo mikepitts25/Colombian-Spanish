@@ -383,7 +383,7 @@ it('keeps the revealed face and grade callback while applying Barrio and returni
   );
   expect(ui.getByText('awesome / cool')).toHaveStyle({ color: '#f8fafc' });
   act(() => selection.applySelection({ themeId: 'barrio', appearanceMode: 'light' }));
-  expect(ui.getByText('awesome / cool')).toHaveStyle({ color: '#18352F' });
+  expect(ui.getByText('awesome / cool')).toHaveStyle({ color: '#38291F' });
   expect(ui.queryByText('chimba')).toBeNull();
   act(() => selection.applySelection({ themeId: 'classic', appearanceMode: 'light' }));
   expect(ui.getByText('awesome / cool')).toHaveStyle({ color: '#f8fafc' });

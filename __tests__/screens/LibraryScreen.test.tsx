@@ -73,6 +73,11 @@ it('shows localized one-time checkout, a real sample and free learning; purchase
   fireEvent.press(ui.getByText('Preview collection: Paisa Slang'));
   expect(ui.getByText('parce')).toBeTruthy();
   expect(ui.getByText('Sample phrase')).toBeTruthy();
+  fireEvent.press(ui.getByText('Next sample'));
+  expect(ui.getByText('¿Qué más?')).toBeTruthy();
+  fireEvent.press(ui.getByText('Preview collection: Boyacá · Slang and local life'));
+  expect(ui.getByText('sumercé')).toBeTruthy();
+  fireEvent.press(ui.getByText('Preview collection: Paisa Slang'));
   fireEvent.press(buy);
   await ui.findByText('Your full library is unlocked.');
   expect(ui.getByTestId('accessible-count').props.children).toBe(48);

@@ -31,7 +31,7 @@ export type Prefs = {
 };
 
 const DEFAULTS: Prefs = {
-  themeId: 'classic',
+  themeId: 'barrio',
   appearanceMode: 'system',
   autoSpeak: false,
   speechRate: 0.98,

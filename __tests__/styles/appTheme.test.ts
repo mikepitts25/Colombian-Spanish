@@ -20,12 +20,12 @@ test.each(['light', 'dark', null, undefined] as const)(
   },
 );
 test.each([
-  ['system', 'light', 'light', '#F7F3EA', '#23624E', '#FFFFFF'],
-  ['system', 'dark', 'dark', '#141F1B', '#A7D6B2', '#14291F'],
-  ['system', null, 'light', '#F7F3EA', '#23624E', '#FFFFFF'],
-  ['system', undefined, 'light', '#F7F3EA', '#23624E', '#FFFFFF'],
-  ['light', 'dark', 'light', '#F7F3EA', '#23624E', '#FFFFFF'],
-  ['dark', 'light', 'dark', '#141F1B', '#A7D6B2', '#14291F'],
+  ['system', 'light', 'light', '#FFF7EA', '#176453', '#FFFFFF'],
+  ['system', 'dark', 'dark', '#202725', '#96DBBD', '#14291F'],
+  ['system', null, 'light', '#FFF7EA', '#176453', '#FFFFFF'],
+  ['system', undefined, 'light', '#FFF7EA', '#176453', '#FFFFFF'],
+  ['light', 'dark', 'light', '#FFF7EA', '#176453', '#FFFFFF'],
+  ['dark', 'light', 'dark', '#202725', '#96DBBD', '#14291F'],
 ] as const)(
   'Barrio %s with OS %p resolves %s',
   (appearanceMode, system, appearance, bg, brand, onBrand) => {

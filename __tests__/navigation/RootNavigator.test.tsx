@@ -199,6 +199,7 @@ describe('RootNavigator transitions', () => {
     expect(mockStackScreen.mock.calls.map(([props]) => props.name)).toEqual([
       'Onboarding',
       'ThemeSettings',
+      'PremiumPreview',
       'Library',
       'Root',
       'Adventures',

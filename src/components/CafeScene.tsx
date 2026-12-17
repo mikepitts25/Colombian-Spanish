@@ -7,12 +7,10 @@ export default function CafeScene({
   time,
   animate,
   reduceMotion,
-  background,
 }: {
   time: CafeTime;
   animate: boolean;
   reduceMotion: boolean;
-  background: string;
 }) {
   const steam = useAnimatedValue(0);
   const daylight = useAnimatedValue(time === 'evening' ? 0 : 1);
@@ -100,20 +98,6 @@ export default function CafeScene({
             ]}
           />
         ))}
-      {Array.from({ length: 24 }, (_, index) => (
-        <View
-          key={index}
-          style={{
-            position: 'absolute',
-            bottom: index * 2,
-            left: 0,
-            right: 0,
-            height: 2,
-            backgroundColor: background,
-            opacity: (1 - index / 24) ** 2,
-          }}
-        />
-      ))}
     </View>
   );
 }

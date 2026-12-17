@@ -1,4 +1,4 @@
-import { cafeColors } from '../styles/cafeTheme';
+import type { AppTheme } from '../styles/appTheme';
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Pressable from './ThemedPressable';
@@ -26,6 +26,7 @@ export default function AdventureEntry({
     nav = useNavigation<any>();
   const { t } = useLanguage(),
     styles = useThemedStyles(adventureStyles);
+  const compactStyles = useThemedStyles(makeCompactStyles);
   const available =
     ready &&
     ADVENTURES.some(
@@ -94,26 +95,27 @@ export default function AdventureEntry({
     </View>
   );
 }
-const compactStyles = StyleSheet.create({
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: cafeColors.border,
-    borderRadius: 18,
-    overflow: 'hidden',
-    backgroundColor: cafeColors.card,
-    minHeight: 86,
-  },
-  thumbnail: {
-    width: 78,
-    height: 86,
-    minHeight: 86,
-    alignSelf: 'stretch',
-    resizeMode: 'cover',
-  },
-  copy: { flex: 1, padding: 12, gap: 5 },
-  heading: { color: cafeColors.cream, fontSize: 16, fontWeight: '600' },
-  body: { color: cafeColors.secondary, fontSize: 12, lineHeight: 18 },
-  arrow: { color: cafeColors.cream, fontSize: 28, marginRight: 14 },
-});
+const makeCompactStyles = ({ colors }: AppTheme) =>
+  StyleSheet.create({
+    card: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 18,
+      overflow: 'hidden',
+      backgroundColor: colors.surface,
+      minHeight: 86,
+    },
+    thumbnail: {
+      width: 78,
+      height: 86,
+      minHeight: 86,
+      alignSelf: 'stretch',
+      resizeMode: 'cover',
+    },
+    copy: { flex: 1, padding: 12, gap: 5 },
+    heading: { color: colors.textPrimary, fontSize: 16, fontWeight: '600' },
+    body: { color: colors.textSecondary, fontSize: 12, lineHeight: 18 },
+    arrow: { color: colors.textPrimary, fontSize: 28, marginRight: 14 },
+  });

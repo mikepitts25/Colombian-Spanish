@@ -172,7 +172,7 @@ it('submits one editorial intent and blocks conflicting controls while saving', 
   fireEvent.press(screen.getByText('Necesita revisión nativa'));
   expect(updateCardReview).toHaveBeenCalledTimes(1);
   screen.applyTheme({ themeId: 'barrio', appearanceMode: 'light' });
-  expect(screen.getByDisplayValue('retained correction')).toHaveStyle({ color: '#18352F' });
+  expect(screen.getByDisplayValue('retained correction')).toHaveStyle({ color: '#38291F' });
   expect(screen.getByText('Saltar')).toBeDisabled();
   expect(screen.getByText('Sin revisar')).toBeDisabled();
   expect(screen.getByPlaceholderText('Traducción en inglés')).toHaveProp('editable', false);
@@ -224,7 +224,7 @@ test('retains the failed save intent across a live text-size change', async () =
       }),
     );
     screen.applyTheme({ themeId: 'barrio', appearanceMode: 'dark' });
-    expect(screen.getByDisplayValue('retained draft')).toHaveStyle({ color: '#F7F3EA' });
+    expect(screen.getByDisplayValue('retained draft')).toHaveStyle({ color: '#FFF7EA' });
     expect(
       screen.getByText('No se pudieron guardar los cambios. Reintenta antes de continuar.'),
     ).toBeTruthy();

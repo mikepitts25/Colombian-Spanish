@@ -56,7 +56,7 @@ test('draft Barrio/Light and Cancel change neither stored Classic nor applied ap
   fireEvent.press(ui.getByRole('radio', { name: 'Barrio' }));
   fireEvent.press(ui.getByRole('radio', { name: 'Light' }));
   expect(ui.getByText('classic:dark')).toHaveStyle({ backgroundColor: '#020617' });
-  expect(ui.getByTestId('appearance-preview')).toHaveStyle({ backgroundColor: '#F7F3EA' });
+  expect(ui.getByTestId('appearance-preview')).toHaveStyle({ backgroundColor: '#FFF7EA' });
   expect(await AsyncStorage.getItem('SRS_PREFS_V1')).toBe(original);
   fireEvent.press(ui.getByRole('button', { name: 'Cancel' }));
   expect(mockBack).toHaveBeenCalledTimes(1);
@@ -103,7 +103,7 @@ test('one held pair save blocks conflicting actions and merges an unrelated pref
     await other;
   });
   await ui.findByText('Theme saved.');
-  expect(ui.getByText('barrio:light')).toHaveStyle({ backgroundColor: '#F7F3EA' });
+  expect(ui.getByText('barrio:light')).toHaveStyle({ backgroundColor: '#FFF7EA' });
   expect(await getPrefs()).toMatchObject({
     themeId: 'barrio',
     appearanceMode: 'light',
@@ -215,9 +215,9 @@ test('shows both possible System looks without overriding the applied app appear
   await setPrefs({ themeId: 'classic', appearanceMode: 'system' });
   const ui = render(<App />);
   fireEvent.press(await ui.findByRole('radio', { name: 'Barrio' }));
-  expect(ui.getByTestId('appearance-preview-light')).toHaveStyle({ backgroundColor: '#F7F3EA' });
+  expect(ui.getByTestId('appearance-preview-light')).toHaveStyle({ backgroundColor: '#FFF7EA' });
   const dark = ui.getByTestId('appearance-preview-dark');
-  expect(dark).not.toHaveStyle({ backgroundColor: '#F7F3EA' });
+  expect(dark).not.toHaveStyle({ backgroundColor: '#FFF7EA' });
   expect(ui.getByText('classic:dark')).toBeTruthy();
 });
 
@@ -225,7 +225,7 @@ test.each([
   ['before the journal', 'SRS_WRITE_JOURNAL_V1', 'classic:dark'],
   ['after the journal', 'SRS_PREFS_V1', 'barrio:light'],
 ])('Close reconciles durable appearance when saving fails %s', async (_case, failKey, paint) => {
-  await setPrefs({ speechRate: 0.8 });
+  await setPrefs({ themeId: 'classic', speechRate: 0.8 });
   let attempted = false;
   const write = AsyncStorage.setItem as jest.Mock;
   write.mockImplementation(async (key: string, value: string) => {

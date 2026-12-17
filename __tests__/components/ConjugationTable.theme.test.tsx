@@ -8,7 +8,7 @@ test('the legacy verb table repaints without resetting the selected tense', () =
   const form = ui.getByText('hablaré');
   expect(form).toHaveStyle({ color: '#333' });
   ui.applyTheme({ themeId: 'barrio', appearanceMode: 'light' });
-  expect(form).toHaveStyle({ color: '#18352F' });
+  expect(form).toHaveStyle({ color: '#38291F' });
   ui.applyTheme({ themeId: 'barrio', appearanceMode: 'dark' });
-  expect(form).toHaveStyle({ color: '#F7F3EA' });
+  expect(form).toHaveStyle({ color: '#FFF7EA' });
 });

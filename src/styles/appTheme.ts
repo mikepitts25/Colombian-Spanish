@@ -7,6 +7,8 @@ type LegacyColors = {
   gradient: { [K in keyof typeof classicColors.gradient]: readonly string[] };
 };
 export type ThemeColors = LegacyColors & {
+  panelEdge: string;
+  terracotta: string;
   dividerEdge: string;
   swipeEasyInk: string;
   swipeHardInk: string;
@@ -101,6 +103,8 @@ const classic: AppTheme = immutable({
   iconStyle: 'emoji',
   colors: {
     ...classicColors,
+    panelEdge: classicColors.border,
+    terracotta: classicColors.brand,
     dividerEdge: 'rgba(148,163,184,0.12)',
     swipeEasyInk: '#10b981',
     swipeHardInk: '#f87171',
@@ -173,49 +177,49 @@ const classic: AppTheme = immutable({
   elevation: classicElevation,
 });
 
-// Approved Barrio review palette; opaque state surfaces avoid accidental alpha blending.
+// Barrio draws on coffee, painted shutters, terracotta and the Andean canopy.
 const light = {
-  bg: '#F7F3EA',
+  bg: '#FFF7EA',
   surface: '#FFFFFF',
-  raised: '#EFEBDD',
+  raised: '#F6EBD9',
   pressed: '#E4E9DD',
-  text: '#18352F',
-  secondary: '#486258',
-  tertiary: '#56675B',
-  primary: '#23624E',
-  primaryPressed: '#184A3A',
+  text: '#38291F',
+  secondary: '#62544A',
+  tertiary: '#706054',
+  primary: '#176453',
+  primaryPressed: '#114B40',
   onPrimary: '#FFFFFF',
-  accent: '#AC4E2B',
-  border: '#748779',
+  accent: '#9F4525',
+  border: '#91806F',
   focus: '#A04B25',
   danger: '#A63135',
-  dangerMuted: '#FBE8E5',
-  success: '#23624E',
-  successMuted: '#E5EEE7',
+  dangerMuted: '#FCE4DB',
+  success: '#176453',
+  successMuted: '#DDF1E6',
   warning: '#7B570E',
-  warningMuted: '#FFF0CF',
+  warningMuted: '#FCEBC6',
   info: '#285F81',
-  infoMuted: '#E4EDF3',
+  infoMuted: '#E2EFF4',
   disabledBg: '#E8E5DD',
   disabledText: '#58675E',
 };
 const dark: typeof light = {
-  bg: '#141F1B',
-  surface: '#1C2B24',
-  raised: '#25382F',
+  bg: '#202725',
+  surface: '#2A3430',
+  raised: '#333F39',
   pressed: '#304638',
-  text: '#F7F3EA',
+  text: '#FFF7EA',
   secondary: '#CCD7C8',
   tertiary: '#A6B6AA',
-  primary: '#A7D6B2',
+  primary: '#96DBBD',
   primaryPressed: '#8DC59B',
   onPrimary: '#14291F',
   accent: '#F2B496',
-  border: '#718A77',
+  border: '#8D9D91',
   focus: '#EBC177',
   danger: '#FFB4AE',
   dangerMuted: '#45262A',
-  success: '#A7D6B2',
+  success: '#96DBBD',
   successMuted: '#263D2D',
   warning: '#EBC177',
   warningMuted: '#3D321F',
@@ -230,7 +234,9 @@ function barrio(palette: typeof light, appearance: 'light' | 'dark'): AppTheme {
     appearance,
     iconStyle: 'line',
     colors: {
-      audioSurface: palette.raised,
+      panelEdge: appearance === 'light' ? '#E7D9C5' : '#475950',
+      terracotta: palette.accent,
+      audioSurface: palette.successMuted,
       audioText: palette.text,
       tagSurface: palette.infoMuted,
       tagText: palette.info,
@@ -242,7 +248,7 @@ function barrio(palette: typeof light, appearance: 'light' | 'dark'): AppTheme {
       audioTint: palette.raised,
       audioBorder: palette.border,
       tabBorder: palette.border,
-      brandWash: palette.raised,
+      brandWash: palette.warningMuted,
       softBrandBorder: palette.border,
       onboardingWash: palette.raised,
       managementWarning: palette.warning,
@@ -286,7 +292,7 @@ function barrio(palette: typeof light, appearance: 'light' | 'dark'): AppTheme {
       editorActionInk: palette.onPrimary,
       neutralWash: palette.raised,
       neutralEdge: palette.border,
-      selectedWash: palette.raised,
+      selectedWash: palette.successMuted,
       regionEdge: palette.primary,
       translucentSurface: palette.surface,
       swipeHardInk: palette.danger,

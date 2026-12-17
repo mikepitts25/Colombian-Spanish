@@ -16,7 +16,7 @@ const DEFAULT_PREFS = {
   learningLevel: 'beginner',
   studyMinutes: 5,
   tripDate: null,
-  themeId: 'classic',
+  themeId: 'barrio',
   appearanceMode: 'system',
 };
 

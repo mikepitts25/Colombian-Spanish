@@ -45,10 +45,10 @@ test('Classic default and live identity/OS changes retain the mounted child and 
   ui.rerender(tree());
   expect(styles).toBe(classicStyles);
   act(() => current.applySelection({ themeId: 'barrio', appearanceMode: 'system' }));
-  expect(ui.getByText('barrio:dark')).toHaveStyle({ backgroundColor: '#141F1B' });
+  expect(ui.getByText('barrio:dark')).toHaveStyle({ backgroundColor: '#202725' });
   scheme.mockReturnValue('light');
   ui.rerender(tree());
-  expect(ui.getByText('barrio:light')).toHaveStyle({ backgroundColor: '#F7F3EA' });
+  expect(ui.getByText('barrio:light')).toHaveStyle({ backgroundColor: '#FFF7EA' });
   act(() => current.applySelection({ themeId: 'barrio', appearanceMode: 'dark' }));
   expect(ui.getByText('barrio:dark')).toBeTruthy();
   scheme.mockReturnValue('unspecified');

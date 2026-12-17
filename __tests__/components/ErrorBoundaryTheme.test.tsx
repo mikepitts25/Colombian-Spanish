@@ -28,7 +28,7 @@ test('an already-visible crash fallback follows the theme without retrying the b
     );
     expect(ui.getByText('Algo salió mal')).toHaveStyle({ color: '#f8fafc' });
     act(() => current.applySelection({ themeId: 'barrio', appearanceMode: 'light' }));
-    expect(ui.getByText('Algo salió mal')).toHaveStyle({ color: '#18352F' });
+    expect(ui.getByText('Algo salió mal')).toHaveStyle({ color: '#38291F' });
   } finally {
     error.mockRestore();
   }

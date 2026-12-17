@@ -77,7 +77,7 @@ it('Barrio audio feedback uses its pressed surface without changing the spoken t
   );
   act(() => current.applySelection({ themeId: 'barrio', appearanceMode: 'light' }));
   expect(ui.queryByText('🔊 Escuchar')).toBeNull();
-  expect(ui.UNSAFE_getByType(Image)).toHaveStyle({ width: 18, height: 18, tintColor: '#18352F' });
+  expect(ui.UNSAFE_getByType(Image)).toHaveStyle({ width: 18, height: 18, tintColor: '#38291F' });
   expect(ui.getByRole('button', { name: 'Escuchar' })).toHaveStyle({ minHeight: 48 });
   let button = ui.getByText('Escuchar').parent!;
   while (button.parent && typeof button.props.style !== 'function') button = button.parent;

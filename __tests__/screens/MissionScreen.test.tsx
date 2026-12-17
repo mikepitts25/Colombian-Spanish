@@ -124,7 +124,7 @@ test('retains failed submission for retry and resumes exact feedback without per
   await ui.findByText('Could not save this step. Retry to continue.');
   ui.applyTheme({ themeId: 'barrio', appearanceMode: 'light' });
   expect(ui.getByLabelText('Your response')).toHaveProp('value', 'buenos dias');
-  expect(ui.getByLabelText('Your response')).toHaveStyle({ color: '#18352F' });
+  expect(ui.getByLabelText('Your response')).toHaveStyle({ color: '#38291F' });
   fireEvent.press(ui.getByText('Retry save'));
   await ui.findByText('Correct');
   const state = (await missionStorage.loadMissionRun(FIRST_MORNING)).run!;
@@ -382,7 +382,7 @@ test('a held response checkpoint retains draft and exactly one command across id
     fireEvent.press(ui.getByText('Check answer'));
     ui.applyTheme({ themeId: 'barrio', appearanceMode: 'dark' });
     expect(ui.getByLabelText('Your response')).toHaveProp('value', 'Buenos días');
-    expect(ui.getByLabelText('Your response')).toHaveStyle({ color: '#F7F3EA' });
+    expect(ui.getByLabelText('Your response')).toHaveStyle({ color: '#FFF7EA' });
     fireEvent.press(ui.getByText('Check answer'));
     expect(command).toHaveBeenCalledTimes(1);
     await act(async () => release());

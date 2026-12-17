@@ -190,6 +190,19 @@ function contrastPairs() {
     'textSecondary/bg': 'Route ink including reminder word translation and availability',
     'onBrand/brand': 'Control labels including the reminder word Today’s practice action',
   };
+  for (const [foreground, background] of [
+    ['terracotta', 'bg'],
+    ['terracotta', 'dangerMuted'],
+    ['brand', 'warningMuted'],
+  ]) {
+    pairs.push({
+      foreground,
+      background,
+      minimum: 4.5,
+      themeId: 'barrio',
+      purpose: 'Barrio greeting, topic labels and progress cards',
+    });
+  }
   const textRoles = [
     'textPrimary',
     'textSecondary',

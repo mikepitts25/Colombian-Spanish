@@ -497,7 +497,7 @@ test('Barrio Finish shows pressed and pending paint while preserving one result 
         ? button.props.style({ pressed: true })
         : button.props.style,
     ),
-  ).toMatchObject({ backgroundColor: '#184A3A' });
+  ).toMatchObject({ backgroundColor: '#114B40' });
   fireEvent.press(finish);
   fireEvent.press(finish);
   expect(recordQuizResult).toHaveBeenCalledTimes(1);

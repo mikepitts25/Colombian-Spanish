@@ -1,4 +1,3 @@
-import { cafePalette } from '../styles/cafeTheme';
 import { useCallback, useEffect, useState } from 'react';
 import { AccessibilityInfo, AppState } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -68,5 +67,5 @@ export function useCafeAtmosphere() {
       };
     }, []),
   );
-  return { time, animate: active && !reduceMotion, reduceMotion, palette: cafePalette[time] };
+  return { time, animate: active && !reduceMotion, reduceMotion };
 }

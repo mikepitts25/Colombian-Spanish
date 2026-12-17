@@ -1,3 +1,4 @@
+import { resolveAppTheme } from '../../src/styles/appTheme';
 import ThemeIcon from '../../src/components/ThemeIcon';
 import { renderWithTheme } from '../../testFixtures/renderWithTheme';
 import React from 'react';
@@ -733,14 +734,20 @@ it('theme identity changes Home composition while preserving recommendation rout
   ui.applyTheme({ themeId: 'barrio', appearanceMode: 'light' });
   expect(ui.getByRole('button', { name: 'Review cards' })).toBeTruthy();
   const primary = ui.getByRole('button', { name: 'Review cards' });
-  expect(ui.getByText('Review cards')).toHaveStyle({ color: '#182B32' });
+  const light = resolveAppTheme({ themeId: 'barrio', appearanceMode: 'light' }, null).colors;
+  expect(ui.getByTestId('home-surface')).toHaveStyle({ backgroundColor: light.bg });
+  expect(ui.getByTestId('home-primary')).toHaveStyle({ backgroundColor: light.brand });
+  expect(ui.getByText('Review cards')).toHaveStyle({ color: light.onBrand });
   await act(async () => fireEvent.press(primary));
   await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1));
   const barrioRoute = mockNavigate.mock.calls[0];
   mockNavigate.mockClear();
   ui.applyTheme({ themeId: 'classic', appearanceMode: 'dark' });
   const classic = ui.getByText('Review cards');
-  expect(classic).toHaveStyle({ color: '#182B32' });
+  const dark = resolveAppTheme({ themeId: 'classic', appearanceMode: 'dark' }, null).colors;
+  expect(ui.getByTestId('home-surface')).toHaveStyle({ backgroundColor: dark.bg });
+  expect(ui.getByTestId('home-primary')).toHaveStyle({ backgroundColor: dark.brand });
+  expect(classic).toHaveStyle({ color: dark.onBrand });
   await act(async () => fireEvent.press(classic));
   await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith(...barrioRoute));
 });

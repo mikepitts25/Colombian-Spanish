@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "literalCount": 264,
+  "literalCount": 266,
   "contrasts": [
     {
       "themeId": "classic",
@@ -1792,13 +1792,49 @@
     {
       "themeId": "barrio",
       "appearanceMode": "light",
+      "foreground": "terracotta",
+      "background": "bg",
+      "minimum": 4.5,
+      "purpose": "Barrio greeting, topic labels and progress cards",
+      "foregroundValue": "#9F4525",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 5.89,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "light",
+      "foreground": "terracotta",
+      "background": "dangerMuted",
+      "minimum": 4.5,
+      "purpose": "Barrio greeting, topic labels and progress cards",
+      "foregroundValue": "#9F4525",
+      "backgroundValue": "#FCE4DB",
+      "ratio": 5.149,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "light",
+      "foreground": "brand",
+      "background": "warningMuted",
+      "minimum": 4.5,
+      "purpose": "Barrio greeting, topic labels and progress cards",
+      "foregroundValue": "#176453",
+      "backgroundValue": "#FCEBC6",
+      "ratio": 5.977,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "light",
       "foreground": "textPrimary",
       "background": "bg",
       "minimum": 4.5,
       "purpose": "Route ink including reminder word headings",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 11.933,
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 13.118,
       "pass": true
     },
     {
@@ -1808,9 +1844,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "Route ink including the reminder offer heading",
-      "foregroundValue": "#18352F",
+      "foregroundValue": "#38291F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 13.215,
+      "ratio": 13.952,
       "pass": true
     },
     {
@@ -1820,9 +1856,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 11.074,
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 11.829,
       "pass": true
     },
     {
@@ -1832,9 +1868,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "Route ink including reminder word translation and availability",
-      "foregroundValue": "#486258",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 5.994,
+      "foregroundValue": "#62544A",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.841,
       "pass": true
     },
     {
@@ -1844,9 +1880,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "Route ink including reminder offer instructions and the reminder word Listen label",
-      "foregroundValue": "#486258",
+      "foregroundValue": "#62544A",
       "backgroundValue": "#FFFFFF",
-      "ratio": 6.638,
+      "ratio": 7.276,
       "pass": true
     },
     {
@@ -1856,9 +1892,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#486258",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.563,
+      "foregroundValue": "#62544A",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 6.168,
       "pass": true
     },
     {
@@ -1868,9 +1904,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#56675B",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 5.438,
+      "foregroundValue": "#706054",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 5.657,
       "pass": true
     },
     {
@@ -1880,9 +1916,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#56675B",
+      "foregroundValue": "#706054",
       "backgroundValue": "#FFFFFF",
-      "ratio": 6.023,
+      "ratio": 6.017,
       "pass": true
     },
     {
@@ -1892,9 +1928,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#56675B",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.047,
+      "foregroundValue": "#706054",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.101,
       "pass": true
     },
     {
@@ -1904,9 +1940,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.475,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.616,
       "pass": true
     },
     {
@@ -1916,9 +1952,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "Route ink including reminder offer action labels",
-      "foregroundValue": "#23624E",
+      "foregroundValue": "#176453",
       "backgroundValue": "#FFFFFF",
-      "ratio": 7.171,
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -1928,9 +1964,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 6.009,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.966,
       "pass": true
     },
     {
@@ -1941,8 +1977,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.229,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.486,
       "pass": true
     },
     {
@@ -1965,8 +2001,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.781,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.849,
       "pass": true
     },
     {
@@ -1977,8 +2013,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.093,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.344,
       "pass": true
     },
     {
@@ -2001,8 +2037,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.655,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.721,
       "pass": true
     },
     {
@@ -2012,9 +2048,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.475,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.616,
       "pass": true
     },
     {
@@ -2024,9 +2060,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
+      "foregroundValue": "#176453",
       "backgroundValue": "#FFFFFF",
-      "ratio": 7.171,
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -2036,9 +2072,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 6.009,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.966,
       "pass": true
     },
     {
@@ -2049,8 +2085,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#7B570E",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 5.904,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.147,
       "pass": true
     },
     {
@@ -2073,8 +2109,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#7B570E",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.479,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.543,
       "pass": true
     },
     {
@@ -2085,8 +2121,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.093,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.344,
       "pass": true
     },
     {
@@ -2109,8 +2145,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.655,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.721,
       "pass": true
     },
     {
@@ -2121,8 +2157,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.229,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.486,
       "pass": true
     },
     {
@@ -2145,8 +2181,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.781,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.849,
       "pass": true
     },
     {
@@ -2157,8 +2193,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A04B25",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 5.375,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 5.597,
       "pass": true
     },
     {
@@ -2181,92 +2217,92 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A04B25",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 4.988,
-      "pass": true
-    },
-    {
-      "themeId": "barrio",
-      "appearanceMode": "light",
-      "foreground": "audioText",
-      "background": "bg",
-      "minimum": 4.5,
-      "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 11.933,
-      "pass": true
-    },
-    {
-      "themeId": "barrio",
-      "appearanceMode": "light",
-      "foreground": "audioText",
-      "background": "surface",
-      "minimum": 4.5,
-      "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#FFFFFF",
-      "ratio": 13.215,
-      "pass": true
-    },
-    {
-      "themeId": "barrio",
-      "appearanceMode": "light",
-      "foreground": "audioText",
-      "background": "surfaceElevated",
-      "minimum": 4.5,
-      "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 11.074,
-      "pass": true
-    },
-    {
-      "themeId": "barrio",
-      "appearanceMode": "light",
-      "foreground": "mutedInk",
-      "background": "bg",
-      "minimum": 4.5,
-      "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#56675B",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 5.438,
-      "pass": true
-    },
-    {
-      "themeId": "barrio",
-      "appearanceMode": "light",
-      "foreground": "mutedInk",
-      "background": "surface",
-      "minimum": 4.5,
-      "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#56675B",
-      "backgroundValue": "#FFFFFF",
-      "ratio": 6.023,
-      "pass": true
-    },
-    {
-      "themeId": "barrio",
-      "appearanceMode": "light",
-      "foreground": "mutedInk",
-      "background": "surfaceElevated",
-      "minimum": 4.5,
-      "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#56675B",
-      "backgroundValue": "#EFEBDD",
+      "backgroundValue": "#F6EBD9",
       "ratio": 5.047,
       "pass": true
     },
     {
       "themeId": "barrio",
       "appearanceMode": "light",
+      "foreground": "audioText",
+      "background": "bg",
+      "minimum": 4.5,
+      "purpose": "text/icon ink on route surfaces",
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 13.118,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "light",
+      "foreground": "audioText",
+      "background": "surface",
+      "minimum": 4.5,
+      "purpose": "text/icon ink on route surfaces",
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#FFFFFF",
+      "ratio": 13.952,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "light",
+      "foreground": "audioText",
+      "background": "surfaceElevated",
+      "minimum": 4.5,
+      "purpose": "text/icon ink on route surfaces",
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 11.829,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "light",
+      "foreground": "mutedInk",
+      "background": "bg",
+      "minimum": 4.5,
+      "purpose": "text/icon ink on route surfaces",
+      "foregroundValue": "#706054",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 5.657,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "light",
+      "foreground": "mutedInk",
+      "background": "surface",
+      "minimum": 4.5,
+      "purpose": "text/icon ink on route surfaces",
+      "foregroundValue": "#706054",
+      "backgroundValue": "#FFFFFF",
+      "ratio": 6.017,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "light",
+      "foreground": "mutedInk",
+      "background": "surfaceElevated",
+      "minimum": 4.5,
+      "purpose": "text/icon ink on route surfaces",
+      "foregroundValue": "#706054",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.101,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "light",
       "foreground": "flagHighlight",
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.475,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.616,
       "pass": true
     },
     {
@@ -2276,9 +2312,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
+      "foregroundValue": "#176453",
       "backgroundValue": "#FFFFFF",
-      "ratio": 7.171,
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -2288,9 +2324,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 6.009,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.966,
       "pass": true
     },
     {
@@ -2301,8 +2337,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.093,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.344,
       "pass": true
     },
     {
@@ -2325,8 +2361,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.655,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.721,
       "pass": true
     },
     {
@@ -2337,8 +2373,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.093,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.344,
       "pass": true
     },
     {
@@ -2361,8 +2397,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.655,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.721,
       "pass": true
     },
     {
@@ -2373,8 +2409,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.229,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.486,
       "pass": true
     },
     {
@@ -2397,8 +2433,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.781,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.849,
       "pass": true
     },
     {
@@ -2409,8 +2445,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.229,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.486,
       "pass": true
     },
     {
@@ -2433,8 +2469,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.781,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.849,
       "pass": true
     },
     {
@@ -2444,9 +2480,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.475,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.616,
       "pass": true
     },
     {
@@ -2456,9 +2492,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
+      "foregroundValue": "#176453",
       "backgroundValue": "#FFFFFF",
-      "ratio": 7.171,
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -2468,9 +2504,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 6.009,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.966,
       "pass": true
     },
     {
@@ -2480,9 +2516,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.475,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.616,
       "pass": true
     },
     {
@@ -2492,9 +2528,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
+      "foregroundValue": "#176453",
       "backgroundValue": "#FFFFFF",
-      "ratio": 7.171,
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -2504,9 +2540,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 6.009,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.966,
       "pass": true
     },
     {
@@ -2516,9 +2552,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 11.933,
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 13.118,
       "pass": true
     },
     {
@@ -2528,9 +2564,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#18352F",
+      "foregroundValue": "#38291F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 13.215,
+      "ratio": 13.952,
       "pass": true
     },
     {
@@ -2540,9 +2576,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 11.074,
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 11.829,
       "pass": true
     },
     {
@@ -2552,9 +2588,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#486258",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 5.994,
+      "foregroundValue": "#62544A",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.841,
       "pass": true
     },
     {
@@ -2564,9 +2600,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#486258",
+      "foregroundValue": "#62544A",
       "backgroundValue": "#FFFFFF",
-      "ratio": 6.638,
+      "ratio": 7.276,
       "pass": true
     },
     {
@@ -2576,9 +2612,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#486258",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.563,
+      "foregroundValue": "#62544A",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 6.168,
       "pass": true
     },
     {
@@ -2588,9 +2624,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#56675B",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 5.438,
+      "foregroundValue": "#706054",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 5.657,
       "pass": true
     },
     {
@@ -2600,9 +2636,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#56675B",
+      "foregroundValue": "#706054",
       "backgroundValue": "#FFFFFF",
-      "ratio": 6.023,
+      "ratio": 6.017,
       "pass": true
     },
     {
@@ -2612,9 +2648,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#56675B",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.047,
+      "foregroundValue": "#706054",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.101,
       "pass": true
     },
     {
@@ -2624,9 +2660,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 11.933,
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 13.118,
       "pass": true
     },
     {
@@ -2636,9 +2672,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#18352F",
+      "foregroundValue": "#38291F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 13.215,
+      "ratio": 13.952,
       "pass": true
     },
     {
@@ -2648,9 +2684,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 11.074,
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 11.829,
       "pass": true
     },
     {
@@ -2661,8 +2697,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.093,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.344,
       "pass": true
     },
     {
@@ -2685,8 +2721,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.655,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.721,
       "pass": true
     },
     {
@@ -2696,9 +2732,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 6.475,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 6.616,
       "pass": true
     },
     {
@@ -2708,9 +2744,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
+      "foregroundValue": "#176453",
       "backgroundValue": "#FFFFFF",
-      "ratio": 7.171,
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -2720,9 +2756,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 6.009,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.966,
       "pass": true
     },
     {
@@ -2732,9 +2768,9 @@
       "background": "audioSurface",
       "minimum": 4.5,
       "purpose": "actual control/status pair",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 11.074,
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#DDF1E6",
+      "ratio": 11.826,
       "pass": true
     },
     {
@@ -2744,9 +2780,9 @@
       "background": "surfacePressed",
       "minimum": 4.5,
       "purpose": "actual control/status pair",
-      "foregroundValue": "#18352F",
+      "foregroundValue": "#38291F",
       "backgroundValue": "#E4E9DD",
-      "ratio": 10.697,
+      "ratio": 11.294,
       "pass": true
     },
     {
@@ -2757,8 +2793,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#FFFFFF",
-      "backgroundValue": "#23624E",
-      "ratio": 7.171,
+      "backgroundValue": "#176453",
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -2769,8 +2805,8 @@
       "minimum": 4.5,
       "purpose": "Control labels including the reminder word Today’s practice action",
       "foregroundValue": "#FFFFFF",
-      "backgroundValue": "#23624E",
-      "ratio": 7.171,
+      "backgroundValue": "#176453",
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -2781,8 +2817,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#FFFFFF",
-      "backgroundValue": "#184A3A",
-      "ratio": 10.099,
+      "backgroundValue": "#114B40",
+      "ratio": 9.98,
       "pass": true
     },
     {
@@ -2793,8 +2829,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#FFFFFF",
-      "backgroundValue": "#23624E",
-      "ratio": 7.171,
+      "backgroundValue": "#176453",
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -2805,8 +2841,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#FFFFFF",
-      "backgroundValue": "#23624E",
-      "ratio": 7.171,
+      "backgroundValue": "#176453",
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -2817,8 +2853,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#FFFFFF",
-      "backgroundValue": "#23624E",
-      "ratio": 7.171,
+      "backgroundValue": "#176453",
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -2853,8 +2889,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#E4EDF3",
-      "ratio": 5.817,
+      "backgroundValue": "#E2EFF4",
+      "ratio": 5.876,
       "pass": true
     },
     {
@@ -2865,8 +2901,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#7B570E",
-      "backgroundValue": "#FFF0CF",
-      "ratio": 5.796,
+      "backgroundValue": "#FCEBC6",
+      "ratio": 5.554,
       "pass": true
     },
     {
@@ -2877,8 +2913,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#A63135",
-      "backgroundValue": "#FBE8E5",
-      "ratio": 5.712,
+      "backgroundValue": "#FCE4DB",
+      "ratio": 5.546,
       "pass": true
     },
     {
@@ -2888,9 +2924,9 @@
       "background": "successMuted",
       "minimum": 4.5,
       "purpose": "actual control/status pair",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#E5EEE7",
-      "ratio": 6.049,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#DDF1E6",
+      "ratio": 5.964,
       "pass": true
     },
     {
@@ -2901,8 +2937,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#E4EDF3",
-      "ratio": 5.817,
+      "backgroundValue": "#E2EFF4",
+      "ratio": 5.876,
       "pass": true
     },
     {
@@ -2912,9 +2948,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -2924,9 +2960,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -2936,9 +2972,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -2949,8 +2985,8 @@
       "minimum": 3,
       "purpose": "control boundary",
       "foregroundValue": "#A04B25",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 5.375,
+      "backgroundValue": "#FFF7EA",
+      "ratio": 5.597,
       "pass": true
     },
     {
@@ -2973,8 +3009,8 @@
       "minimum": 3,
       "purpose": "control boundary",
       "foregroundValue": "#A04B25",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 4.988,
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.047,
       "pass": true
     },
     {
@@ -2984,9 +3020,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -2996,9 +3032,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3008,9 +3044,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3020,9 +3056,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3032,9 +3068,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3044,9 +3080,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3056,9 +3092,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3068,9 +3104,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3080,9 +3116,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3092,9 +3128,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3104,9 +3140,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3116,9 +3152,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3128,9 +3164,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3140,9 +3176,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3152,9 +3188,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3164,9 +3200,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3176,9 +3212,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3188,9 +3224,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3200,9 +3236,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3212,9 +3248,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3224,9 +3260,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3236,9 +3272,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3248,9 +3284,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3260,9 +3296,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3272,9 +3308,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3284,9 +3320,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3296,9 +3332,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3308,9 +3344,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3320,9 +3356,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3332,9 +3368,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3344,9 +3380,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3356,9 +3392,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3368,9 +3404,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3380,9 +3416,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3392,9 +3428,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3404,9 +3440,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3416,9 +3452,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#F7F3EA",
-      "ratio": 3.458,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#FFF7EA",
+      "ratio": 3.576,
       "pass": true
     },
     {
@@ -3428,9 +3464,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
+      "foregroundValue": "#91806F",
       "backgroundValue": "#FFFFFF",
-      "ratio": 3.829,
+      "ratio": 3.804,
       "pass": true
     },
     {
@@ -3440,9 +3476,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#748779",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 3.209,
+      "foregroundValue": "#91806F",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 3.225,
       "pass": true
     },
     {
@@ -3453,8 +3489,8 @@
       "minimum": 4.5,
       "purpose": "Barrio Flagged and Difficult source-deck badges",
       "foregroundValue": "#285F81",
-      "backgroundValue": "#E4EDF3",
-      "ratio": 5.817,
+      "backgroundValue": "#E2EFF4",
+      "ratio": 5.876,
       "pass": true
     },
     {
@@ -3464,9 +3500,9 @@
       "background": "cardSurface",
       "minimum": 4.5,
       "purpose": "Study Show meaning action inside Flashcard",
-      "foregroundValue": "#23624E",
+      "foregroundValue": "#176453",
       "backgroundValue": "#FFFFFF",
-      "ratio": 7.171,
+      "ratio": 7.037,
       "pass": true
     },
     {
@@ -3476,9 +3512,9 @@
       "background": "highlightWash",
       "minimum": 4.5,
       "purpose": "Difficult Words review counter",
-      "foregroundValue": "#23624E",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 6.009,
+      "foregroundValue": "#176453",
+      "backgroundValue": "#F6EBD9",
+      "ratio": 5.966,
       "pass": true
     },
     {
@@ -3489,8 +3525,8 @@
       "minimum": 4.5,
       "purpose": "Difficult Words pressed Back to practice action",
       "foregroundValue": "#FFFFFF",
-      "backgroundValue": "#184A3A",
-      "ratio": 10.099,
+      "backgroundValue": "#114B40",
+      "ratio": 9.98,
       "pass": true
     },
     {
@@ -3501,9 +3537,9 @@
       "canvas": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "Manage Decks selected name and status",
-      "foregroundValue": "#18352F",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 11.074,
+      "foregroundValue": "#38291F",
+      "backgroundValue": "#DDF1E6",
+      "ratio": 11.826,
       "pass": true
     },
     {
@@ -3514,9 +3550,9 @@
       "canvas": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "Manage Decks selected card count",
-      "foregroundValue": "#486258",
-      "backgroundValue": "#EFEBDD",
-      "ratio": 5.563,
+      "foregroundValue": "#62544A",
+      "backgroundValue": "#DDF1E6",
+      "ratio": 6.167,
       "pass": true
     },
     {
@@ -3526,9 +3562,9 @@
       "background": "surfacePressed",
       "minimum": 4.5,
       "purpose": "Pressed Daily Plan, Adventure and Mission secondary actions",
-      "foregroundValue": "#18352F",
+      "foregroundValue": "#38291F",
       "backgroundValue": "#E4E9DD",
-      "ratio": 10.697,
+      "ratio": 11.294,
       "pass": true
     },
     {
@@ -3546,13 +3582,49 @@
     {
       "themeId": "barrio",
       "appearanceMode": "dark",
+      "foreground": "terracotta",
+      "background": "bg",
+      "minimum": 4.5,
+      "purpose": "Barrio greeting, topic labels and progress cards",
+      "foregroundValue": "#F2B496",
+      "backgroundValue": "#202725",
+      "ratio": 8.521,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "dark",
+      "foreground": "terracotta",
+      "background": "dangerMuted",
+      "minimum": 4.5,
+      "purpose": "Barrio greeting, topic labels and progress cards",
+      "foregroundValue": "#F2B496",
+      "backgroundValue": "#45262A",
+      "ratio": 7.511,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "dark",
+      "foreground": "brand",
+      "background": "warningMuted",
+      "minimum": 4.5,
+      "purpose": "Barrio greeting, topic labels and progress cards",
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#3D321F",
+      "ratio": 7.862,
+      "pass": true
+    },
+    {
+      "themeId": "barrio",
+      "appearanceMode": "dark",
       "foreground": "textPrimary",
       "background": "bg",
       "minimum": 4.5,
       "purpose": "Route ink including reminder word headings",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#141F1B",
-      "ratio": 15.274,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#202725",
+      "ratio": 14.325,
       "pass": true
     },
     {
@@ -3562,9 +3634,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "Route ink including the reminder offer heading",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#1C2B24",
-      "ratio": 13.351,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#2A3430",
+      "ratio": 12.096,
       "pass": true
     },
     {
@@ -3574,9 +3646,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#25382F",
-      "ratio": 11.252,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#333F39",
+      "ratio": 10.333,
       "pass": true
     },
     {
@@ -3587,8 +3659,8 @@
       "minimum": 4.5,
       "purpose": "Route ink including reminder word translation and availability",
       "foregroundValue": "#CCD7C8",
-      "backgroundValue": "#141F1B",
-      "ratio": 11.374,
+      "backgroundValue": "#202725",
+      "ratio": 10.245,
       "pass": true
     },
     {
@@ -3599,8 +3671,8 @@
       "minimum": 4.5,
       "purpose": "Route ink including reminder offer instructions and the reminder word Listen label",
       "foregroundValue": "#CCD7C8",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.942,
+      "backgroundValue": "#2A3430",
+      "ratio": 8.651,
       "pass": true
     },
     {
@@ -3611,8 +3683,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#CCD7C8",
-      "backgroundValue": "#25382F",
-      "ratio": 8.379,
+      "backgroundValue": "#333F39",
+      "ratio": 7.39,
       "pass": true
     },
     {
@@ -3623,8 +3695,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A6B6AA",
-      "backgroundValue": "#141F1B",
-      "ratio": 7.968,
+      "backgroundValue": "#202725",
+      "ratio": 7.178,
       "pass": true
     },
     {
@@ -3635,8 +3707,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A6B6AA",
-      "backgroundValue": "#1C2B24",
-      "ratio": 6.965,
+      "backgroundValue": "#2A3430",
+      "ratio": 6.061,
       "pass": true
     },
     {
@@ -3647,8 +3719,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A6B6AA",
-      "backgroundValue": "#25382F",
-      "ratio": 5.87,
+      "backgroundValue": "#333F39",
+      "ratio": 5.177,
       "pass": true
     },
     {
@@ -3658,9 +3730,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.394,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#202725",
+      "ratio": 9.551,
       "pass": true
     },
     {
@@ -3670,9 +3742,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "Route ink including reminder offer action labels",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.085,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#2A3430",
+      "ratio": 8.065,
       "pass": true
     },
     {
@@ -3682,9 +3754,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#25382F",
-      "ratio": 7.657,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#333F39",
+      "ratio": 6.889,
       "pass": true
     },
     {
@@ -3695,8 +3767,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.529,
+      "backgroundValue": "#202725",
+      "ratio": 9.485,
       "pass": true
     },
     {
@@ -3707,8 +3779,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.204,
+      "backgroundValue": "#2A3430",
+      "ratio": 8.009,
       "pass": true
     },
     {
@@ -3719,8 +3791,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#25382F",
-      "ratio": 7.757,
+      "backgroundValue": "#333F39",
+      "ratio": 6.841,
       "pass": true
     },
     {
@@ -3731,8 +3803,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#141F1B",
-      "ratio": 9.981,
+      "backgroundValue": "#202725",
+      "ratio": 8.99,
       "pass": true
     },
     {
@@ -3743,8 +3815,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#1C2B24",
-      "ratio": 8.724,
+      "backgroundValue": "#2A3430",
+      "ratio": 7.591,
       "pass": true
     },
     {
@@ -3755,8 +3827,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#25382F",
-      "ratio": 7.352,
+      "backgroundValue": "#333F39",
+      "ratio": 6.485,
       "pass": true
     },
     {
@@ -3766,9 +3838,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.394,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#202725",
+      "ratio": 9.551,
       "pass": true
     },
     {
@@ -3778,9 +3850,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.085,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#2A3430",
+      "ratio": 8.065,
       "pass": true
     },
     {
@@ -3790,9 +3862,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#25382F",
-      "ratio": 7.657,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#333F39",
+      "ratio": 6.889,
       "pass": true
     },
     {
@@ -3803,8 +3875,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#EBC177",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.009,
+      "backgroundValue": "#202725",
+      "ratio": 9.016,
       "pass": true
     },
     {
@@ -3815,8 +3887,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#EBC177",
-      "backgroundValue": "#1C2B24",
-      "ratio": 8.749,
+      "backgroundValue": "#2A3430",
+      "ratio": 7.613,
       "pass": true
     },
     {
@@ -3827,8 +3899,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#EBC177",
-      "backgroundValue": "#25382F",
-      "ratio": 7.373,
+      "backgroundValue": "#333F39",
+      "ratio": 6.503,
       "pass": true
     },
     {
@@ -3839,8 +3911,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#141F1B",
-      "ratio": 9.981,
+      "backgroundValue": "#202725",
+      "ratio": 8.99,
       "pass": true
     },
     {
@@ -3851,8 +3923,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#1C2B24",
-      "ratio": 8.724,
+      "backgroundValue": "#2A3430",
+      "ratio": 7.591,
       "pass": true
     },
     {
@@ -3863,8 +3935,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#25382F",
-      "ratio": 7.352,
+      "backgroundValue": "#333F39",
+      "ratio": 6.485,
       "pass": true
     },
     {
@@ -3875,8 +3947,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.529,
+      "backgroundValue": "#202725",
+      "ratio": 9.485,
       "pass": true
     },
     {
@@ -3887,8 +3959,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.204,
+      "backgroundValue": "#2A3430",
+      "ratio": 8.009,
       "pass": true
     },
     {
@@ -3899,8 +3971,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#25382F",
-      "ratio": 7.757,
+      "backgroundValue": "#333F39",
+      "ratio": 6.841,
       "pass": true
     },
     {
@@ -3911,8 +3983,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#EBC177",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.009,
+      "backgroundValue": "#202725",
+      "ratio": 9.016,
       "pass": true
     },
     {
@@ -3923,8 +3995,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#EBC177",
-      "backgroundValue": "#1C2B24",
-      "ratio": 8.749,
+      "backgroundValue": "#2A3430",
+      "ratio": 7.613,
       "pass": true
     },
     {
@@ -3935,8 +4007,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#EBC177",
-      "backgroundValue": "#25382F",
-      "ratio": 7.373,
+      "backgroundValue": "#333F39",
+      "ratio": 6.503,
       "pass": true
     },
     {
@@ -3946,9 +4018,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#141F1B",
-      "ratio": 15.274,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#202725",
+      "ratio": 14.325,
       "pass": true
     },
     {
@@ -3958,9 +4030,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#1C2B24",
-      "ratio": 13.351,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#2A3430",
+      "ratio": 12.096,
       "pass": true
     },
     {
@@ -3970,9 +4042,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#25382F",
-      "ratio": 11.252,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#333F39",
+      "ratio": 10.333,
       "pass": true
     },
     {
@@ -3983,8 +4055,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A6B6AA",
-      "backgroundValue": "#141F1B",
-      "ratio": 7.968,
+      "backgroundValue": "#202725",
+      "ratio": 7.178,
       "pass": true
     },
     {
@@ -3995,8 +4067,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A6B6AA",
-      "backgroundValue": "#1C2B24",
-      "ratio": 6.965,
+      "backgroundValue": "#2A3430",
+      "ratio": 6.061,
       "pass": true
     },
     {
@@ -4007,8 +4079,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A6B6AA",
-      "backgroundValue": "#25382F",
-      "ratio": 5.87,
+      "backgroundValue": "#333F39",
+      "ratio": 5.177,
       "pass": true
     },
     {
@@ -4018,9 +4090,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.394,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#202725",
+      "ratio": 9.551,
       "pass": true
     },
     {
@@ -4030,9 +4102,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.085,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#2A3430",
+      "ratio": 8.065,
       "pass": true
     },
     {
@@ -4042,9 +4114,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#25382F",
-      "ratio": 7.657,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#333F39",
+      "ratio": 6.889,
       "pass": true
     },
     {
@@ -4055,8 +4127,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#141F1B",
-      "ratio": 9.981,
+      "backgroundValue": "#202725",
+      "ratio": 8.99,
       "pass": true
     },
     {
@@ -4067,8 +4139,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#1C2B24",
-      "ratio": 8.724,
+      "backgroundValue": "#2A3430",
+      "ratio": 7.591,
       "pass": true
     },
     {
@@ -4079,8 +4151,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#25382F",
-      "ratio": 7.352,
+      "backgroundValue": "#333F39",
+      "ratio": 6.485,
       "pass": true
     },
     {
@@ -4091,8 +4163,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#141F1B",
-      "ratio": 9.981,
+      "backgroundValue": "#202725",
+      "ratio": 8.99,
       "pass": true
     },
     {
@@ -4103,8 +4175,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#1C2B24",
-      "ratio": 8.724,
+      "backgroundValue": "#2A3430",
+      "ratio": 7.591,
       "pass": true
     },
     {
@@ -4115,8 +4187,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#25382F",
-      "ratio": 7.352,
+      "backgroundValue": "#333F39",
+      "ratio": 6.485,
       "pass": true
     },
     {
@@ -4127,8 +4199,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.529,
+      "backgroundValue": "#202725",
+      "ratio": 9.485,
       "pass": true
     },
     {
@@ -4139,8 +4211,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.204,
+      "backgroundValue": "#2A3430",
+      "ratio": 8.009,
       "pass": true
     },
     {
@@ -4151,8 +4223,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#25382F",
-      "ratio": 7.757,
+      "backgroundValue": "#333F39",
+      "ratio": 6.841,
       "pass": true
     },
     {
@@ -4163,8 +4235,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.529,
+      "backgroundValue": "#202725",
+      "ratio": 9.485,
       "pass": true
     },
     {
@@ -4175,8 +4247,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.204,
+      "backgroundValue": "#2A3430",
+      "ratio": 8.009,
       "pass": true
     },
     {
@@ -4187,8 +4259,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A7D2EC",
-      "backgroundValue": "#25382F",
-      "ratio": 7.757,
+      "backgroundValue": "#333F39",
+      "ratio": 6.841,
       "pass": true
     },
     {
@@ -4198,9 +4270,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.394,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#202725",
+      "ratio": 9.551,
       "pass": true
     },
     {
@@ -4210,9 +4282,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.085,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#2A3430",
+      "ratio": 8.065,
       "pass": true
     },
     {
@@ -4222,9 +4294,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#25382F",
-      "ratio": 7.657,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#333F39",
+      "ratio": 6.889,
       "pass": true
     },
     {
@@ -4234,9 +4306,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.394,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#202725",
+      "ratio": 9.551,
       "pass": true
     },
     {
@@ -4246,9 +4318,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.085,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#2A3430",
+      "ratio": 8.065,
       "pass": true
     },
     {
@@ -4258,9 +4330,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#25382F",
-      "ratio": 7.657,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#333F39",
+      "ratio": 6.889,
       "pass": true
     },
     {
@@ -4270,9 +4342,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#141F1B",
-      "ratio": 15.274,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#202725",
+      "ratio": 14.325,
       "pass": true
     },
     {
@@ -4282,9 +4354,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#1C2B24",
-      "ratio": 13.351,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#2A3430",
+      "ratio": 12.096,
       "pass": true
     },
     {
@@ -4294,9 +4366,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#25382F",
-      "ratio": 11.252,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#333F39",
+      "ratio": 10.333,
       "pass": true
     },
     {
@@ -4307,8 +4379,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#CCD7C8",
-      "backgroundValue": "#141F1B",
-      "ratio": 11.374,
+      "backgroundValue": "#202725",
+      "ratio": 10.245,
       "pass": true
     },
     {
@@ -4319,8 +4391,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#CCD7C8",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.942,
+      "backgroundValue": "#2A3430",
+      "ratio": 8.651,
       "pass": true
     },
     {
@@ -4331,8 +4403,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#CCD7C8",
-      "backgroundValue": "#25382F",
-      "ratio": 8.379,
+      "backgroundValue": "#333F39",
+      "ratio": 7.39,
       "pass": true
     },
     {
@@ -4343,8 +4415,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A6B6AA",
-      "backgroundValue": "#141F1B",
-      "ratio": 7.968,
+      "backgroundValue": "#202725",
+      "ratio": 7.178,
       "pass": true
     },
     {
@@ -4355,8 +4427,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A6B6AA",
-      "backgroundValue": "#1C2B24",
-      "ratio": 6.965,
+      "backgroundValue": "#2A3430",
+      "ratio": 6.061,
       "pass": true
     },
     {
@@ -4367,8 +4439,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#A6B6AA",
-      "backgroundValue": "#25382F",
-      "ratio": 5.87,
+      "backgroundValue": "#333F39",
+      "ratio": 5.177,
       "pass": true
     },
     {
@@ -4378,9 +4450,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#141F1B",
-      "ratio": 15.274,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#202725",
+      "ratio": 14.325,
       "pass": true
     },
     {
@@ -4390,9 +4462,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#1C2B24",
-      "ratio": 13.351,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#2A3430",
+      "ratio": 12.096,
       "pass": true
     },
     {
@@ -4402,9 +4474,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#25382F",
-      "ratio": 11.252,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#333F39",
+      "ratio": 10.333,
       "pass": true
     },
     {
@@ -4415,8 +4487,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#141F1B",
-      "ratio": 9.981,
+      "backgroundValue": "#202725",
+      "ratio": 8.99,
       "pass": true
     },
     {
@@ -4427,8 +4499,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#1C2B24",
-      "ratio": 8.724,
+      "backgroundValue": "#2A3430",
+      "ratio": 7.591,
       "pass": true
     },
     {
@@ -4439,8 +4511,8 @@
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
       "foregroundValue": "#FFB4AE",
-      "backgroundValue": "#25382F",
-      "ratio": 7.352,
+      "backgroundValue": "#333F39",
+      "ratio": 6.485,
       "pass": true
     },
     {
@@ -4450,9 +4522,9 @@
       "background": "bg",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.394,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#202725",
+      "ratio": 9.551,
       "pass": true
     },
     {
@@ -4462,9 +4534,9 @@
       "background": "surface",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.085,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#2A3430",
+      "ratio": 8.065,
       "pass": true
     },
     {
@@ -4474,9 +4546,9 @@
       "background": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "text/icon ink on route surfaces",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#25382F",
-      "ratio": 7.657,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#333F39",
+      "ratio": 6.889,
       "pass": true
     },
     {
@@ -4486,9 +4558,9 @@
       "background": "audioSurface",
       "minimum": 4.5,
       "purpose": "actual control/status pair",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#25382F",
-      "ratio": 11.252,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#263D2D",
+      "ratio": 11.044,
       "pass": true
     },
     {
@@ -4498,9 +4570,9 @@
       "background": "surfacePressed",
       "minimum": 4.5,
       "purpose": "actual control/status pair",
-      "foregroundValue": "#F7F3EA",
+      "foregroundValue": "#FFF7EA",
       "backgroundValue": "#304638",
-      "ratio": 9.211,
+      "ratio": 9.59,
       "pass": true
     },
     {
@@ -4511,8 +4583,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#14291F",
-      "backgroundValue": "#A7D6B2",
-      "ratio": 9.442,
+      "backgroundValue": "#96DBBD",
+      "ratio": 9.632,
       "pass": true
     },
     {
@@ -4523,8 +4595,8 @@
       "minimum": 4.5,
       "purpose": "Control labels including the reminder word Today’s practice action",
       "foregroundValue": "#14291F",
-      "backgroundValue": "#A7D6B2",
-      "ratio": 9.442,
+      "backgroundValue": "#96DBBD",
+      "ratio": 9.632,
       "pass": true
     },
     {
@@ -4547,8 +4619,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#14291F",
-      "backgroundValue": "#A7D6B2",
-      "ratio": 9.442,
+      "backgroundValue": "#96DBBD",
+      "ratio": 9.632,
       "pass": true
     },
     {
@@ -4559,8 +4631,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#14291F",
-      "backgroundValue": "#A7D6B2",
-      "ratio": 9.442,
+      "backgroundValue": "#96DBBD",
+      "ratio": 9.632,
       "pass": true
     },
     {
@@ -4571,8 +4643,8 @@
       "minimum": 4.5,
       "purpose": "actual control/status pair",
       "foregroundValue": "#14291F",
-      "backgroundValue": "#A7D6B2",
-      "ratio": 9.442,
+      "backgroundValue": "#96DBBD",
+      "ratio": 9.632,
       "pass": true
     },
     {
@@ -4642,9 +4714,9 @@
       "background": "successMuted",
       "minimum": 4.5,
       "purpose": "actual control/status pair",
-      "foregroundValue": "#A7D6B2",
+      "foregroundValue": "#96DBBD",
       "backgroundValue": "#263D2D",
-      "ratio": 7.218,
+      "ratio": 7.363,
       "pass": true
     },
     {
@@ -4666,9 +4738,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -4678,9 +4750,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -4690,9 +4762,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -4703,8 +4775,8 @@
       "minimum": 3,
       "purpose": "control boundary",
       "foregroundValue": "#EBC177",
-      "backgroundValue": "#141F1B",
-      "ratio": 10.009,
+      "backgroundValue": "#202725",
+      "ratio": 9.016,
       "pass": true
     },
     {
@@ -4715,8 +4787,8 @@
       "minimum": 3,
       "purpose": "control boundary",
       "foregroundValue": "#EBC177",
-      "backgroundValue": "#1C2B24",
-      "ratio": 8.749,
+      "backgroundValue": "#2A3430",
+      "ratio": 7.613,
       "pass": true
     },
     {
@@ -4727,8 +4799,8 @@
       "minimum": 3,
       "purpose": "control boundary",
       "foregroundValue": "#EBC177",
-      "backgroundValue": "#25382F",
-      "ratio": 7.373,
+      "backgroundValue": "#333F39",
+      "ratio": 6.503,
       "pass": true
     },
     {
@@ -4738,9 +4810,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -4750,9 +4822,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -4762,9 +4834,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -4774,9 +4846,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -4786,9 +4858,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -4798,9 +4870,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -4810,9 +4882,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -4822,9 +4894,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -4834,9 +4906,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -4846,9 +4918,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -4858,9 +4930,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -4870,9 +4942,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -4882,9 +4954,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -4894,9 +4966,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -4906,9 +4978,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -4918,9 +4990,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -4930,9 +5002,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -4942,9 +5014,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -4954,9 +5026,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -4966,9 +5038,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -4978,9 +5050,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -4990,9 +5062,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -5002,9 +5074,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -5014,9 +5086,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -5026,9 +5098,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -5038,9 +5110,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -5050,9 +5122,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -5062,9 +5134,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -5074,9 +5146,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -5086,9 +5158,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -5098,9 +5170,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -5110,9 +5182,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -5122,9 +5194,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -5134,9 +5206,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -5146,9 +5218,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -5158,9 +5230,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -5170,9 +5242,9 @@
       "background": "bg",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#141F1B",
-      "ratio": 4.514,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#202725",
+      "ratio": 5.343,
       "pass": true
     },
     {
@@ -5182,9 +5254,9 @@
       "background": "surface",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#1C2B24",
-      "ratio": 3.945,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#2A3430",
+      "ratio": 4.511,
       "pass": true
     },
     {
@@ -5194,9 +5266,9 @@
       "background": "surfaceElevated",
       "minimum": 3,
       "purpose": "control boundary",
-      "foregroundValue": "#718A77",
-      "backgroundValue": "#25382F",
-      "ratio": 3.325,
+      "foregroundValue": "#8D9D91",
+      "backgroundValue": "#333F39",
+      "ratio": 3.854,
       "pass": true
     },
     {
@@ -5218,9 +5290,9 @@
       "background": "cardSurface",
       "minimum": 4.5,
       "purpose": "Study Show meaning action inside Flashcard",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#1C2B24",
-      "ratio": 9.085,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#2A3430",
+      "ratio": 8.065,
       "pass": true
     },
     {
@@ -5230,9 +5302,9 @@
       "background": "highlightWash",
       "minimum": 4.5,
       "purpose": "Difficult Words review counter",
-      "foregroundValue": "#A7D6B2",
-      "backgroundValue": "#25382F",
-      "ratio": 7.657,
+      "foregroundValue": "#96DBBD",
+      "backgroundValue": "#333F39",
+      "ratio": 6.889,
       "pass": true
     },
     {
@@ -5255,9 +5327,9 @@
       "canvas": "surfaceElevated",
       "minimum": 4.5,
       "purpose": "Manage Decks selected name and status",
-      "foregroundValue": "#F7F3EA",
-      "backgroundValue": "#25382F",
-      "ratio": 11.252,
+      "foregroundValue": "#FFF7EA",
+      "backgroundValue": "#263D2D",
+      "ratio": 11.044,
       "pass": true
     },
     {
@@ -5269,8 +5341,8 @@
       "minimum": 4.5,
       "purpose": "Manage Decks selected card count",
       "foregroundValue": "#CCD7C8",
-      "backgroundValue": "#25382F",
-      "ratio": 8.379,
+      "backgroundValue": "#263D2D",
+      "ratio": 7.899,
       "pass": true
     },
     {
@@ -5280,9 +5352,9 @@
       "background": "surfacePressed",
       "minimum": 4.5,
       "purpose": "Pressed Daily Plan, Adventure and Mission secondary actions",
-      "foregroundValue": "#F7F3EA",
+      "foregroundValue": "#FFF7EA",
       "backgroundValue": "#304638",
-      "ratio": 9.211,
+      "ratio": 9.59,
       "pass": true
     },
     {

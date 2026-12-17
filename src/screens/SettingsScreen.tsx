@@ -1,3 +1,4 @@
+import BarrioHeader from '../components/BarrioHeader';
 import Pressable from '../components/ThemedPressable';
 import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
 import { AppTheme } from '../styles/appTheme';
@@ -433,9 +434,7 @@ export default function SettingsScreen() {
           contentContainerStyle={styles.scroll}
           showsVerticalScrollIndicator
         >
-          <Text accessibilityRole="header" style={styles.pageTitle}>
-            {t('settings.title')}
-          </Text>
+          <BarrioHeader>{t('settings.title')}</BarrioHeader>
           <Text accessibilityRole="header" style={styles.groupLabel}>
             {t('settings.language.title')}
           </Text>
@@ -671,7 +670,7 @@ const makeStyles = ({ colors }: AppTheme) =>
       gap: 4,
       marginBottom: 22,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: colors.panelEdge,
     },
     equalWidth: { flexBasis: 0 },
     stacked: { flexDirection: 'column' },
@@ -696,13 +695,6 @@ const makeStyles = ({ colors }: AppTheme) =>
     disabled: { opacity: 0.65 },
     version: { alignItems: 'center', gap: 2 },
 
-    pageTitle: {
-      color: colors.textPrimary,
-      fontSize: 30,
-      fontWeight: '800',
-      marginBottom: 20,
-    },
-
     groupLabel: {
       color: colors.textSecondary,
       fontSize: 13,
@@ -714,7 +706,7 @@ const makeStyles = ({ colors }: AppTheme) =>
     groupCard: {
       backgroundColor: colors.surface,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: colors.panelEdge,
       borderRadius: 18,
       marginBottom: 20,
       overflow: 'hidden',

@@ -1,3 +1,4 @@
+import BarrioHeader from '../components/BarrioHeader';
 import { availableDialogues, recallTurn } from '../exercises/dialogues';
 import PracticePassport from '../components/PracticePassport';
 import Pressable from '../components/ThemedPressable';
@@ -276,11 +277,7 @@ export default function ProgressScreen() {
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
       >
-        {/* Title row */}
-        <View style={styles.titleRow}>
-          <Text style={styles.pageTitle}>{t('progress.title')}</Text>
-        </View>
-
+        <BarrioHeader>{t('progress.title')}</BarrioHeader>
         <View style={styles.dailyCard}>
           <Text accessibilityRole="header" style={styles.dailyTitle}>
             {t(hasStory ? 'progress.story.today' : 'progress.story.activity')}
@@ -623,18 +620,11 @@ const makeStyles = ({ colors }: AppTheme) =>
     center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10 },
     loadingText: { color: colors.textSecondary, fontSize: 16 },
 
-    titleRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      marginBottom: 16,
-    },
-    pageTitle: { color: colors.textPrimary, fontSize: 26, fontWeight: '800' },
     evidenceRow: {
       gap: 6,
       paddingVertical: 14,
       borderBottomWidth: 1,
-      borderBottomColor: colors.border,
+      borderBottomColor: colors.panelEdge,
     },
     evidenceNote: { color: colors.textSecondary, fontSize: 14, lineHeight: 21 },
     practiceBtn: {
@@ -684,7 +674,7 @@ const makeStyles = ({ colors }: AppTheme) =>
     dailyCard: {
       backgroundColor: colors.surface,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: colors.panelEdge,
       borderRadius: 20,
       padding: 20,
       marginBottom: 12,
@@ -737,7 +727,7 @@ const makeStyles = ({ colors }: AppTheme) =>
       gap: 10,
       backgroundColor: colors.surface,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: colors.panelEdge,
       borderRadius: 14,
       padding: 14,
       marginBottom: 8,
