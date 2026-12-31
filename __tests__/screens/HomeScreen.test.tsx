@@ -30,6 +30,7 @@ jest.mock('../../src/storage/storage', () => ({
   getDailyProgress: jest.fn().mockResolvedValue({ count: 0, target: 10, newCount: 0 }),
   getStudyStreak: jest.fn().mockResolvedValue(0),
   getLastStudyDay: jest.fn().mockResolvedValue(undefined),
+  getLastStudySession: jest.fn().mockResolvedValue(undefined),
   getStreakState: jest.fn().mockResolvedValue({ streak: 0, freezes: 0 }),
 }));
 
@@ -228,7 +229,7 @@ describe('HomeScreen quick actions', () => {
     await waitFor(() => expect(getByText('Quiz')).toBeTruthy());
 
     fireEvent.press(getByText('Quiz'));
-    fireEvent.press(getByText('Difficult'));
+    fireEvent.press(getByText('Tricky words'));
     fireEvent.press(getByText('Phrases'));
     fireEvent.press(getByText('Add Card'));
 
@@ -358,14 +359,26 @@ it('refreshes daily progress and streak when the app returns to the foreground',
   try {
     getDailyProgress.mockResolvedValue({ count: 0, target: 10, newCount: 0 });
     const screen = render(<HomeScreen />);
-    await screen.findByText('0/10');
+    await screen.findByText('0 of 10 cards studied');
+    const goal = () => screen.getByRole('progressbar', { name: 'Today’s Goal' });
+    expect(goal()).toHaveAccessibilityValue({ min: 0, max: 100, now: 0 });
     getDailyProgress.mockResolvedValue({ count: 7, target: 10, newCount: 0 });
     getStreakState.mockResolvedValue({ streak: 3, freezes: 0 });
     await act(async () => {
       listener('active');
     });
-    expect(screen.getByText('7/10')).toBeTruthy();
+    expect(screen.getByText('7 of 10 cards studied')).toBeTruthy();
+    expect(goal()).toHaveAccessibilityValue({ now: 70, text: '7 of 10 cards studied' });
     expect(screen.getByText(/🔥 3/)).toBeTruthy();
+    expect(screen.getByLabelText('3-day streak')).toBeTruthy();
+    getDailyProgress.mockResolvedValue({ count: 12, target: 10, newCount: 0 });
+    getStreakState.mockResolvedValue({ streak: 3, freezes: 1 });
+    await act(async () => {
+      listener('active');
+    });
+    expect(screen.getByText('12 of 10 cards studied')).toBeTruthy();
+    expect(goal()).toHaveAccessibilityValue({ now: 100, text: '12 of 10 cards studied' });
+    expect(screen.getByLabelText('3-day streak, 1 streak freeze available')).toBeTruthy();
   } finally {
     subscription.mockRestore();
   }
@@ -943,7 +956,7 @@ it('keeps favorites and card exploration available from the café in both themes
     ui.applyTheme({ themeId, appearanceMode: 'light' });
     fireEvent.press(ui.getByRole('button', { name: 'Saved phrases' }));
     expect(mockNavigate).toHaveBeenLastCalledWith('Phrasebook');
-    fireEvent.press(ui.getByRole('button', { name: 'Explore · decks and your cards' }));
+    fireEvent.press(ui.getByRole('button', { name: 'Cards & decks' }));
     expect(mockNavigate).toHaveBeenLastCalledWith('Explore');
   }
 });
@@ -974,7 +987,25 @@ it('offers an optional reminder after saved correct practice without replacing H
 
   storage.getLearningEvents.mockResolvedValue([{ ...result, outcome: 'correct', quality: 4 }]);
   const after = render(<HomeScreen />);
-  await after.findByRole('button', { name: 'Remind me' });
+  const remind = await after.findByRole('button', { name: 'Remind me' });
+  const buttons = after.getAllByRole('button');
+  // The permission check can resolve after a learner starts tapping the other controls.
+  for (const name of ['Saved phrases', 'Browse all topics']) {
+    const control = after.getByRole('button', { name });
+    expect(buttons.indexOf(control)).toBeGreaterThanOrEqual(0);
+    expect(buttons.indexOf(remind)).toBeGreaterThan(buttons.indexOf(control));
+  }
   expect(after.getByRole('button', { name: 'Maybe later' })).toBeTruthy();
   expect(after.getAllByTestId('home-primary')).toHaveLength(1);
+});
+
+test('saves the daily word in its original deck without opening a new study session', async () => {
+  const toggleFavorite = jest.fn().mockResolvedValue(undefined);
+  mockUseDeck.mockReturnValue({ ...mockUseDeck(), toggleFavorite });
+  const ui = render(<HomeScreen />);
+  const control = await ui.findByRole('button', { name: /^Save (chimba|parce)$/ });
+  const picked = SLANG_DECK.cards.find((card) => ui.queryByText(card.front))!;
+  await act(async () => fireEvent.press(control));
+  expect(toggleFavorite).toHaveBeenCalledWith(picked.id, SLANG_DECK.id);
+  expect(mockNavigate).not.toHaveBeenCalled();
 });

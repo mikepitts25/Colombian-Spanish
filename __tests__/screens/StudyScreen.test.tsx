@@ -1,3 +1,4 @@
+import { setUpListTimers } from '../../testFixtures/listTimers';
 import { revealStudyCard } from '../../testFixtures/revealStudyCard';
 import { renderWithTheme } from '../../testFixtures/renderWithTheme';
 import ThemeIcon from '../../src/components/ThemeIcon';
@@ -163,6 +164,8 @@ function openRegionFilters(ui: ReturnType<typeof renderStudyScreen>) {
   if (!ui.queryByTestId('region-filters')) fireEvent.press(ui.getByTestId('study-region-filter'));
 }
 
+setUpListTimers();
+
 beforeEach(() => {
   jest.clearAllMocks();
   mockRouteParams = undefined;
@@ -218,7 +221,7 @@ describe('StudyScreen landing', () => {
 
     expect(getByText('Elegir un tema')).toBeTruthy();
     expect(getByPlaceholderText('Busca palabras, frases o temas...')).toBeTruthy();
-    expect(getByText('📂 Categorías')).toBeTruthy();
+    expect(getByText('Categorías')).toBeTruthy();
     expect(getByText('Continuar sesión')).toBeTruthy();
     expect(queryByText('hola')).toBeNull();
     await waitFor(() => expect(mockGetLastStudySession).toHaveBeenCalled());
@@ -448,6 +451,10 @@ describe('StudyScreen session', () => {
     expect(screen.queryByText('Otra vez')).toBeNull();
     await revealStudyCard(screen);
     const again = screen.getByRole('button', { name: /^Otra vez/ });
+    expect(again.props.accessibilityHint).toBe('Próximo repaso en 15 minutos.');
+    expect(screen.getByRole('button', { name: 'Bien' }).props.accessibilityHint).toBe(
+      'Próximo repaso en un día.',
+    );
     expect(within(again).getByText('15m')).toHaveStyle({ color: '#f87171' });
     expect(screen.getByText('Bien')).toBeTruthy();
     expect(screen.getByText('Fácil')).toBeTruthy();
@@ -555,9 +562,9 @@ describe('StudyScreen session', () => {
     const screen = renderStudyScreen({ toggleFavorite });
 
     await openCommunicationSession(screen);
-    fireEvent.press(screen.getByText('☆'));
+    await act(async () => fireEvent.press(screen.getByText('☆')));
 
-    expect(toggleFavorite).toHaveBeenCalledWith('c1');
+    expect(toggleFavorite).toHaveBeenCalledWith('c1', GREETINGS_DECK.id);
   });
 });
 
@@ -808,7 +815,7 @@ it('drops missing and no-longer-eligible saved cards without filling the queue',
   });
   fireEvent.press(await screen.findByText('Continuar'));
   expect(await screen.findByText('adios')).toBeTruthy();
-  expect(screen.getByText('1 restantes')).toBeTruthy();
+  expect(screen.getByText('1 restante')).toBeTruthy();
   await revealStudyCard(screen);
   await waitFor(() => expect(screen.getByText('Bien')).not.toBeDisabled());
   expect(mockSaveLastStudySession).toHaveBeenCalledWith(
@@ -1006,7 +1013,7 @@ test('an external deck switch keeps the new queue when an earlier grade finishes
   await screen.findByText('celular');
   await act(async () => finish());
   expect(screen.getByText('celular')).toBeTruthy();
-  expect(screen.getByText('1 restantes')).toBeTruthy();
+  expect(screen.getByText('1 restante')).toBeTruthy();
   expect(mockSaveLastStudySession).toHaveBeenLastCalledWith(
     expect.objectContaining({ deckId: TECH_DECK.id, cardId: 'tech-1' }),
   );
@@ -1244,6 +1251,30 @@ test('region controls expose their selected state through a live text-size chang
   }
 });
 
+test('keeps the active review and its answer when an iPad window narrows', async () => {
+  const window = Dimensions.get('window');
+  const screen = Dimensions.get('screen');
+  const tablet = { ...window, width: 1032, height: 1376, fontScale: 1 };
+  const ui = renderStudyScreen();
+  await openCommunicationSession(ui);
+  const writes = mockSaveLastStudySession.mock.calls.length;
+  try {
+    await act(async () => Dimensions.set({ window: tablet, screen: tablet }));
+    expect(ui.getByTestId('study-card-area')).toHaveStyle({ flexGrow: 0 });
+    expect(ui.queryByText('Bien')).toBeNull();
+    await revealStudyCard(ui);
+    await act(async () => Dimensions.set({ window: { ...tablet, width: 420 }, screen: tablet }));
+    expect(ui.getByTestId('study-card-area')).toHaveStyle({ flexGrow: 1 });
+    expect(ui.getByText('hello')).toBeTruthy();
+    expect(ui.getByText('Bien')).not.toBeDisabled();
+    expect(mockSaveLastStudySession).toHaveBeenCalledTimes(writes);
+    expect(ui.recordAnswer).not.toHaveBeenCalled();
+  } finally {
+    ui.unmount();
+    act(() => Dimensions.set({ window, screen }));
+  }
+});
+
 test('live session resizing preserves a pending grade and prevents duplicate submissions', async () => {
   const window = Dimensions.get('window'),
     screenMetrics = Dimensions.get('screen');
@@ -1428,7 +1459,7 @@ test('opens a saved daily plan exactly, links grades and offers the next phase',
         },
       ],
     });
-    await waitFor(() => expect(ui.getByText('1 restantes')).toBeTruthy());
+    await waitFor(() => expect(ui.getByText('1 restante')).toBeTruthy());
     await revealStudyCard(ui);
     await waitFor(() => expect(ui.getByText('Bien')).not.toBeDisabled());
     await act(async () => fireEvent.press(ui.getByText('Bien')));
@@ -1733,13 +1764,16 @@ describe('Premium previews', () => {
   it('opens five Colombian words without starting a study session or granting paid access', async () => {
     const ui = renderStudyScreen({ hasFullLibrary: false });
     expect(await ui.findByText('Premium')).toBeTruthy();
-    expect(ui.getAllByText('5 muestras gratis')).toHaveLength(13);
+    expect(ui.getByText('Prueba 5 tarjetas gratis de cada tema.')).toBeTruthy();
+    expect(ui.getAllByRole('button', { name: / · 5 muestras gratis$/ })).toHaveLength(13);
+    expect(ui.queryByText('5 muestras gratis')).toBeNull();
     fireEvent.press(ui.getByRole('button', { name: 'Jerga Colombiana · 5 muestras gratis' }));
     expect(mockNavigate).toHaveBeenCalledWith('PremiumPreview', { category: 'Colombianisms' });
     mockRouteParams = { category: 'Colombianisms' };
     const Preview = require('../../src/screens/PremiumPreviewScreen').default;
     const preview = render(<Preview />);
     expect(preview.getByText('sumercé')).toBeTruthy();
+    expect(preview.getByText('Premium · 5 muestras gratis')).toBeTruthy();
     fireEvent.press(preview.getByRole('button', { name: /: parce$/ }));
     expect(speakCard).toHaveBeenCalledWith(expect.objectContaining({ front: 'parce' }));
     expect(ui.recordAnswer).not.toHaveBeenCalled();
@@ -1755,4 +1789,178 @@ describe('Premium previews', () => {
     fireEvent.press(ui.getByText('Mi biblioteca'));
     expect(mockNavigate).toHaveBeenCalledWith('Library');
   });
+
+  it('lets learners expand the same five samples and keeps their choice across window sizes', async () => {
+    const window = Dimensions.get('window');
+    const screen = Dimensions.get('screen');
+    const tablet = { ...window, width: 1032, height: 1376, fontScale: 1 };
+    const ui = renderStudyScreen({ hasFullLibrary: false });
+    await ui.findByText('Premium');
+    mockRouteParams = { category: 'Colombianisms' };
+    const Preview = require('../../src/screens/PremiumPreviewScreen').default;
+    const preview = render(<Preview />);
+    try {
+      await act(async () => Dimensions.set({ window: tablet, screen: tablet }));
+      expect(preview.getByText('¿Cómo amaneció sumercé?')).toBeTruthy();
+      expect(preview.getByText('How are you this morning?')).toBeTruthy();
+      const hide = preview.getByRole('button', { name: 'Ocultar ejemplos' });
+      expect(hide).toHaveAccessibilityState({ expanded: true });
+      fireEvent.press(hide);
+      expect(preview.queryByText('¿Cómo amaneció sumercé?')).toBeNull();
+      await act(async () => Dimensions.set({ window: { ...tablet, width: 375 }, screen: tablet }));
+      fireEvent.press(preview.getByRole('button', { name: 'Ver ejemplos' }));
+      expect(preview.getByText("Buddy, what's up? All good?")).toBeTruthy();
+      expect(preview.queryByText(/\|/)).toBeNull();
+      expect(preview.getAllByRole('button', { name: /^Escuchar: / })).toHaveLength(5);
+      expect(ui.recordAnswer).not.toHaveBeenCalled();
+      expect(ui.setActiveDeckId).not.toHaveBeenCalled();
+      expect(mockSaveLastStudySession).not.toHaveBeenCalled();
+    } finally {
+      ui.unmount();
+      preview.unmount();
+      act(() => Dimensions.set({ window, screen }));
+    }
+  });
+});
+
+describe('Study search and ungraded practice', () => {
+  test('reads search results and bilingual hints with one pause between sentences', async () => {
+    const card = makeCard('chevere', {
+      front: '¡Qué chévere!',
+      back: 'How cool!',
+      example: 'Vas a Medellín, ¡qué chévere! | How cool!',
+    });
+    const ui = renderStudyScreen({ decks: [{ ...GREETINGS_DECK, cards: [card] }] });
+    fireEvent.changeText(
+      await ui.findByPlaceholderText('Busca palabras, frases o temas...'),
+      'chevere',
+    );
+    const hit = await ui.findByRole('button', { name: 'Estudiar ¡Qué chévere! How cool!' });
+    expect(hit.props.accessibilityHint).toMatch(/\. Vas a Medellín, ¡qué chévere! How cool!$/);
+  });
+
+  test.each(['future', 'limit'])(
+    'opens a %s card first without touching the ongoing session',
+    async (reason) => {
+      const next = makeCard('selected', {
+        front: 'un tinto',
+        back: 'a black coffee',
+        ...(reason === 'future' ? { reps: 1, interval: 1, due: NOW + 86400000 } : {}),
+      });
+      const decks = [GREETINGS_DECK, { ...TECH_DECK, cards: [...TECH_DECK.cards, next] }];
+      const ui = renderStudyScreen({
+        decks,
+        getNewCardsRemaining: () => (reason === 'limit' ? 0 : 5),
+      });
+      fireEvent.changeText(
+        await ui.findByPlaceholderText('Busca palabras, frases o temas...'),
+        'tinto',
+      );
+      fireEvent.press(
+        await ui.findByRole('button', {
+          name: 'Practicar un tinto. a black coffee. Tus fechas de repaso no cambian.',
+        }),
+      );
+      expect(mockNavigate).toHaveBeenCalledWith('ExtraPractice', {
+        deckId: TECH_DECK.id,
+        cardId: next.id,
+      });
+      expect(mockSaveLastStudySession).not.toHaveBeenCalled();
+      expect(ui.setActiveDeckId).not.toHaveBeenCalled();
+      mockRouteParams = mockNavigate.mock.calls.at(-1)[1];
+      ui.unmount();
+      const round = render(<ExtraPracticeScreen />);
+      expect(round.getByText('un tinto')).toBeTruthy();
+      fireEvent.press(round.getByTestId('study-reveal'));
+      fireEvent.press(await round.findByText('Siguiente tarjeta'));
+      expect(round.getByText('celular')).toBeTruthy();
+      expect(ui.recordAnswer).not.toHaveBeenCalled();
+      expect(mockSaveLastStudySession).not.toHaveBeenCalled();
+    },
+  );
+
+  test('a requested new card outside the suggested batch uses a slot, never an extra allowance', async () => {
+    const ui = renderStudyScreen({
+      getNewCardsRemaining: () => 1,
+      getStudyBatch: () => [GREETING_CARDS[0]],
+    });
+    fireEvent.changeText(
+      await ui.findByPlaceholderText('Busca palabras, frases o temas...'),
+      'adios',
+    );
+    fireEvent.press(await ui.findByText('adios'));
+    await waitFor(() =>
+      expect(mockSaveLastStudySession).toHaveBeenCalledWith(
+        expect.objectContaining({
+          queue: expect.objectContaining({ cardIds: ['c2'] }),
+        }),
+      ),
+    );
+  });
+
+  test('can listen and save a search result without replacing the session or revealing raw separators', async () => {
+    const card = { ...TECH_DECK.cards[0], example: 'Mi celular. | My phone.' };
+    const ui = renderStudyScreen({ decks: [GREETINGS_DECK, { ...TECH_DECK, cards: [card] }] });
+    fireEvent.changeText(
+      await ui.findByPlaceholderText('Busca palabras, frases o temas...'),
+      'my phone',
+    );
+    expect(await ui.findByText('Mi celular.')).toBeTruthy();
+    expect(ui.getByText('My phone.')).toBeTruthy();
+    expect(ui.queryByText(/\|/)).toBeNull();
+    await act(async () => fireEvent.press(ui.getByRole('button', { name: 'Guardar celular' })));
+    expect(ui.toggleFavorite).toHaveBeenCalledWith(card.id, TECH_DECK.id);
+    expect(ui.setActiveDeckId).not.toHaveBeenCalled();
+    expect(mockSaveLastStudySession).not.toHaveBeenCalled();
+    await act(async () => fireEvent.press(ui.getByRole('button', { name: 'Borrar búsqueda' })));
+    expect(ui.getByText('Categorías')).toBeTruthy();
+  });
+});
+
+it('practices only matching favorites, repeats misses and finishes without grading or saving', async () => {
+  const recordAnswer = jest.fn();
+  const decks = [
+    {
+      ...GREETINGS_DECK,
+      cards: [
+        makeCard('fav', {
+          front: 'buenos días',
+          favorite: true,
+          reps: 2,
+          interval: 3,
+          due: NOW + 86400000,
+        }),
+        makeCard('other', { front: 'hasta luego', favorite: true }),
+        makeCard('not-saved', { front: 'buenos días profe' }),
+      ],
+    },
+  ];
+  mockUseDeck.mockReturnValue({ ready: true, decks, recordAnswer });
+  mockRouteParams = { favorites: true, query: 'dias' };
+  const ui = render(<ExtraPracticeScreen />);
+  for (const action of ['Otra vez', 'Siguiente tarjeta']) {
+    expect(ui.getByText('buenos días')).toBeTruthy();
+    expect(ui.queryByText('hasta luego')).toBeNull();
+    expect(ui.queryByText('buenos días profe')).toBeNull();
+    fireEvent.press(ui.getByTestId('study-reveal'));
+    fireEvent.press(await ui.findByText(action));
+  }
+  expect(ui.getByText(/Repasaste todas/)).toBeTruthy();
+  expect(ui.queryByTestId('study-reveal')).toBeNull();
+  fireEvent.press(ui.getByText('Repetir la ronda'));
+  expect(ui.getByText('buenos días')).toBeTruthy();
+  expect(recordAnswer).not.toHaveBeenCalled();
+  expect(mockIncrementDailyProgress).not.toHaveBeenCalled();
+  expect(mockSaveLastStudySession).not.toHaveBeenCalled();
+});
+
+test('opens saved phrases directly from the topic browser without replacing the review queue', async () => {
+  const saved = { ...TECH_DECK, cards: [{ ...TECH_DECK.cards[0], favorite: true }] };
+  const ui = renderStudyScreen({ decks: [GREETINGS_DECK, saved] });
+  expect(await ui.findByRole('button', { name: 'Frases guardadas' })).toBeTruthy();
+  fireEvent.changeText(ui.getByPlaceholderText('Busca palabras, frases o temas...'), 'celular');
+  fireEvent.press(ui.getByRole('button', { name: 'Frases guardadas' }));
+  expect(mockNavigate).toHaveBeenCalledWith('Phrasebook');
+  expect(mockSaveLastStudySession).not.toHaveBeenCalled();
+  expect(ui.setActiveDeckId).not.toHaveBeenCalled();
 });

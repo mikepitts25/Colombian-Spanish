@@ -1,8 +1,9 @@
 import { PracticeRound } from './ExtraPracticeScreen';
 import BarrioHeader from '../components/BarrioHeader';
+import ThemeIcon, { TopicIcon } from '../components/ThemeIcon';
 import { premiumCategories } from '../billing/previews';
-import { normalizeSearch } from '../utils/normalizeSearch';
-import ThemeIcon from '../components/ThemeIcon';
+import { indexCards, searchCards } from '../utils/cardSearch';
+import PhraseCard, { FavoriteButton } from '../components/PhraseCard';
 import Pressable from '../components/ThemedPressable';
 import ThemedTextInput from '../components/ThemedTextInput';
 import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
@@ -10,6 +11,7 @@ import { AppTheme } from '../styles/appTheme';
 import React, { useMemo, useState, useEffect, useRef, useLayoutEffect } from 'react';
 import {
   AccessibilityInfo,
+  FlatList,
   StyleSheet,
   Text,
   View,
@@ -50,14 +52,15 @@ import type { CategoryKey } from '../utils/deckCategories';
 import type { FlashCard } from '../types';
 import { createLearningSessionId } from '../storage/learningEvents';
 import { AnswerAttempt, DailyNewCardLimitError, StaleGradeError } from '../storage/flashcardAnswer';
-import { speakCard } from '../services/tts';
 import {
   StudyQueueSnapshot,
+  isValidStudySession,
   copySessionInput,
   sameStudySession,
   StaleStudySessionError,
 } from '../storage/studySession';
-import { isNewCard, formatIntervalShort, previewInterval } from '../utils/srs';
+import { isNewCard } from '../utils/srs';
+import { reviewTiming } from '../utils/reviewTiming';
 import { useActiveStudyTime } from '../hooks/useActiveStudyTime';
 import { readDailyPlan } from '../storage/dailyPlans';
 
@@ -93,7 +96,12 @@ const GRADES = [
 ] as const;
 
 type StudyMode = 'landing' | 'session';
-type SearchRow = { deckId: string; deckName: string; card: FlashCard };
+
+// State a shared count once. Keep the actual count on every accessible label,
+// and display individual counts if the catalogue ever offers different sizes.
+const sampleCount = premiumCategories[0]?.samples.length;
+const sameSampleCount =
+  sampleCount && premiumCategories.every((topic) => topic.samples.length === sampleCount);
 
 function topicColors(key: CategoryKey, { colors }: AppTheme) {
   switch (key) {
@@ -132,8 +140,9 @@ export default function StudyScreen() {
     return { ...grade, color, bg, border: color };
   });
   const { colors } = useAppTheme();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, width, height } = useWindowDimensions();
   const largeText = fontScale >= 1.4;
+  const centerSession = width >= 700 && height >= 900 && !largeText;
   const {
     ready,
     hasFullLibrary,
@@ -141,7 +150,7 @@ export default function StudyScreen() {
     activeDeck,
     getStudyBatch,
     recordAnswer,
-    toggleFavorite,
+    getNewCardsRemaining,
     setActiveDeckId,
     reload,
   } = useDeck();
@@ -158,7 +167,6 @@ export default function StudyScreen() {
   const [planOpenError, setPlanOpenError] = useState(false);
   const [planOpenAttempt, setPlanOpenAttempt] = useState(0);
   const [q, setQ] = useState('');
-  const [searching, setSearching] = useState(false);
   const [resumeLoadError, setResumeLoadError] = useState(false);
   const [resumeLoadAttempt, setResumeLoadAttempt] = useState(0);
   const [resumeSession, setResumeSession] = useState<LastStudySession | undefined>(undefined);
@@ -203,17 +211,21 @@ export default function StudyScreen() {
     [],
   );
 
-  const allCards = useMemo<SearchRow[]>(
-    () =>
-      (decks || []).flatMap((deck) =>
-        (deck.cards || []).map((card) => ({
-          deckId: deck.id,
-          deckName: getDeckDisplayName(deck, language),
-          card,
-        })),
-      ),
-    [decks, language],
+  // Grading updates the deck objects. Only rebuild a search while the browser is visible.
+  const browsing = mode === 'landing' || topicBrowserOpen;
+  const hasSaved = useMemo(
+    () => browsing && decks?.some((deck) => deck.cards.some((card) => card.favorite)),
+    [browsing, decks],
   );
+  const showResults = browsing && q.trim().length > 0;
+  const searchIndex = useMemo(
+    () => (showResults ? indexCards(decks || [], language) : []),
+    [decks, language, showResults],
+  );
+  const searchResults = useMemo(() => searchCards(searchIndex, q), [searchIndex, q]);
+  function practiceOnly(item: FlashCard) {
+    return isNewCard(item) ? getNewCardsRemaining?.() === 0 : item.due > Date.now();
+  }
 
   const visibleCategories = useMemo(
     () =>
@@ -222,27 +234,6 @@ export default function StudyScreen() {
       ).map((cat) => (theme.id === 'classic' ? cat : { ...cat, ...topicColors(cat.key, theme) })),
     [decks, theme],
   );
-
-  const searchResults = useMemo(() => {
-    const query = normalizeSearch(q);
-    if (!query) return [];
-
-    return allCards
-      .filter((item) => {
-        const haystack = [
-          item.card.front,
-          item.card.back,
-          item.card.example,
-          item.deckName,
-          (item.card.tags || []).join(' '),
-        ]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-        return normalizeSearch(haystack).includes(query);
-      })
-      .slice(0, 80);
-  }, [allCards, q]);
 
   const resumeDeck = useMemo(
     () =>
@@ -309,7 +300,9 @@ export default function StudyScreen() {
       !externalDeckChange && startCardId
         ? activeDeck.cards.find(
             (card) =>
-              card.id === startCardId && cardMatchesRegion(card, activeRegion, activeDeck.name),
+              card.id === startCardId &&
+              !practiceOnly(card) &&
+              cardMatchesRegion(card, activeRegion, activeDeck.name),
           )
         : undefined;
     const saved = requestedQueue.current;
@@ -327,12 +320,13 @@ export default function StudyScreen() {
       : preferred
         ? [preferred, ...filtered.filter((card) => card.id !== preferred.id)]
         : filtered;
+    const newLimit = Math.min(sessionLimits.current.newLimit, getNewCardsRemaining?.() ?? 15);
     let newSelected = 0;
     const limited = saved
       ? selected
       : selected.filter((card) => {
           if (!isNewCard(card)) return true;
-          return newSelected++ < sessionLimits.current.newLimit;
+          return newSelected++ < newLimit;
         });
     const ids = limited
       .slice(0, saved ? 15 : sessionLimits.current.cardLimit)
@@ -387,19 +381,18 @@ export default function StudyScreen() {
       sessionScroll.current?.scrollTo({ y: cardTop.current, animated: false });
   }, [queuedCardIds]);
 
-  // Honest per-card scheduling preview for each grade (what Anki does).
+  // Derive the visible and spoken intervals from the same grade preview.
   const gradeIntervals = useMemo(() => {
-    const labels: Partial<Record<1 | 2 | 4 | 5, string>> = {};
+    const labels: Partial<Record<1 | 2 | 4 | 5, ReturnType<typeof reviewTiming>>> = {};
     if (!card) return labels;
     for (const g of GRADES) {
-      labels[g.q] = formatIntervalShort(previewInterval(card, g.q));
+      labels[g.q] = reviewTiming(card, g.q, language);
     }
     return labels;
-  }, [card]);
+  }, [card, language]);
   const deckTitle = activeDeck ? getDeckDisplayName(activeDeck, language) : '';
   const cardKey = card ? JSON.stringify([activeDeckId, seed, card.id]) : undefined;
   const canShowGrades = cardKey !== undefined && revealedCardKey === cardKey;
-  const showResults = searching && q.trim().length > 0;
   const navigationBlocked =
     gradeSaving ||
     gradeError === 'save' ||
@@ -414,7 +407,6 @@ export default function StudyScreen() {
     if (navigationBlocked || grading.current || pendingGrade.current || checkpointBlocked.current)
       return;
     setQ('');
-    setSearching(false);
     setTopicBrowserOpen(true);
   }
 
@@ -525,9 +517,13 @@ export default function StudyScreen() {
   useEffect(() => {
     if (!ready || !activeDeck || mode !== 'session') return undefined;
     let mounted = true;
-    getDailyProgress().then((dp) => {
-      if (mounted) setDaily({ count: dp.count, target: dp.target });
-    });
+    getDailyProgress()
+      .then((dp) => {
+        if (mounted) setDaily({ count: dp.count, target: dp.target });
+      })
+      .catch(() => {
+        if (mounted) setDaily({ count: 0, target: 0 });
+      });
     return () => {
       mounted = false;
     };
@@ -684,6 +680,27 @@ export default function StudyScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, requestedPlanId, planOpenAttempt]);
 
+  const requestedResume = route.params?.resumeStudySession;
+  useEffect(() => {
+    if (!ready || !requestedResume) return;
+    nav.setParams({ resumeStudySession: undefined });
+    if (
+      navigationBlocked ||
+      !isValidStudySession(requestedResume) ||
+      !requestedResume.queue?.cardIds.length
+    )
+      return;
+    if (hasCurrentSession && learningSession.current === requestedResume.queue.sessionId) {
+      // Keep the current face, region, timer and in-memory queue intact.
+      void continueCurrentSession();
+    } else if (decks.some((deck) => deck.id === requestedResume.deckId)) {
+      // Use the ordinary guarded resume write. A later restore must win.
+      startSession(requestedResume.deckId, requestedResume.cardId, requestedResume);
+    }
+    // Consume this navigation request once, even when a pending save blocks it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, requestedResume]);
+
   // Onboarding hands off with an autoStartDeckId param so the very first
   // session begins immediately instead of landing on the browse view.
   const autoStartDeckId = route.params?.autoStartDeckId;
@@ -749,6 +766,7 @@ export default function StudyScreen() {
       !activeDeck ||
       grading.current ||
       gradeError === 'stale' ||
+      gradeError === 'limit' ||
       checkpointBlocked.current ||
       openingPlan.current ||
       (planOpenError && !pendingGrade.current)
@@ -917,304 +935,319 @@ export default function StudyScreen() {
     );
   }
 
-  if (mode === 'landing' || topicBrowserOpen) {
-    return (
-      <SafeAreaView style={styles.wrap}>
-        {planStatus}
-        <ScrollView
-          key={fontScale}
-          contentContainerStyle={styles.landingScroll}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
+  if (browsing) {
+    const header = (
+      <>
+        <BarrioHeader>{t('study.topics.title')}</BarrioHeader>
+        {hasCurrentSession && (
+          <Pressable
+            accessibilityRole="button"
+            disabled={navigationBlocked}
+            style={[styles.resumeCard, largeText && styles.stacked]}
+            onPress={() => void continueCurrentSession()}
+          >
+            <View style={[styles.resumeTextBlock, largeText && styles.noFlex]}>
+              <Text style={styles.resumeDeckName}>
+                {t('study.topics.current', { topic: deckTitle })}
+              </Text>
+            </View>
+            <Text style={styles.resumeCta}>{t('study.topics.continue')}</Text>
+          </Pressable>
+        )}
+
+        {hasCurrentSession && resumeLoadError && (
+          <Text accessibilityRole="alert" style={styles.resumeEmptyText}>
+            {t('study.resume.loadError')}
+          </Text>
+        )}
+
+        <View
+          style={[
+            styles.searchBar,
+            searchFocused && theme.id === 'barrio' && { borderColor: colors.focus },
+          ]}
         >
-          <BarrioHeader>{t('study.topics.title')}</BarrioHeader>
-          {hasCurrentSession && (
+          <ThemeIcon name="search" color={colors.textSecondary} size={19} />
+          <ThemedTextInput
+            value={q}
+            onChangeText={setQ}
+            onFocus={() => setSearchFocused(true)}
+            onBlur={() => setSearchFocused(false)}
+            accessibilityLabel={t('browse.searchPlaceholder')}
+            returnKeyType="search"
+            placeholder={t('browse.searchPlaceholder')}
+            placeholderTextColor={colors.textTertiary}
+            style={styles.searchInput}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+          {q.length > 0 && (
             <Pressable
               accessibilityRole="button"
-              disabled={navigationBlocked}
-              style={[styles.resumeCard, largeText && styles.stacked]}
-              onPress={() => void continueCurrentSession()}
+              accessibilityLabel={t('phrasebook.clearSearch')}
+              style={styles.clearSearch}
+              onPress={() => setQ('')}
             >
-              <View style={[styles.resumeTextBlock, largeText && styles.noFlex]}>
-                <Text style={styles.resumeDeckName}>
-                  {t('study.topics.current', { topic: deckTitle })}
-                </Text>
-              </View>
-              <Text style={styles.resumeCta}>{t('study.topics.continue')}</Text>
+              <Text accessible={false} style={styles.clearBtn}>
+                ×
+              </Text>
             </Pressable>
           )}
+        </View>
 
-          {hasCurrentSession && resumeLoadError && (
-            <Text accessibilityRole="alert" style={styles.resumeEmptyText}>
-              {t('study.resume.loadError')}
-            </Text>
-          )}
-
-          <View
-            style={[
-              styles.searchBar,
-              searchFocused && theme.id === 'barrio' && { borderColor: colors.focus },
-            ]}
-          >
-            <Text style={styles.searchIcon}>🔍</Text>
-            <ThemedTextInput
-              value={q}
-              onChangeText={(text) => {
-                setQ(text);
-                setSearching(true);
-              }}
-              onFocus={() => {
-                setSearching(true);
-                setSearchFocused(true);
-              }}
-              onBlur={() => {
-                setSearchFocused(false);
-                if (!q.trim()) setSearching(false);
-              }}
-              placeholder={t('browse.searchPlaceholder')}
-              placeholderTextColor={colors.textTertiary}
-              style={styles.searchInput}
-              autoCapitalize="none"
-              autoCorrect={false}
-            />
-            {q.length > 0 && (
-              <Pressable
-                onPress={() => {
-                  setQ('');
-                  setSearching(false);
-                }}
-              >
-                <Text style={styles.clearBtn}>✕</Text>
-              </Pressable>
-            )}
-          </View>
-
-          {showResults ? (
-            <>
-              <Text style={styles.sectionTitle}>
-                {t('browse.results', {
+        <View
+          style={[
+            styles.sectionHeader,
+            showResults && styles.resultHeader,
+            largeText && styles.stacked,
+          ]}
+        >
+          <Text accessibilityRole="header" style={styles.sectionTitle}>
+            {showResults
+              ? t('browse.results', {
                   count: searchResults.length,
                   plural: searchResults.length === 1 ? '' : 's',
-                })}
-              </Text>
-              {searchResults.length === 0 ? (
-                <View style={styles.emptyWrap}>
-                  <Text style={styles.emptyEmoji}>🤔</Text>
-                  <Text style={styles.emptyText}>{t('browse.emptySearch', { query: q })}</Text>
-                </View>
-              ) : (
-                searchResults.map((item) => (
-                  <View key={`${item.deckId}-${item.card.id}`} style={styles.resultRow}>
-                    <Pressable
-                      style={styles.resultStudyButton}
-                      accessibilityRole="button"
-                      accessibilityLabel={t('browse.studyResult', {
-                        front: item.card.front,
-                        back: item.card.back,
-                      })}
-                      onPress={() => startSession(item.deckId, item.card.id)}
-                    >
-                      <Text style={styles.resultFront}>{item.card.front}</Text>
-                      <Text style={styles.resultBack}>{item.card.back}</Text>
-                      {item.card.example ? (
-                        <Text style={styles.resultExample}>"{item.card.example}"</Text>
-                      ) : null}
-                      <Text style={styles.resultMeta}>
-                        {item.deckName}
-                        {item.card.tags?.length
-                          ? ` • ${item.card.tags.slice(0, 2).join(', ')}`
-                          : ''}
-                      </Text>
-                    </Pressable>
-                    <Pressable
-                      style={[
-                        styles.speakBtn,
-                        theme.id === 'barrio' && { backgroundColor: colors.audioSurface },
-                      ]}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${t('common.listen')}: ${item.card.front}`}
-                      onPress={() => void speakCard(item.card)}
-                    >
-                      {theme.id === 'classic' ? (
-                        <Text style={styles.speakIcon}>🔊</Text>
-                      ) : (
-                        <ThemeIcon name="audio" size={16} color={colors.audioText} />
-                      )}
-                    </Pressable>
-                  </View>
-                ))
-              )}
-            </>
-          ) : (
-            <>
-              <View style={styles.sectionHeader}>
-                <Text style={styles.sectionTitle}>{t('browse.categories')}</Text>
+                })
+              : t('browse.categories')}
+          </Text>
+          {hasSaved && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('phrases.openFavorites')}
+              onPress={() => nav.navigate('Phrasebook')}
+              style={({ pressed }) => [styles.savedLink, pressed && styles.savedLinkPressed]}
+            >
+              <ThemeIcon name="saved" size={18} color={colors.brand} />
+              <Text style={styles.savedText}>{t('phrases.openFavorites')}</Text>
+            </Pressable>
+          )}
+        </View>
+        {showResults ? (
+          <>
+            {searchResults.length === 0 && (
+              <View style={styles.emptyWrap}>
+                <Text style={styles.emptyText}>{t('browse.emptySearch', { query: q.trim() })}</Text>
+                <Text style={styles.emptyText}>{t('browse.searchTip')}</Text>
               </View>
-              <View style={styles.catGrid}>
-                {visibleCategories.map((cat) => (
-                  <Pressable
-                    key={cat.key}
-                    accessibilityRole="button"
-                    accessibilityLabel={t(cat.labelKey)}
-                    accessibilityState={{
-                      selected: hasCurrentSession && getCategoryForDeck(activeDeck) === cat.key,
-                    }}
+            )}
+          </>
+        ) : (
+          <>
+            <View style={styles.catGrid}>
+              {visibleCategories.map((cat) => (
+                <Pressable
+                  key={cat.key}
+                  accessibilityRole="button"
+                  accessibilityLabel={t(cat.labelKey)}
+                  accessibilityState={{
+                    selected: hasCurrentSession && getCategoryForDeck(activeDeck) === cat.key,
+                  }}
+                  style={[
+                    styles.catCard,
+                    largeText && styles.catCardExpanded,
+                    {
+                      backgroundColor: cat.bg,
+                      borderColor: theme.id === 'classic' ? cat.color + '66' : cat.color + '55',
+                    },
+                  ]}
+                  onPress={() => handleCategoryPress(cat.key)}
+                >
+                  <TopicIcon category={cat} color={cat.color} />
+                  <Text
                     style={[
-                      styles.catCard,
-                      largeText && styles.catCardExpanded,
-                      {
-                        backgroundColor: cat.bg,
-                        borderColor: theme.id === 'classic' ? cat.color + '66' : cat.color + '55',
-                      },
+                      styles.catLabel,
+                      largeText && styles.catLabelExpanded,
+                      { color: cat.color },
                     ]}
-                    onPress={() => handleCategoryPress(cat.key)}
                   >
-                    <Text style={styles.catEmoji} allowFontScaling={false} accessible={false}>
-                      {cat.emoji}
-                    </Text>
-                    <Text
-                      style={[
-                        styles.catLabel,
-                        largeText && styles.catLabelExpanded,
-                        { color: cat.color },
-                      ]}
-                      numberOfLines={largeText ? undefined : 2}
-                    >
-                      {t(cat.labelKey)}
-                    </Text>
-                    {hasCurrentSession && getCategoryForDeck(activeDeck) === cat.key && (
-                      <Text style={[styles.catLabel, { color: cat.color }]}>✓</Text>
-                    )}
-                  </Pressable>
-                ))}
-              </View>
+                    {t(cat.labelKey)}
+                  </Text>
+                  {hasCurrentSession && getCategoryForDeck(activeDeck) === cat.key && (
+                    <Text style={[styles.catLabel, { color: cat.color }]}>✓</Text>
+                  )}
+                </Pressable>
+              ))}
+            </View>
 
-              {!hasCurrentSession &&
-                (resumeDeck ||
-                  resumeLoadError ||
-                  hasFullLibrary !== false ||
-                  isFreeOnlyRelease) && (
-                  <View style={styles.resumeBlock}>
-                    <Text style={styles.sectionTitle}>{t('study.resume.title')}</Text>
-                    {resumeLoadError ? (
-                      <View style={styles.resumeEmptyCard}>
-                        <Text accessibilityRole="alert" style={styles.resumeEmptyText}>
-                          {t('study.resume.loadError')}
-                        </Text>
-                        <Pressable
-                          accessibilityRole="button"
-                          onPress={() => setResumeLoadAttempt((value) => value + 1)}
-                        >
-                          <Text style={styles.resumeCta}>{t('study.resume.retry')}</Text>
-                        </Pressable>
-                      </View>
-                    ) : resumeDeck ? (
+            {!hasCurrentSession &&
+              (resumeDeck || resumeLoadError || hasFullLibrary !== false || isFreeOnlyRelease) && (
+                <View style={styles.resumeBlock}>
+                  <Text style={styles.sectionTitle}>{t('study.resume.title')}</Text>
+                  {resumeLoadError ? (
+                    <View style={styles.resumeEmptyCard}>
+                      <Text accessibilityRole="alert" style={styles.resumeEmptyText}>
+                        {t('study.resume.loadError')}
+                      </Text>
                       <Pressable
-                        style={[styles.resumeCard, largeText && styles.stacked]}
-                        onPress={() =>
-                          startSession(
-                            resumeDeck.id,
-                            resumeSession?.cardId,
-                            resumeSession,
-                            undefined,
-                            resumePlanId,
-                          )
-                        }
+                        accessibilityRole="button"
+                        onPress={() => setResumeLoadAttempt((value) => value + 1)}
                       >
-                        <View style={[styles.resumeTextBlock, largeText && styles.noFlex]}>
-                          <Text style={styles.resumeDeckName}>
-                            {getDeckDisplayName(resumeDeck, language)}
-                          </Text>
-                          <Text style={styles.resumeDeckMeta}>
-                            {resumeDeck.cards.length} {t('common.cards')}
-                          </Text>
-                        </View>
-                        <Text style={styles.resumeCta}>{t('study.resume.cta')}</Text>
+                        <Text style={styles.resumeCta}>{t('study.resume.retry')}</Text>
                       </Pressable>
-                    ) : (
-                      <View style={styles.resumeEmptyCard}>
-                        <Text style={styles.resumeEmptyText}>{t('study.resume.empty')}</Text>
+                    </View>
+                  ) : resumeDeck ? (
+                    <Pressable
+                      accessibilityRole="button"
+                      style={[styles.resumeCard, largeText && styles.stacked]}
+                      onPress={() =>
+                        startSession(
+                          resumeDeck.id,
+                          resumeSession?.cardId,
+                          resumeSession,
+                          undefined,
+                          resumePlanId,
+                        )
+                      }
+                    >
+                      <View style={[styles.resumeTextBlock, largeText && styles.noFlex]}>
+                        <Text style={styles.resumeDeckName}>
+                          {getDeckDisplayName(resumeDeck, language)}
+                        </Text>
+                        <Text style={styles.resumeDeckMeta}>
+                          {resumeSession?.queue
+                            ? t(
+                                resumeSession.queue.cardIds.length === 1
+                                  ? 'study.oneLeft'
+                                  : 'study.cardsLeft',
+                                { count: resumeSession.queue.cardIds.length },
+                              )
+                            : t('addCard.cardCount', {
+                                count: resumeDeck.cards.length,
+                                plural: resumeDeck.cards.length === 1 ? '' : 's',
+                              })}
+                        </Text>
                       </View>
-                    )}
-                  </View>
-                )}
-              {hasFullLibrary === false && premiumCategories.length > 0 && (
-                <>
-                  <View style={styles.premiumDivider}>
-                    <View style={styles.rule} />
-                    <Text accessibilityRole="header" style={styles.premiumTitle}>
-                      {t('browse.premium')}
-                    </Text>
-                    <View style={styles.rule} />
-                  </View>
-                  <View style={styles.catGrid}>
-                    {premiumCategories.map((cat) => {
-                      const { color, bg } =
-                        theme.id === 'classic' ? cat : topicColors(cat.key, theme);
-                      const name = visibleCategories.some((c) => c.key === cat.key)
-                        ? t('browse.moreTopic', { topic: t(cat.labelKey) })
-                        : t(cat.labelKey);
-                      const label = t('browse.samples', { count: cat.samples.length });
-                      return (
-                        <Pressable
-                          key={cat.key}
-                          accessibilityRole="button"
-                          accessibilityLabel={name + ' · ' + label}
-                          onPress={() => nav.navigate('PremiumPreview', { category: cat.key })}
-                          style={[
-                            styles.catCard,
-                            largeText && styles.catCardExpanded,
-                            {
-                              backgroundColor: bg,
-                              borderColor: color + '66',
-                            },
-                          ]}
+                      <Text style={styles.resumeCta}>{t('study.resume.cta')}</Text>
+                    </Pressable>
+                  ) : (
+                    <View style={styles.resumeEmptyCard}>
+                      <Text style={styles.resumeEmptyText}>{t('study.resume.empty')}</Text>
+                    </View>
+                  )}
+                </View>
+              )}
+            {hasFullLibrary === false && premiumCategories.length > 0 && (
+              <>
+                <View style={styles.premiumDivider}>
+                  <View style={styles.rule} />
+                  <Text accessibilityRole="header" style={styles.premiumTitle}>
+                    {t('browse.premium')}
+                  </Text>
+                  <View style={styles.rule} />
+                </View>
+                {sameSampleCount ? (
+                  <Text style={styles.previewHint}>
+                    {t('browse.sampleGuide', { count: sampleCount })}
+                  </Text>
+                ) : null}
+                <View style={styles.catGrid}>
+                  {premiumCategories.map((cat) => {
+                    const { color, bg } =
+                      theme.id === 'classic' ? cat : topicColors(cat.key, theme);
+                    const topic = t(cat.labelKey);
+                    const name = visibleCategories.some((c) => c.key === cat.key)
+                      ? t('browse.moreTopic', {
+                          topic: language === 'es' ? topic.toLowerCase() : topic,
+                        })
+                      : topic;
+                    const label = t('browse.samples', { count: cat.samples.length });
+                    return (
+                      <Pressable
+                        key={cat.key}
+                        accessibilityRole="button"
+                        accessibilityLabel={name + ' · ' + label}
+                        onPress={() => nav.navigate('PremiumPreview', { category: cat.key })}
+                        style={[
+                          styles.catCard,
+                          largeText && styles.catCardExpanded,
+                          {
+                            backgroundColor: bg,
+                            borderColor: color + '66',
+                          },
+                        ]}
+                      >
+                        <TopicIcon category={cat} color={color} />
+                        <Text
+                          style={[styles.catLabel, largeText && styles.catLabelExpanded, { color }]}
                         >
-                          <Text style={styles.catEmoji} allowFontScaling={false} accessible={false}>
-                            {cat.emoji}
-                          </Text>
+                          {name}
+                        </Text>
+                        {!sameSampleCount && (
                           <Text
                             style={[
                               styles.catLabel,
-                              largeText && styles.catLabelExpanded,
-                              { color },
-                            ]}
-                          >
-                            {name}
-                          </Text>
-                          <Text
-                            style={[
-                              styles.catLabel,
+                              styles.sampleLabel,
                               largeText && styles.catLabelExpanded,
                               { color },
                             ]}
                           >
                             {label}
                           </Text>
-                        </Pressable>
-                      );
-                    })}
-                  </View>
-                </>
-              )}
-            </>
+                        )}
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </>
+            )}
+          </>
+        )}
+      </>
+    );
+    return (
+      <SafeAreaView style={styles.wrap}>
+        {planStatus}
+        <FlatList
+          key={fontScale}
+          contentContainerStyle={styles.landingScroll}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+          ListHeaderComponent={header}
+          data={searchResults}
+          keyExtractor={({ deckId, card }) => JSON.stringify([deckId, card.id])}
+          renderItem={({ item }) => (
+            <PhraseCard
+              card={item.card}
+              deckId={item.deckId}
+              deckName={item.deckName}
+              study={{
+                practiceOnly: practiceOnly(item.card),
+                onPress: () => {
+                  if (
+                    navigationBlocked ||
+                    checkpointBlocked.current ||
+                    grading.current ||
+                    pendingGrade.current
+                  )
+                    return;
+                  if (practiceOnly(item.card)) {
+                    nav.navigate('ExtraPractice', { deckId: item.deckId, cardId: item.card.id });
+                  } else {
+                    startSession(item.deckId, item.card.id);
+                  }
+                },
+              }}
+            />
           )}
-          <Pressable
-            accessibilityRole="button"
-            style={{ minHeight: 48, justifyContent: 'center', paddingVertical: 12 }}
-            onPress={() => nav.navigate('Library')}
-          >
-            <Text style={{ color: colors.brand, fontSize: 16, fontWeight: '700' }}>
-              {t(
-                isFreeOnlyRelease
-                  ? 'library.freeOnlyLink'
-                  : hasFullLibrary
-                    ? 'library.mine'
-                    : 'library.link',
-              )}
-            </Text>
-          </Pressable>
-        </ScrollView>
+          ListFooterComponent={
+            <Pressable
+              accessibilityRole="button"
+              style={{ minHeight: 48, justifyContent: 'center', paddingVertical: 12 }}
+              onPress={() => nav.navigate('Library')}
+            >
+              <Text style={{ color: colors.brand, fontSize: 16, fontWeight: '700' }}>
+                {t(
+                  isFreeOnlyRelease
+                    ? 'library.freeOnlyLink'
+                    : hasFullLibrary
+                      ? 'library.mine'
+                      : 'library.link',
+                )}
+              </Text>
+            </Pressable>
+          }
+        />
       </SafeAreaView>
     );
   }
@@ -1234,7 +1267,10 @@ export default function StudyScreen() {
       {planStatus}
       <ScrollView
         ref={sessionScroll}
-        contentContainerStyle={styles.sessionScroll}
+        contentContainerStyle={[
+          styles.sessionScroll,
+          centerSession && card && styles.centerSession,
+        ]}
         showsVerticalScrollIndicator={false}
         bounces={false}
         alwaysBounceVertical={false}
@@ -1260,25 +1296,19 @@ export default function StudyScreen() {
           >
             <Text style={styles.sessionBackText}>{t('tabs.home')}</Text>
           </Pressable>
-          <Text accessibilityRole="header" style={styles.deckTitle}>
+          <Text maxFontSizeMultiplier={2} accessibilityRole="header" style={styles.deckTitle}>
             {deckTitle}
           </Text>
           {card && (
-            <Pressable
-              style={styles.favoriteBtn}
-              accessibilityLabel={
-                card.favorite ? t('study.favorite.remove') : t('study.favorite.save')
-              }
-              onPress={() => toggleFavorite(card.id)}
-            >
-              <Text allowFontScaling={false} accessible={false} style={styles.favoriteBtnText}>
-                {card.favorite ? '★' : '☆'}
-              </Text>
-            </Pressable>
+            <FavoriteButton
+              card={card}
+              deckId={activeDeck.id}
+              label={t(card.favorite ? 'study.favorite.remove' : 'study.favorite.save')}
+            />
           )}
         </View>
 
-        <View style={[styles.deckTitleRow, styles.wrapped]}>
+        <View key={`topics-${fontScale}`} style={[styles.deckTitleRow, styles.wrapped]}>
           <Pressable
             accessibilityRole="button"
             disabled={navigationBlocked}
@@ -1307,16 +1337,35 @@ export default function StudyScreen() {
         {!card && checkpointBusy ? null : regionalPractice.length ? (
           <Text style={styles.sectionTitle}>{t('study.extraPractice')}</Text>
         ) : (
-          <View style={styles.progressRow}>
-            <View style={styles.progressTrack}>
-              <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
-            </View>
-            <Text style={styles.cardsLeftText}>{t('study.cardsLeft', { count: remaining })}</Text>
+          <View key={`progress-${fontScale}`} style={styles.progressRow}>
+            {daily.target > 0 && (
+              <>
+                <Text style={styles.goalLabel}>
+                  {t('home.dailyGoal')} · {daily.count}/{daily.target}
+                </Text>
+                <View
+                  accessible
+                  accessibilityRole="progressbar"
+                  accessibilityLabel={t('home.dailyGoal')}
+                  accessibilityValue={{
+                    min: 0,
+                    max: daily.target,
+                    now: Math.min(daily.count, daily.target),
+                  }}
+                  style={styles.progressTrack}
+                >
+                  <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
+                </View>
+              </>
+            )}
+            <Text style={styles.cardsLeftText}>
+              {t(remaining === 1 ? 'study.oneLeft' : 'study.cardsLeft', { count: remaining })}
+            </Text>
           </View>
         )}
 
         {showRegions && regionFiltersOpen && (
-          <View testID="region-filters" style={styles.regionRow}>
+          <View key={`regions-${fontScale}`} testID="region-filters" style={styles.regionRow}>
             {regionOptions.map((region) => (
               <Pressable
                 key={region.id}
@@ -1363,7 +1412,7 @@ export default function StudyScreen() {
         {card ? (
           <View
             testID="study-card-area"
-            style={styles.cardArea}
+            style={[styles.cardArea, centerSession && styles.centerCard]}
             onLayout={(event) => {
               cardTop.current = event.nativeEvent.layout.y;
             }}
@@ -1408,6 +1457,7 @@ export default function StudyScreen() {
                 </Pressable>
               )}
             <Pressable
+              accessibilityRole="button"
               style={styles.quizCta}
               onPress={() =>
                 dailyPlan.current
@@ -1460,6 +1510,17 @@ export default function StudyScreen() {
                 <Text style={{ color: colors.brand }}>{t('practice.reloadCards')}</Text>
               </Pressable>
             )}
+            {gradeError === 'limit' && card && (
+              <Pressable
+                accessibilityRole="button"
+                style={styles.quizCta}
+                onPress={() =>
+                  nav.navigate('ExtraPractice', { deckId: activeDeck.id, cardId: card.id })
+                }
+              >
+                <Text style={styles.quizCtaText}>{t('study.extraPractice')}</Text>
+              </Pressable>
+            )}
             {gradeError === 'save' && (
               <Pressable
                 accessibilityRole="button"
@@ -1470,70 +1531,71 @@ export default function StudyScreen() {
             )}
           </View>
         )}
-        {canShowGrades && (
-          <View
-            testID="study-grades"
-            key={`grades-${fontScale}`}
-            style={styles.gradeBar}
-            onLayout={() => {
-              const target = firstGrade.current;
-              if (largeText && target && focusedGradeCard.current !== cardKey) {
-                focusedGradeCard.current = cardKey;
-                AccessibilityInfo.sendAccessibilityEvent(target, 'focus');
-              }
-            }}
-          >
-            <Text style={styles.gradeLabel}>{t('study.gradePrompt')}</Text>
-            <View style={[styles.gradeButtons, largeText && styles.stacked]}>
-              {grades.map((g) => (
-                <Pressable
-                  ref={g.q === 1 ? firstGrade : undefined}
-                  accessibilityRole="button"
-                  accessibilityLabel={
-                    largeText && g.q === 1 && card
-                      ? t('study.firstGradeAfterReveal', {
-                          meaning: card.back,
-                          grade: t(g.labelKey),
-                        })
-                      : undefined
-                  }
-                  key={g.labelKey}
-                  style={[
-                    styles.gradeBtn,
-                    largeText && styles.noFlex,
-                    { backgroundColor: g.bg, borderColor: g.border },
-                  ]}
-                  onPress={() => grade(g.q)}
-                  disabled={
-                    !card ||
-                    gradeSaving ||
-                    !!gradeError ||
-                    checkpointBusy ||
-                    checkpointFailed ||
-                    planOpening ||
-                    planOpenError
-                  }
-                >
-                  <Text style={[styles.gradeBtnLabel, { color: g.color }]}>{t(g.labelKey)}</Text>
-                  <Text style={[styles.gradeBtnInterval, { color: g.color }]}>
-                    {gradeIntervals[g.q] ?? ''}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-        )}
-        {card && (
-          <>
-            {canShowGrades && (
-              <View key={`hints-${fontScale}`} style={styles.swipeHints}>
-                <Text style={styles.swipeHard}>{t('study.hint.hard')}</Text>
-                <Text style={styles.swipeEasy}>{t('study.hint.easy')}</Text>
+        {/* Reserve space on tall tablets so the centered card stays put when flipped. */}
+        <View style={centerSession && card ? styles.ratingSpace : undefined}>
+          {canShowGrades && gradeError !== 'limit' && (
+            <View
+              testID="study-grades"
+              key={`grades-${fontScale}`}
+              style={styles.gradeBar}
+              onLayout={() => {
+                const target = firstGrade.current;
+                if (largeText && target && focusedGradeCard.current !== cardKey) {
+                  focusedGradeCard.current = cardKey;
+                  AccessibilityInfo.sendAccessibilityEvent(target, 'focus');
+                }
+              }}
+            >
+              <Text style={styles.gradeLabel}>{t('study.gradePrompt')}</Text>
+              <Text style={styles.intervalHint}>{t('study.intervalHint')}</Text>
+              <View style={[styles.gradeButtons, largeText && styles.stacked]}>
+                {grades.map((g) => (
+                  <Pressable
+                    ref={g.q === 1 ? firstGrade : undefined}
+                    accessibilityRole="button"
+                    accessibilityLabel={
+                      largeText && g.q === 1 && card
+                        ? t('study.firstGradeAfterReveal', {
+                            meaning: card.back,
+                            grade: t(g.labelKey),
+                          })
+                        : t(g.labelKey)
+                    }
+                    accessibilityHint={gradeIntervals[g.q]?.spoken}
+                    key={g.labelKey}
+                    style={[
+                      styles.gradeBtn,
+                      largeText && styles.noFlex,
+                      { backgroundColor: g.bg, borderColor: g.border },
+                    ]}
+                    onPress={() => grade(g.q)}
+                    disabled={
+                      !card ||
+                      gradeSaving ||
+                      !!gradeError ||
+                      checkpointBusy ||
+                      checkpointFailed ||
+                      planOpening ||
+                      planOpenError
+                    }
+                  >
+                    <Text style={[styles.gradeBtnLabel, { color: g.color }]}>{t(g.labelKey)}</Text>
+                    <Text style={[styles.gradeBtnInterval, { color: g.color }]}>
+                      {gradeIntervals[g.q]?.short ?? ''}
+                    </Text>
+                  </Pressable>
+                ))}
               </View>
-            )}
-            {isVerb(card) && <ConjugationPanel infinitive={card.front} />}
-          </>
-        )}
+            </View>
+          )}
+          {canShowGrades && gradeError !== 'limit' && (
+            <View key={`hints-${fontScale}`} style={styles.swipeHints}>
+              <Text style={styles.swipeHard}>{t('study.hint.hard')}</Text>
+              <Text style={styles.swipeGood}>{t('study.hint.good')}</Text>
+            </View>
+          )}
+        </View>
+        {card && isVerb(card) && <ConjugationPanel infinitive={card.front} />}
       </ScrollView>
     </SafeAreaView>
   );
@@ -1541,7 +1603,16 @@ export default function StudyScreen() {
 
 const makeStyles = ({ colors }: AppTheme) =>
   StyleSheet.create({
-    sessionScroll: { flexGrow: 1, paddingBottom: 16 },
+    sessionScroll: {
+      flexGrow: 1,
+      width: '100%',
+      maxWidth: 760,
+      alignSelf: 'center',
+      paddingBottom: 16,
+    },
+    centerSession: { justifyContent: 'center' },
+    centerCard: { flexGrow: 0, marginBottom: 24 },
+    ratingSpace: { minHeight: 196 },
     stacked: { flexDirection: 'column', alignItems: 'stretch', gap: 12 },
     noFlex: { flex: 0 },
     wrapped: { flexWrap: 'wrap' },
@@ -1569,7 +1640,13 @@ const makeStyles = ({ colors }: AppTheme) =>
     },
     goHomeBtnText: { color: colors.onBrand, fontWeight: '800', fontSize: 14 },
 
-    landingScroll: { padding: 16, paddingBottom: 120 },
+    landingScroll: {
+      width: '100%',
+      maxWidth: 760,
+      alignSelf: 'center',
+      padding: 16,
+      paddingBottom: 32,
+    },
     searchBar: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -1578,24 +1655,44 @@ const makeStyles = ({ colors }: AppTheme) =>
       borderWidth: 1,
       borderColor: colors.border,
       borderRadius: 20,
-      paddingVertical: 12,
+      minHeight: 52,
       paddingHorizontal: 16,
       marginBottom: 12,
     },
-    searchIcon: { fontSize: 16 },
+    savedLink: {
+      minHeight: 48,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      borderRadius: 12,
+      paddingHorizontal: 5,
+    },
+    savedLinkPressed: { backgroundColor: colors.surfacePressed },
+    savedText: { flexShrink: 1, color: colors.brand, fontSize: 15, fontWeight: '700' },
     searchInput: {
       flex: 1,
+      minHeight: 48,
       borderWidth: 0,
       color: colors.textPrimary,
       fontSize: 14,
       fontWeight: '500',
     },
-    clearBtn: { color: colors.textSecondary, fontSize: 14, paddingHorizontal: 4 },
+    clearSearch: {
+      width: 48,
+      height: 48,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginRight: -12,
+    },
+    clearBtn: { color: colors.brand, fontSize: 26 },
+    resultHeader: { minHeight: 48 },
     sectionHeader: {
       flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 6,
       justifyContent: 'space-between',
       alignItems: 'center',
-      marginBottom: 12,
+      marginBottom: 8,
     },
     sectionTitle: { color: colors.textPrimary, fontSize: 17, fontWeight: '800' },
     premiumDivider: {
@@ -1605,71 +1702,41 @@ const makeStyles = ({ colors }: AppTheme) =>
       gap: 12,
       marginBottom: 14,
     },
+    previewHint: {
+      fontSize: 15,
+      lineHeight: 21,
+      color: colors.textSecondary,
+      textAlign: 'center',
+      marginBottom: 14,
+    },
     premiumTitle: { fontSize: 17, fontWeight: '800', color: colors.brand },
     rule: { height: 1, flex: 1, backgroundColor: colors.border },
     catGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 24 },
     catCard: {
       width: '31%',
-      minHeight: 80,
+      minHeight: 88,
       borderRadius: 16,
       borderWidth: 1.5,
       alignItems: 'center',
       justifyContent: 'center',
-      gap: 4,
-      padding: 8,
+      gap: 6,
+      paddingVertical: 12,
+      paddingHorizontal: 5,
     },
     catCardExpanded: { width: '100%', padding: 16 },
     catLabelExpanded: { fontSize: 14, lineHeight: 19 },
-    catEmoji: { fontSize: 22 },
+    sampleLabel: { fontWeight: '500' },
     catLabel: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '700',
       textAlign: 'center',
-      lineHeight: 13,
+      lineHeight: 15,
     },
     emptyWrap: { alignItems: 'center', paddingVertical: 40, gap: 10 },
-    emptyEmoji: { fontSize: 40 },
     emptyText: { color: colors.textSecondary, fontSize: 14, textAlign: 'center' },
-    resultRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: 14,
-      paddingRight: 14,
-      marginBottom: 8,
-    },
-    resultStudyButton: {
-      flex: 1,
-      minWidth: 0,
-      minHeight: 48,
-      alignSelf: 'stretch',
-      justifyContent: 'center',
-      padding: 14,
-      paddingRight: 12,
-      gap: 2,
-    },
-    resultFront: { color: colors.textPrimary, fontWeight: '800', fontSize: 16 },
-    resultBack: { color: colors.textSecondary, fontSize: 13 },
-    resultExample: {
-      color: colors.textTertiary,
-      fontStyle: 'italic',
-      fontSize: 12,
-      marginTop: 2,
-    },
-    resultMeta: { color: colors.textTertiary, fontSize: 11, marginTop: 4 },
-    speakBtn: {
-      width: 48,
-      height: 48,
-      borderRadius: 24,
-      backgroundColor: colors.accentBlue,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    speakIcon: { fontSize: 16 },
     resumeBlock: { gap: 10 },
     resumeCard: {
+      marginBottom: 12,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -1727,6 +1794,8 @@ const makeStyles = ({ colors }: AppTheme) =>
     },
     sessionBackBtn: {
       minHeight: 48,
+      maxWidth: '100%',
+      paddingVertical: 6,
       alignSelf: 'flex-start',
       justifyContent: 'center',
       paddingHorizontal: 10,
@@ -1743,29 +1812,13 @@ const makeStyles = ({ colors }: AppTheme) =>
       marginHorizontal: 18,
       marginBottom: 12,
     },
-    favoriteBtn: {
-      width: 48,
-      height: 48,
-      borderRadius: 17,
-      backgroundColor: colors.highlightWash,
-      borderWidth: 1.5,
-      borderColor: colors.brand,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    favoriteBtnText: {
-      color: colors.brand,
-      fontSize: 22,
-      fontWeight: '800',
-      lineHeight: 24,
-    },
-
     deckTitle: {
       color: colors.textPrimary,
       fontSize: 22,
       fontWeight: '900',
       flexShrink: 1,
     },
+    goalLabel: { color: colors.textSecondary, fontSize: 13, fontWeight: '600' },
     cardsLeftText: { color: colors.brand, fontSize: 13, fontWeight: '800' },
 
     regionRow: {
@@ -1809,7 +1862,7 @@ const makeStyles = ({ colors }: AppTheme) =>
       width: '100%',
       textAlign: 'center',
     },
-    swipeEasy: {
+    swipeGood: {
       color: colors.swipeEasyInk,
       fontSize: 12,
       fontWeight: '800',
@@ -1843,9 +1896,10 @@ const makeStyles = ({ colors }: AppTheme) =>
       paddingBottom: 16,
       gap: 10,
     },
+    intervalHint: { color: colors.textSecondary, fontSize: 13, textAlign: 'center', marginTop: -5 },
     gradeLabel: {
-      color: colors.textSecondary,
-      fontSize: 12,
+      color: colors.textPrimary,
+      fontSize: 16,
       fontWeight: '800',
       textAlign: 'center',
     },
@@ -1861,5 +1915,5 @@ const makeStyles = ({ colors }: AppTheme) =>
       borderWidth: 1.5,
     },
     gradeBtnLabel: { fontSize: 14, fontWeight: '800' },
-    gradeBtnInterval: { fontSize: 10 },
+    gradeBtnInterval: { fontSize: 13 },
   });

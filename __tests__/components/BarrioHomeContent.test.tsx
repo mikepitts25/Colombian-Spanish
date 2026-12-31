@@ -122,7 +122,7 @@ test('all practice/discovery and full-name deck callbacks retain their precise m
     ['Difficult Words', 'DifficultWords'],
     ['Saved phrases', 'Phrasebook'],
     ['Phrases', 'Phrases'],
-    ['Explore · decks and your cards', 'Explore'],
+    ['Cards & decks', 'Explore'],
   ]) {
     fireEvent.press(ui.getByRole('button', { name: label }));
     expect(value.onTool).toHaveBeenLastCalledWith(route);

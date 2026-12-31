@@ -1,8 +1,16 @@
 # Store and release preparation
 
-Updated **2026-10-16** for B14.1. [MASTER_PLAN.md](MASTER_PLAN.md), especially B03/B11/B12/B14, owns implementation and acceptance status. This file is preparation, not permission to publish or proof that a release is ready. No price, age rating, support boundary or store approval is assumed.
+## iOS update on December 31, 2026
 
-## Candidate facts and catalogue gate
+The [1.0.2 product review](docs/product/2026-12-31-practice.md) covers the candidate for build 1.0.18. Version 1.0.1 was available on the App Store when this update was prepared. Use the signed package and App Store Connect to check build identity, eligibility and release status.
+
+The approved text catalogue has 1,412 cards in 48 collections. The free library contains 331 cards, six situations and three conversations. The existing one-time unlock adds 1,081 cards, nine situations and one conversation. All four conversations use generated audio. Check the current catalogue with the [engineering checks](#reproducible-engineering-checks) and compare the [screenshot set](docs/release/store-assets/2026-12-31/README.md) to each localized listing. Keep physical-device, real purchase and listening checks separate.
+
+## October 2026 planning record
+
+The B14.1 draft below records the earlier scope and open questions as of October 16. Its counts, working copy and beta status predate the public release. See [MASTER_PLAN.md](MASTER_PLAN.md) for the original work plan.
+
+### Candidate facts and catalogue gate
 
 - Repository configuration currently names Colombian Spanish, version 1.0.0, with iOS bundle ID / Android package `com.mikepitts.colombianspanish`. EAS uses remote app versions and production auto-increment; read the actual built candidate's identifiers/build number before submission. The in-app Settings version string is not evidence of the binary version.
 - iPad is enabled and the native interface style is automatic; current app settings include appearance choices. Final candidate/theme/tablet acceptance remains separate from configuration.
@@ -10,7 +18,7 @@ Updated **2026-10-16** for B14.1. [MASTER_PLAN.md](MASTER_PLAN.md), especially B
 - Text mission and three-clip listening practice are development-only editorial previews. They must not appear in released-feature marketing until deliberately accepted and included in a candidate.
 - One-time library purchase/restore code is integrated with Apple StoreKit 2; [account setup and device billing acceptance](docs/product/LIBRARY_UNLOCK.md) are still required before advertising or selling it. Hosted conversation service, sync accounts and accepted human dialogue recordings remain absent.
 
-## Copy for candidate review
+### Copy for candidate review
 
 Working name: **Colombian Spanish**. Working subtitle: **Practice words and phrases**. Both need product selection and current store field validation before entry.
 
@@ -26,7 +34,7 @@ Use this only if the final candidate contains the described features and accepte
 
 Remove the historical “only app,” “clearest accent,” “master expressions,” “speak like a true Colombian,” “authentic recordings,” universal no-network/no-tracking and unsupported learning-effect claims. [Current competition and positioning](COMPETITIVE_ANALYSIS.md) documents the evidence and product hypothesis.
 
-## Release gates
+### Release gates
 
 The owner authorized bounded iOS TestFlight preparation on October20. Use [the active TestFlight handoff](docs/release/TESTFLIGHT.md) for beta order, engineering/access evidence and candidate gates. This does not mark the public-launch checklist complete.
 
@@ -56,4 +64,4 @@ git diff --exit-code docs/editorial/content-review.json
 npm run release:preflight
 ```
 
-The final command is expected to reject the current unaccepted catalogue. A passing technical suite does not substitute for editorial, learning, privacy, physical-device or account acceptance. Use the master plan and dated QA reports to record exact candidate/OS/results, gaps and any deliberate scope reduction.
+The final command checks that editorial approval covers the exact bundled card text. Record the OS, build, results and remaining device or account checks for each candidate.

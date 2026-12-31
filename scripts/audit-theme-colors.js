@@ -242,6 +242,10 @@ function contrastPairs() {
   for (const [fg, bg] of [
     ['audioText', 'audioSurface'],
     ['audioText', 'surfacePressed'],
+    ['terracotta', 'surface'],
+    ['brand', 'brandWash'],
+    ['brand', 'surfacePressed'],
+    ['textSecondary', 'surfacePressed'],
     ['editorActionInk', 'regionFill'],
     ['onBrand', 'brand'],
     ['onBrand', 'brandPressed'],

@@ -1,22 +1,23 @@
 # 🇨🇴 Colombian Spanish SRS
 
-A Spanish practice app focused on everyday situations in Colombia. The development library contains 48 decks and 1,412 cards; the accepted release library is still pending human editorial review.
+Practice Spanish for everyday situations in Colombia. The free library includes 331 cards in 10 collections, six situations and three conversations. A one-time purchase adds 1,081 cards in 38 more collections, nine situations and one conversation.
 
 [![Cards](https://img.shields.io/badge/Cards-1,412-blue)](./src/data/decks)
 [![Decks](https://img.shields.io/badge/Decks-48-green)](./src/data/decks)
 
 ## 📱 Screenshots
 
-[Simulator screenshots and product assessment](docs/product/2026-12-12-shipping.md)
+[See the 1.0.2 changes and simulator checks](docs/product/2026-12-31-practice.md) or [read the previous product assessment](docs/product/2026-12-12-shipping.md).
 
 ## ✨ Features
 
-- **Real-life practice** with 15 short choice rounds and four recorded conversations across the full development library. Listen slowly, type a reply and recover from misunderstandings. See [Boyacá and listening review](docs/editorial/BOYACA.md).
-
+- **Real-life practice** with 15 short choice rounds and four conversations with generated audio across the full library. Listen slowly, type a reply and recover from misunderstandings. See [Boyacá and listening review](docs/editorial/BOYACA.md).
+- **Bilingual search** prioritizes exact words and meanings and accepts omitted vowel accents. Listen or save directly from the results.
+- **Saved phrases** let you practice all your favorites or a filtered selection. Retry a tricky phrase without changing its next review date.
 - **1,412 flashcards** across 48 themed decks
 - **Spaced repetition** with bounded daily review and resumable queues
-- **Bundled generated pronunciation** with saved speed and opt-in speech after answer reveal; device speech is a fallback for ordinary cards, not a verified Colombian voice
-- **Local learning and backups** — bundled card content/audio and portable progress; signed offline cold-launch/device checks remain open
+- **Bundled generated pronunciation** with saved speed, optional playback after revealing an answer and device speech as a fallback for ordinary cards
+- **Local learning and backups** with bundled card content, audio and portable progress
 - **Daily goals** — track your progress
 - **Custom cards** — add your own phrases
 
@@ -30,7 +31,7 @@ A Spanish practice app focused on everyday situations in Colombia. The developme
 - Costeño slang (Caribbean coast)
 - Valluno/Caleño slang (Cali-specific)
 - Boyacá expressions and local life (20 cards, three rounds and one listening conversation)
-- Llanero slang (Eastern Plains, needs native review)
+- Llanero slang (Eastern Plains)
 - Piropos & compliments
 - Colombian expressions & sayings
 - Dating & relationship phrases
@@ -83,13 +84,13 @@ npm run android
 
 ## Release readiness
 
-This is a development project. All 1,412 library cards currently await acceptance in the versioned editorial ledger; region tags can be inferred. The text mission and generated listening exercise are development-only previews. Human dialogue recordings, assessed speaking, learner efficacy and signed physical-device acceptance are not established.
+The [editorial ledger](docs/editorial/review-ledger.json) covers all 1,412 bundled cards. Run `npm run release:preflight` against the exact release source to confirm current acceptance and verify the catalogue. The production app uses generated audio and checks typed replies against authored examples. It does not assess pronunciation or fluency. Draft missions and recording tools stay out of public releases.
 
-Follow [MASTER_PLAN.md](MASTER_PLAN.md) for work and evidence, [COMPETITIVE_ANALYSIS.md](COMPETITIVE_ANALYSIS.md) for dated positioning, and [APP_STORE_CHECKLIST.md](APP_STORE_CHECKLIST.md) for candidate gates. File backups and local learning do not imply that the entire app never communicates externally; see [PRIVACY_POLICY.md](PRIVACY_POLICY.md) and its linked data inventory.
+See [MASTER_PLAN.md](MASTER_PLAN.md) for the roadmap, [COMPETITIVE_ANALYSIS.md](COMPETITIVE_ANALYSIS.md) for dated positioning, and [APP_STORE_CHECKLIST.md](APP_STORE_CHECKLIST.md) for candidate gates. [PRIVACY_POLICY.md](PRIVACY_POLICY.md) links to the data inventory and describes external services.
 
 ## 📦 Building for Production
 
-The production content gate intentionally blocks a catalogue with no accepted cards. Do not bypass it to publish the current draft library. Signing, accounts and candidate QA are separate requirements.
+The production content gate blocks any bundled card missing current text acceptance. Check signing, store configuration, device behavior and purchase restoration separately.
 
 ```bash
 # Install EAS CLI
@@ -120,12 +121,12 @@ src/
 
 ## 🧠 SRS Algorithm
 
-This app uses a modified **SM-2** spaced repetition algorithm:
+The scheduler uses a modified **SM-2** spaced repetition algorithm.
 
-- Cards are scheduled from learner self-ratings; this is not measured unaided mastery
+- Learner self-ratings determine the review schedule
 - Intervals increase with successful reviews
 - Difficult cards appear more frequently
-- Daily goals track card activity, not proficiency or proof of retention
+- Daily goals count reviewed cards
 
 ## 🛣️ Current capability summary
 
@@ -136,7 +137,8 @@ This app uses a modified **SM-2** spaced repetition algorithm:
 - [x] Bundled generated pronunciation and optional device-speech fallback
 - [ ] Native speaker audio
 - [ ] Cloud sync
-- [ ] Accepted conversation course (authored development mission available)
+- [x] Four short conversations with generated audio and typed replies
+- [x] Practice rounds for saved phrases
 - [x] Recognition quiz with distinct observations
 - [ ] Achievement system
 

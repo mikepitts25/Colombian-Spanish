@@ -142,7 +142,7 @@ export default function CafeHomeContent({
               accessibilityRole={model.kind === 'readError' ? 'alert' : undefined}
               style={styles.body}
             >
-              {bodyText}
+              {model.action === 'resumeStudy' ? `${model.deckName} · ${bodyText}` : bodyText}
             </Text>
             {model.startError && (
               <Text accessibilityRole="alert" style={styles.body}>

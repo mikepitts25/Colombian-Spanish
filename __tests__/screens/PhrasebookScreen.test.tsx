@@ -1,3 +1,4 @@
+import { setUpListTimers } from '../../testFixtures/listTimers';
 import React from 'react';
 import { Dimensions } from 'react-native';
 import { act, fireEvent, render } from '@testing-library/react-native';
@@ -65,6 +66,8 @@ const decks: Deck[] = [
     ],
   },
 ];
+setUpListTimers();
+
 beforeEach(() => {
   jest.clearAllMocks();
   (useDeck as jest.Mock).mockReturnValue({
@@ -78,7 +81,7 @@ afterEach(() => act(() => Dimensions.set({ window: originalWindow })));
 
 test('retains a tag search through live resizing and names the matching playback action', () => {
   const screen = render(<PhrasebookScreen />);
-  fireEvent.changeText(screen.getByPlaceholderText('Search (es/en/tags)…'), 'summer');
+  fireEvent.changeText(screen.getByPlaceholderText('Search saved phrases'), 'summer');
   act(() => Dimensions.set({ window: { ...originalWindow, fontScale: 3.2 } }));
   expect(screen.getByDisplayValue('summer')).toBeTruthy();
   expect(screen.queryByText('Llueve')).toBeNull();
@@ -91,7 +94,7 @@ test('retains a tag search through live resizing and names the matching playback
 
 test('offers to clear a search with no match and browse when there are no saved cards', () => {
   const screen = render(<PhrasebookScreen />);
-  fireEvent.changeText(screen.getByPlaceholderText('Search (es/en/tags)…'), 'xyz');
+  fireEvent.changeText(screen.getByPlaceholderText('Search saved phrases'), 'xyz');
   expect(screen.getByText('No saved phrases match your search.')).toBeTruthy();
   fireEvent.press(screen.getByRole('button', { name: 'Clear search' }));
   expect(screen.getByText('Hace calor')).toBeTruthy();
@@ -102,7 +105,7 @@ test('offers to clear a search with no match and browse when there are no saved 
   expect(mockNavigate).toHaveBeenCalledWith('Phrases', undefined, { pop: true });
 });
 
-test('does not resubmit a pending removal on resize and retains the search when it completes', async () => {
+test('protects a pending removal across filtering and resizing, including when its row remounts', async () => {
   let finish!: () => void;
   toggle.mockImplementationOnce(
     () =>
@@ -111,9 +114,15 @@ test('does not resubmit a pending removal on resize and retains the search when 
       }),
   );
   const screen = render(<PhrasebookScreen />);
-  fireEvent.changeText(screen.getByPlaceholderText('Search (es/en/tags)…'), 'hot');
+  fireEvent.changeText(screen.getByPlaceholderText('Search saved phrases'), 'hot');
   fireEvent.press(screen.getByRole('button', { name: 'Remove Hace calor', selected: true }));
+  fireEvent.changeText(screen.getByPlaceholderText('Search saved phrases'), 'zzzz');
+  expect(screen.queryByText('Hace calor')).toBeNull();
+  fireEvent.changeText(screen.getByPlaceholderText('Search saved phrases'), 'hot');
   act(() => Dimensions.set({ window: { ...originalWindow, fontScale: 3.2 } }));
+  const pending = screen.getByRole('button', { name: 'Remove Hace calor' });
+  expect(pending.props.accessibilityState).toMatchObject({ busy: true, disabled: true });
+  fireEvent.press(pending);
   expect(toggle).toHaveBeenCalledTimes(1);
   expect(toggle).toHaveBeenCalledWith('heat', 'weather');
   await act(async () => finish());
@@ -136,4 +145,16 @@ test('does not resubmit a pending removal on resize and retains the search when 
   expect(screen.queryByText('Hace calor')).toBeNull();
   expect(screen.queryByText('Llueve')).toBeNull();
   expect(toggle).toHaveBeenCalledTimes(1);
+});
+
+test('offers practice for the matching favorites and carries the current filter', () => {
+  const ui = render(<PhrasebookScreen />);
+  fireEvent.press(ui.getByRole('button', { name: 'Practice 2 cards' }));
+  expect(mockNavigate).toHaveBeenLastCalledWith('ExtraPractice', { favorites: true, query: '' });
+  fireEvent.changeText(ui.getByPlaceholderText('Search saved phrases'), '  hot  ');
+  fireEvent.press(ui.getByRole('button', { name: 'Practice 1 card' }));
+  expect(mockNavigate).toHaveBeenLastCalledWith('ExtraPractice', { favorites: true, query: 'hot' });
+  fireEvent.changeText(ui.getByPlaceholderText('Search saved phrases'), 'missing');
+  expect(ui.queryByText(/Practice [0-9]/)).toBeNull();
+  expect(toggle).not.toHaveBeenCalled();
 });

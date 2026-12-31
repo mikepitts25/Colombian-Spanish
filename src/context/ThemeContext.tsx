@@ -17,15 +17,17 @@ type ThemeState = {
   applySelection: (next: ThemeSelection) => void;
 };
 const ThemeContext = createContext<ThemeState | undefined>(undefined);
-const fallback = resolveAppTheme({ themeId: 'classic', appearanceMode: 'system' }, null);
+const startupSelection = normalizeThemeSelection(null);
+const fallback = resolveAppTheme(startupSelection, null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
-  const [selection, setSelection] = useState<ThemeSelection>(() => normalizeThemeSelection(null));
+  const [loadedSelection, setSelection] = useState<ThemeSelection>();
+  const selection = loadedSelection ?? startupSelection;
   const applySelection = useCallback((next: ThemeSelection) => {
     const copy = normalizeThemeSelection(next);
     setSelection((current) =>
-      current.themeId === copy.themeId && current.appearanceMode === copy.appearanceMode
+      current?.themeId === copy.themeId && current.appearanceMode === copy.appearanceMode
         ? current
         : copy,
     );
@@ -34,17 +36,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     selection,
     system === 'dark' ? 'dark' : system === 'light' ? 'light' : null,
   );
-  // Native alerts/modals inherit the app window override. System releases it;
-  // useColorScheme then receives the native appearance change without remounting children.
+  // The storage gate uses Classic paint while preferences load. Forcing a dark
+  // window here would also change the system appearance reported to Barrio.
   const nativePreference =
     selection.themeId === 'classic'
       ? 'dark'
       : selection.appearanceMode === 'system'
         ? 'unspecified'
         : selection.appearanceMode;
+  const loaded = !!loadedSelection;
   useEffect(() => {
-    Appearance.setColorScheme(nativePreference);
-  }, [nativePreference]);
+    if (loaded) Appearance.setColorScheme(nativePreference);
+  }, [loaded, nativePreference]);
   useEffect(() => () => Appearance.setColorScheme('unspecified'), []);
   const value = useMemo(
     () => ({ theme, selection, applySelection }),

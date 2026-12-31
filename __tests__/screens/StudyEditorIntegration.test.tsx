@@ -112,7 +112,7 @@ test.each(['grade-first', 'editor-first'])(
       fireEvent.press(screen.getByText('Bien'));
     });
     await waitFor(() => expect(screen.getByText('saludo dos')).toBeTruthy());
-    expect(screen.getByText('1 restantes')).toBeTruthy();
+    expect(screen.getByText('1 restante')).toBeTruthy();
     const after = await getLastStudySession();
     expect(after?.queue?.sessionId).toBe(initial?.queue?.sessionId);
     expect(after?.queue?.cardIds).toEqual(['two']);
@@ -141,7 +141,7 @@ test.each(['grade-first', 'editor-first'])(
     await screen.findByText('saludo dos');
     await revealStudyCard(screen);
     await waitFor(() => expect(screen.getByText('Bien')).not.toBeDisabled());
-    expect(screen.getByText('1 restantes')).toBeTruthy();
+    expect(screen.getByText('1 restante')).toBeTruthy();
     expect((await getLastStudySession())?.queue?.cardIds).toEqual(['two']);
     await act(async () => fireEvent.press(screen.getByText('Bien')));
     await screen.findByText('Sesión terminada');
@@ -181,7 +181,7 @@ test('editor recovery of a partial grade keeps the pending retry exactly once', 
     expect(await getLearningEvents()).toHaveLength(1);
     await act(async () => fireEvent.press(screen.getByText('Intentar guardar de nuevo')));
     await screen.findByText('saludo dos');
-    expect(screen.getByText('1 restantes')).toBeTruthy();
+    expect(screen.getByText('1 restante')).toBeTruthy();
     expect(await getDailyProgress()).toMatchObject({ count: 1, newCount: 1 });
     expect(await getLearningEvents()).toHaveLength(1);
     expect((await getLastStudySession())?.queue?.cardIds).toEqual(['two']);

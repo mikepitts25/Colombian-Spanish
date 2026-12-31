@@ -1,3 +1,4 @@
+import { setUpListTimers } from '../../testFixtures/listTimers';
 import { renderWithTheme } from '../../testFixtures/renderWithTheme';
 import ThemeIcon from '../../src/components/ThemeIcon';
 import React from 'react';
@@ -85,6 +86,8 @@ const WEATHER_DECK: Deck = {
   ],
 };
 
+setUpListTimers();
+
 beforeEach(() => {
   jest.clearAllMocks();
   Dimensions.set({ window: { ...Dimensions.get('window'), fontScale: 1 } });
@@ -113,10 +116,10 @@ describe('PhrasesScreen', () => {
     expect(detail.queryByText('nublado')).toBeNull();
   });
 
-  it('plays, saves, studies, and opens Favorites from a selected topic', () => {
+  it('plays, saves, studies, and opens Favorites from a selected topic', async () => {
     const { getByLabelText, getByText } = render(<PhraseTopicScreen route={weatherRoute} />);
     fireEvent.press(getByLabelText('Play Hace mucho calor hoy'));
-    fireEvent.press(getByLabelText('Save Hace mucho calor hoy'));
+    await act(async () => fireEvent.press(getByLabelText('Save Hace mucho calor hoy')));
     fireEvent.press(getByText('Study weather'));
     fireEvent.press(getByLabelText('Saved phrases'));
 
@@ -164,6 +167,9 @@ test('keeps one favorite request through live resizing and reflects the saved ca
   fireEvent.press(save);
   act(() => Dimensions.set({ window: { ...Dimensions.get('window'), fontScale: 3.2 } }));
   expect(screen.getByText('Weather today')).toBeTruthy();
+  const pending = screen.getByRole('button', { name: 'Save Hace mucho calor hoy' });
+  expect(pending.props.accessibilityState).toMatchObject({ busy: true, disabled: true });
+  fireEvent.press(pending);
   expect(mockToggleFavorite).toHaveBeenCalledTimes(1);
   await act(async () => finish());
   mockUseDeck.mockReturnValue({

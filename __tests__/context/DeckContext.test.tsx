@@ -868,3 +868,37 @@ test('rename rejects a removed target rather than confirming a no-op', async () 
   });
   expect(current.decks[0].name).toBe('Seed Deck');
 });
+
+test('reopens the new-card budget on the next local day without remounting', async () => {
+  const calendar = require('../../src/utils/calendarDay');
+  const date = calendar.localDayKey();
+  await AsyncStorage.setItem('SRS_PREFS_V1', JSON.stringify({ newCardsPerDay: 1 }));
+  await AsyncStorage.setItem(
+    'SRS_DAILY_PROGRESS_V1',
+    JSON.stringify({ date, count: 1, target: 10, newCount: 1 }),
+  );
+  await AsyncStorage.setItem(
+    'SRS_DECKS_V3',
+    JSON.stringify([makeStoredDeck('custom-next-day', [makeCard('new-day')])]),
+  );
+  let ctx!: ReturnType<typeof useDeckContext>;
+  const ui = renderWithProvider(
+    <Consumer
+      onReady={(value) => {
+        ctx = value;
+      }}
+    />,
+  );
+  const localDay = jest.spyOn(calendar, 'localDayKey');
+  try {
+    await waitFor(() => expect(ctx?.ready).toBe(true));
+    expect(ctx.getNewCardsRemaining()).toBe(0);
+    expect(ctx.getStudyBatch()).toHaveLength(0);
+    localDay.mockReturnValue('2040-01-03');
+    expect(ctx.getNewCardsRemaining()).toBe(1);
+    expect(ctx.getStudyBatch()).toHaveLength(1);
+  } finally {
+    localDay.mockRestore();
+    ui.unmount();
+  }
+});

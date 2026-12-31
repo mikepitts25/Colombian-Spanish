@@ -5,6 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import Pressable from '../components/ThemedPressable';
 import { useThemedStyles } from '../context/ThemeContext';
+import { ExampleLines } from '../components/PhraseCard';
+import { TopicIcon } from '../components/ThemeIcon';
 import { useLanguage } from '../context/LanguageContext';
 import { usePurchases } from '../context/PurchaseContext';
 import { useDeck } from '../hooks/useDeck';
@@ -147,9 +149,12 @@ export default function LibraryScreen() {
                 if (!group.length) return null;
                 return (
                   <View style={styles.card} key={category.key}>
-                    <Text accessibilityRole="header" style={styles.heading}>
-                      {category.emoji} {t(category.labelKey)}
-                    </Text>
+                    <View style={styles.topicTitle}>
+                      <TopicIcon category={category} size={22} />
+                      <Text accessibilityRole="header" style={[styles.heading, { flexShrink: 1 }]}>
+                        {t(category.labelKey)}
+                      </Text>
+                    </View>
                     {group.map((deck) => {
                       const name = getDeckDisplayName(deck, language);
                       const count = t('library.cardCount', { count: deck.cards.length });
@@ -203,7 +208,7 @@ export default function LibraryScreen() {
             <Text style={styles.heading}>{t('library.sample')}</Text>
             <Text style={styles.body}>{sample.front}</Text>
             <Text style={styles.body}>{sample.back}</Text>
-            {!!sample.example && <Text style={styles.body}>{sample.example}</Text>}
+            <ExampleLines example={sample.example} />
           </View>
         )}
       </View>
@@ -255,14 +260,7 @@ export default function LibraryScreen() {
                   </Text>
                   <Text style={styles.heading}>{featuredCard.front}</Text>
                   <Text style={styles.body}>{featuredCard.back}</Text>
-                  {!!featuredCard.example && (
-                    <Text style={styles.note}>
-                      {featuredCard.example
-                        .split('|')
-                        .map((line) => line.trim())
-                        .join('\n')}
-                    </Text>
-                  )}
+                  <ExampleLines example={featuredCard.example} />
                   {samples.length > 1 &&
                     button(t('library.nextSample'), () =>
                       setSampleIndex((i) => (i + 1) % samples.length),
@@ -316,6 +314,7 @@ const makeStyles = ({ colors }: AppTheme) =>
     },
     title: { fontSize: 30, fontWeight: '800', color: colors.textPrimary },
     heading: { fontSize: 19, fontWeight: '700', color: colors.textPrimary },
+    topicTitle: { flexDirection: 'row', alignItems: 'center', gap: 10 },
     body: { fontSize: 16, lineHeight: 25, color: colors.textPrimary },
     note: { fontSize: 14, lineHeight: 22, color: colors.textSecondary },
     card: {

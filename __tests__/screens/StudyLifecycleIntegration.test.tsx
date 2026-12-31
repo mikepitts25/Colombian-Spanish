@@ -125,7 +125,7 @@ test.each([
     expect(current.getStudyBatch().map((c) => c.id)).toEqual(['second']);
     now += 1;
     expect(current.getStudyBatch().map((c) => c.id)).toEqual(['first', 'second']);
-    expect(screen.getByText('1 restantes')).toBeTruthy();
+    expect(screen.getByText('1 restante')).toBeTruthy();
     const events = await getLearningEvents();
     expect(events).toEqual([expect.objectContaining({ cardId: 'first', quality })]);
     screen.unmount();
@@ -707,7 +707,7 @@ test.each(['reset', 'replace', 'merge-new'] as const)(
     await screen.findByText('phrase second');
     await revealStudyCard(screen);
     await waitFor(() => expect(screen.getByText('Bien')).not.toBeDisabled());
-    expect(screen.getByText('1 restantes')).toBeTruthy();
+    expect(screen.getByText('1 restante')).toBeTruthy();
     expect(screen.queryByText('phrase imported-later', { includeHiddenElements: true })).toBeNull();
     expect(current.decks).toEqual(recovered);
     expect(await loadDecks()).toEqual(recovered);
@@ -720,7 +720,7 @@ test.each(['reset', 'replace', 'merge-new'] as const)(
     await screen.findByText('phrase second');
     await revealStudyCard(screen);
     await waitFor(() => expect(screen.getByText('Bien')).not.toBeDisabled());
-    expect(screen.getByText('1 restantes')).toBeTruthy();
+    expect(screen.getByText('1 restante')).toBeTruthy();
     expect((await getLastStudySession())?.queue).toEqual(remaining?.queue);
     expect(await loadDecks()).toEqual(recovered);
     expect(await getLearningEvents()).toEqual(events);
@@ -900,7 +900,7 @@ test.each([
     await screen.findByText('phrase restored-next');
     await revealStudyCard(screen);
     await waitFor(() => expect(screen.getByText('Bien')).not.toBeDisabled());
-    expect(screen.getByText('1 restantes')).toBeTruthy();
+    expect(screen.getByText('1 restante')).toBeTruthy();
     expect(screen.queryByText('phrase first', { includeHiddenElements: true })).toBeNull();
     expect(screen.queryByText('phrase second', { includeHiddenElements: true })).toBeNull();
     await assertRestored(true);
@@ -1023,7 +1023,7 @@ test.each([
     });
     if (target === 'capped')
       await screen.findByText(
-        'Alcanzaste el límite diario de tarjetas nuevas. Vuelve a los mazos para repasar tarjetas estudiadas.',
+        'Ya alcanzaste el límite de tarjetas nuevas de hoy. Puedes seguir con la práctica libre.',
       );
     else
       await screen.findByText(
@@ -1108,7 +1108,7 @@ test.each([
     await screen.findByText('phrase restored-next');
     await revealStudyCard(screen);
     await waitFor(() => expect(screen.getByText('Bien')).not.toBeDisabled());
-    expect(screen.getByText('1 restantes')).toBeTruthy();
+    expect(screen.getByText('1 restante')).toBeTruthy();
     expect(screen.queryByText('phrase first', { includeHiddenElements: true })).toBeNull();
     expect(screen.queryByText('phrase second', { includeHiddenElements: true })).toBeNull();
     await assertRestored(true);

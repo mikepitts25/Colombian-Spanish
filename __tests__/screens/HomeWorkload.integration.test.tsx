@@ -376,3 +376,58 @@ it('completed today remains optional, then a new day starts one fresh exact plan
     jest.useRealTimers();
   }
 });
+
+it('resumes the exact unfinished Study queue from Home without replacing it with a recommendation', async () => {
+  await AsyncStorage.clear();
+  await prefsStorage.setPrefs({ newCardsPerDay: 1, onboardingDone: true, uiLanguage: 'en' });
+  const session = {
+    deckId: 'deck-travel',
+    cardId: 'fresh-card',
+    updatedAt: Date.now(),
+    queue: {
+      schemaVersion: 1,
+      cardIds: ['fresh-card'],
+      sessionId: 'paused-round',
+      region: 'all',
+      limits: { cardLimit: 3, newLimit: 1 },
+    },
+  };
+  await AsyncStorage.setItem('SRS_LAST_STUDY_SESSION_V1', JSON.stringify(session));
+  const ui = render(<Harness />);
+  const resume = await ui.findByRole('button', { name: 'Continue your review' });
+  expect(ui.getByText('Travel · 1 card remaining')).toBeTruthy();
+  fireEvent.press(resume);
+  await ui.findByText('new prompt');
+  await waitFor(() => expect(ui.getByText('Change topic')).not.toBeDisabled());
+  expect(JSON.parse((await AsyncStorage.getItem('SRS_LAST_STUDY_SESSION_V1'))!).queue).toEqual(
+    session.queue,
+  );
+  expect(await readDailyPlan()).toBeUndefined();
+  expect(await AsyncStorage.getItem('SRS_LEARNING_EVENTS_V1')).toBeNull();
+});
+
+it('refreshes Home without overwriting a checkpoint replaced between rendering and Continue', async () => {
+  await AsyncStorage.clear();
+  await prefsStorage.setPrefs({ newCardsPerDay: 1, onboardingDone: true, uiLanguage: 'en' });
+  const session = {
+    deckId: 'deck-travel',
+    cardId: 'fresh-card',
+    updatedAt: Date.now(),
+    queue: { schemaVersion: 1, cardIds: ['fresh-card'], sessionId: 'first', region: 'all' },
+  };
+  const key = 'SRS_LAST_STUDY_SESSION_V1';
+  await AsyncStorage.setItem(key, JSON.stringify(session));
+  const ui = render(<Harness />);
+  const resume = await ui.findByRole('button', { name: 'Continue your review' });
+  const replacement = JSON.stringify({
+    ...session,
+    queue: { ...session.queue, sessionId: 'newer', cardIds: [] },
+    cardId: undefined,
+  });
+  await AsyncStorage.setItem(key, replacement);
+  fireEvent.press(resume);
+  await ui.findByRole('button', { name: 'Review cards' });
+  expect(ui.queryByTestId('study-reveal')).toBeNull();
+  expect(await AsyncStorage.getItem(key)).toBe(replacement);
+  expect(await AsyncStorage.getItem('SRS_LEARNING_EVENTS_V1')).toBeNull();
+});

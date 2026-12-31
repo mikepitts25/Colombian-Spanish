@@ -16,7 +16,7 @@ import ThemeIcon from './ThemeIcon';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 import { CardRegister, FlashCard } from '../types';
-import { splitExampleText } from '../utils/exampleText';
+import { splitExampleText, spokenSentence } from '../utils/exampleText';
 import { getCardRegister, REGISTER_LABEL_KEYS } from '../utils/register';
 import { useCardAudio } from '../hooks/useCardAudio';
 import { useLanguage } from '../context/LanguageContext';
@@ -51,13 +51,28 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
         };
   const { t } = useLanguage();
   const reducedMotion = useReducedMotion();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, width, height } = useWindowDimensions();
   const largeText = expandForLargeText && fontScale >= 1.4;
+  const roomy = width >= 700 && height >= 900;
   const instantMotion = reducedMotion || largeText;
   const [isFront, setIsFront] = useState(true);
   const { say, cancel: stopAudio, prepareReveal, audioRequested } = useCardAudio(card);
   const exampleText = splitExampleText(card.example);
   const register = getCardRegister(card);
+  const frontLabel = [
+    `${t('common.flipCard')}: ${spokenSentence(card.front)}`,
+    exampleText?.spanish && spokenSentence(exampleText.spanish),
+    register && t(REGISTER_LABEL_KEYS[register]),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const backLabel = [
+    `${t('common.flipCard')}: ${spokenSentence(card.back)}`,
+    exampleText?.english && spokenSentence(exampleText.english),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const minHeight = Math.max(register ? 318 : 278, Math.min(440, Math.round(height * 0.36)));
 
   const registerBadge = register ? (
     <View
@@ -218,7 +233,7 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
             return;
           }
           animation.current = Animated.timing(translateX, {
-            toValue: gs.dx > 0 ? 420 : -420,
+            toValue: gs.dx > 0 ? width : -width,
             duration: 170,
             easing: Easing.out(Easing.quad),
             useNativeDriver: true,
@@ -228,7 +243,7 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
           });
         },
       }),
-    [cancelMotion, rot, showFace, stopAudio, translateX],
+    [cancelMotion, rot, showFace, stopAudio, translateX, width],
   );
 
   if (largeText) {
@@ -239,11 +254,7 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
           <Pressable
             testID={isFront && onReveal ? 'study-reveal' : undefined}
             accessibilityRole="button"
-            accessibilityLabel={
-              isFront
-                ? `${t('common.flipCard')}: ${card.front}. ${exampleText?.spanish ?? ''} ${register ? t(REGISTER_LABEL_KEYS[register]) : ''}`
-                : `${t('common.flipCard')}: ${card.back}. ${exampleText?.english ?? ''}`
-            }
+            accessibilityLabel={isFront ? frontLabel : backLabel}
             style={styles.expandedFace}
             onPress={() => flip(isFront ? 'back' : 'front')}
             onLongPress={isFront ? say : undefined}
@@ -297,11 +308,8 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
   return (
     <View>
       <Animated.View
-        style={[
-          styles.cardWrap,
-          register && styles.registeredCard,
-          { transform: [{ translateX }, { rotateZ: tilt }] },
-        ]}
+        key={fontScale}
+        style={[styles.cardWrap, { minHeight, transform: [{ translateX }, { rotateZ: tilt }] }]}
         {...panResponder.panHandlers}
       >
         {/* FRONT */}
@@ -319,19 +327,34 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
             <Pressable
               testID={onReveal ? 'study-reveal' : undefined}
               accessibilityRole="button"
-              accessibilityLabel={`${t('common.flipCard')}: ${card.front}. ${exampleText?.spanish ?? ''} ${register ? t(REGISTER_LABEL_KEYS[register]) : ''}`}
+              accessibilityLabel={frontLabel}
               style={styles.flipTarget}
               onPress={() => flip('back')}
               onLongPress={say}
             >
-              {registerBadge}
-              <Text style={styles.frontWord}>{card.front}</Text>
-              {exampleText?.spanish ? (
-                <Text testID="flashcard-front-example" style={styles.example}>
-                  "{exampleText.spanish}"
+              <View style={styles.prompt}>
+                {registerBadge}
+                <Text
+                  style={[
+                    styles.frontWord,
+                    roomy && styles.roomyWord,
+                    card.front.length > 16 && styles.longWord,
+                  ]}
+                >
+                  {card.front}
                 </Text>
-              ) : null}
-              {onReveal && <Text style={styles.revealLabel}>{t('study.showMeaning')}</Text>}
+                {exampleText?.spanish ? (
+                  <Text
+                    testID="flashcard-front-example"
+                    style={[styles.example, roomy && styles.roomyExample]}
+                  >
+                    "{exampleText.spanish}"
+                  </Text>
+                ) : null}
+              </View>
+              <View style={styles.revealArea}>
+                {onReveal && <Text style={styles.revealLabel}>{t('study.showMeaning')}</Text>}
+              </View>
             </Pressable>
             <Pressable
               accessibilityRole="button"
@@ -361,14 +384,19 @@ export default function Flashcard({ card, onGrade, onReveal, expandForLargeText 
         >
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`${t('common.flipCard')}: ${card.back}. ${exampleText?.english ?? ''}`}
+            accessibilityLabel={backLabel}
             style={styles.face}
             onPress={() => flip('front')}
           >
             {registerBadge}
-            <Text style={styles.backWord}>{card.back}</Text>
+            <Text style={[styles.backWord, card.back.length > 32 && styles.longMeaning]}>
+              {card.back}
+            </Text>
             {exampleText?.english ? (
-              <Text testID="flashcard-back-example" style={styles.exampleBack}>
+              <Text
+                testID="flashcard-back-example"
+                style={[styles.exampleBack, roomy && styles.roomyExample]}
+              >
                 {exampleText.english}
               </Text>
             ) : null}
@@ -410,24 +438,26 @@ const makeStyles = ({ colors, id }: AppTheme) =>
       backgroundColor: colors.surfaceElevated,
       borderRadius: 16,
     },
-    registeredCard: { height: 318 },
-    cardWrap: { height: 278 },
+    // Both faces occupy the same space but participate in layout. The taller
+    // face sets the height before the flip, including at intermediate text sizes.
+    cardWrap: { flexDirection: 'row', alignItems: 'stretch' },
     stopAudio: { minHeight: 48, marginTop: 8, alignItems: 'center', justifyContent: 'center' },
     stopAudioText: { color: colors.textSecondary, fontSize: 16 },
     revealLabel: { color: colors.brand, textAlign: 'center', fontSize: 16, fontWeight: '800' },
 
     card: {
-      ...StyleSheet.absoluteFill,
+      width: '100%',
+      flexShrink: 0,
       backgroundColor: colors.cardSurface,
       borderRadius: 26,
       borderWidth: 1,
       borderColor: colors.cardBorder,
       backfaceVisibility: 'hidden',
       shadowColor: '#000',
-      shadowOpacity: 0.32,
-      shadowRadius: 22,
-      shadowOffset: { width: 0, height: 12 },
-      elevation: 12,
+      shadowOpacity: id === 'barrio' ? 0.12 : 0.32,
+      shadowRadius: 14,
+      shadowOffset: { width: 0, height: 6 },
+      elevation: 5,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -437,18 +467,22 @@ const makeStyles = ({ colors, id }: AppTheme) =>
       shadowColor: colors.cardGlow,
     },
     cardBack: {
+      marginLeft: '-100%',
       borderTopWidth: 5,
       borderTopColor: colors.accentBlue,
     },
 
-    flipTarget: { flex: 1, width: '100%', alignItems: 'center', justifyContent: 'center', gap: 12 },
+    flipTarget: { flexGrow: 1, width: '100%', gap: 12 },
+    prompt: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
+    revealArea: { minHeight: 48, paddingHorizontal: 48, justifyContent: 'center' },
     face: {
-      flex: 1,
+      flexGrow: 1,
       width: '100%',
       alignItems: 'center',
       justifyContent: 'center',
-      paddingHorizontal: 26,
-      paddingVertical: 28,
+      paddingHorizontal: 20,
+      paddingTop: 26,
+      paddingBottom: 16,
       gap: 12,
     },
 
@@ -460,6 +494,10 @@ const makeStyles = ({ colors, id }: AppTheme) =>
       textAlign: 'center',
       letterSpacing: 0,
     },
+    longWord: { fontSize: 32 },
+    roomyWord: { fontSize: 56 },
+    roomyExample: { fontSize: 18, lineHeight: 26 },
+    longMeaning: { fontSize: 27 },
     backWord: {
       fontFamily: id === 'barrio' ? displayFace : undefined,
       color: colors.textPrimary,

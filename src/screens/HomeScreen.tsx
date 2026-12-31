@@ -4,9 +4,14 @@ import { readAdventures } from '../storage/adventures';
 import type { AdventureState } from '../adventures/state';
 import { ADVENTURES, resolveAdventure } from '../adventures/content';
 import AdventureEntry from '../components/AdventureEntry';
+import { FavoriteButton } from '../components/PhraseCard';
 import ThemeIcon from '../components/ThemeIcon';
 import CafeHomeContent from '../components/CafeHomeContent';
-import { deriveHomePresentation, HomePresentation } from '../utils/homePresentation';
+import {
+  currentStudyDeck,
+  deriveHomePresentation,
+  HomePresentation,
+} from '../utils/homePresentation';
 import Pressable from '../components/ThemedPressable';
 import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
 import { AppTheme } from '../styles/appTheme';
@@ -19,7 +24,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { radius } from '../styles/theme';
 import { useDeck } from '../hooks/useDeck';
 import { useNavigation } from '@react-navigation/native';
-import { getDailyProgress, getStreakState, getLastStudyDay } from '../storage/storage';
+import { sameStudySession, type LastStudySession } from '../storage/studySession';
+import {
+  getDailyProgress,
+  getStreakState,
+  getLastStudyDay,
+  getLastStudySession,
+} from '../storage/storage';
 import { Deck } from '../types';
 import { useFocusedAsync } from '../hooks/useFocusedAsync';
 import { useLanguage } from '../context/LanguageContext';
@@ -99,8 +110,8 @@ type DeckWithDue = Deck & {
 };
 
 async function loadHomeProgress() {
-  const [daily, streak, prefs, events, plan, timings, lastStudyDay, adventures] = await Promise.all(
-    [
+  const [daily, streak, prefs, events, plan, timings, lastStudyDay, session, adventures] =
+    await Promise.all([
       getDailyProgress(),
       getStreakState(),
       getPrefs(),
@@ -108,11 +119,11 @@ async function loadHomeProgress() {
       readDailyPlan(),
       readActivityTimings(),
       getLastStudyDay(),
+      getLastStudySession(),
       readAdventures()
         .then((state) => ({ state, error: false }))
         .catch(() => ({ state: undefined, error: true })),
-    ],
-  );
+    ]);
   const now = Date.now();
   const today = localDayKey(new Date(now));
   const happenedToday = (timestamp: number) =>
@@ -139,6 +150,7 @@ async function loadHomeProgress() {
     plan,
     timings,
     lastStudyDay,
+    session,
     adventures,
   };
 }
@@ -187,6 +199,7 @@ export default function HomeScreen() {
     plan: undefined as DailyPlan | undefined,
     timings: [] as ActivityTimingSample[],
     lastStudyDay: undefined as string | undefined,
+    session: undefined as LastStudySession | undefined,
     adventures: { state: undefined as AdventureState | undefined, error: false },
   });
   const { count: dailyCount, target: dailyTarget, streak, freezes } = activity;
@@ -255,8 +268,17 @@ export default function HomeScreen() {
   );
 
   const dailyGoalProgress = dailyTarget > 0 ? Math.min(dailyCount / dailyTarget, 1) : 0;
-  const dailyGoalLabel =
-    dailyTarget > 0 ? `${Math.min(dailyCount, dailyTarget)}/${dailyTarget}` : `${dailyCount}`;
+  const dailyGoalLabel = t('progress.dailySub', { count: dailyCount, target: dailyTarget });
+  const streakLabel = [
+    t(streak === 1 ? 'home.barrio.streakOne' : 'home.barrio.streakMany', { count: streak }),
+    ...(freezes > 0
+      ? [
+          t(freezes === 1 ? 'home.barrio.freezesOne' : 'home.barrio.freezesMany', {
+            count: freezes,
+          }),
+        ]
+      : []),
+  ].join(', ');
   const dueCardLabel = t('home.dueLabel', {
     count: totalDue.toLocaleString(),
     plural: totalDue === 1 ? '' : 's',
@@ -387,6 +409,44 @@ export default function HomeScreen() {
     }
   };
 
+  const savedDeck = currentStudyDeck(
+    decks || [],
+    activity.session,
+    activity.now,
+    newAvailableToday,
+  );
+  const resumeStudy = async (session: LastStudySession) => {
+    lastStartIntent.current = undefined;
+    starting.current = true;
+    setStudyStarting(true);
+    setStudyStartError(false);
+    try {
+      const fresh = await loadHomeProgress();
+      if (nav.isFocused?.() === false) return;
+      if (
+        !sameStudySession(fresh.session, session) ||
+        (fresh.plan &&
+          (fresh.plan.phase !== 'complete' ||
+            fresh.plan.day === localDayKey(new Date(fresh.now)))) ||
+        !currentStudyDeck(
+          decks,
+          fresh.session,
+          fresh.now,
+          Math.max(0, fresh.newLimit - fresh.newIntroduced),
+        )
+      ) {
+        setReadAttempt((value) => value + 1);
+        return;
+      }
+      nav.navigate('Study', { resumeStudySession: session });
+    } catch {
+      setStudyStartError(true);
+    } finally {
+      starting.current = false;
+      setStudyStarting(false);
+    }
+  };
+
   const cafeModel = deriveHomePresentation({
     ready,
     loaded: activity.loaded,
@@ -395,6 +455,10 @@ export default function HomeScreen() {
     plan: activity.plan,
     response,
     nextVisit,
+    savedReview:
+      savedDeck && activity.session
+        ? { session: activity.session, deckName: getDeckDisplayName(savedDeck, language) }
+        : undefined,
     recommendation,
     recommendedDeck,
     totalCards: (decks || []).reduce((sum, deck) => sum + deck.cards.length, 0),
@@ -436,13 +500,15 @@ export default function HomeScreen() {
     setPendingPresentation({ ...presentation, startError: false });
     const retryIntent = studyStartError ? lastStartIntent.current : undefined;
     const operation =
-      presentation.action === 'openVisit'
-        ? startVisit(presentation.visit.id)
-        : retryIntent?.kind === 'study'
-          ? startStudy(retryIntent.deckId, retryIntent.bounded)
-          : retryIntent?.kind === 'plan' || activity.plan || response
-            ? startPlan()
-            : startStudy(recommendedDeck?.id, true);
+      presentation.action === 'resumeStudy'
+        ? resumeStudy(presentation.session)
+        : presentation.action === 'openVisit'
+          ? startVisit(presentation.visit.id)
+          : retryIntent?.kind === 'study'
+            ? startStudy(retryIntent.deckId, retryIntent.bounded)
+            : retryIntent?.kind === 'plan' || activity.plan || response
+              ? startPlan()
+              : startStudy(recommendedDeck?.id, true);
     void operation.finally(() => {
       setPendingPresentation(undefined);
     });
@@ -481,7 +547,6 @@ export default function HomeScreen() {
     >
       {activity.loaded && !error && (
         <>
-          {(activity.reminderSuccess || completedToday) && <ReminderOffer />}
           {hasSituations && (
             <Pressable
               accessibilityRole="button"
@@ -493,50 +558,59 @@ export default function HomeScreen() {
             </Pressable>
           )}
           <View style={styles.todayCard}>
-            <Text accessibilityRole="header" style={styles.sectionTitle}>
-              {t('home.cafe.details')}
-            </Text>
             <View style={[styles.todayHeader, largeText && styles.stackedHeader]}>
               <View style={styles.todaySummary}>
-                <Text style={styles.eyebrow}>{t('home.today')}</Text>
-                {largeText ? (
-                  <View accessible accessibilityLabel={dueCardLabel}>
-                    <Text style={styles.todayTitle} accessible={false}>
-                      {totalDue.toLocaleString()}
-                    </Text>
-                    <Text style={styles.todayDueUnit} accessible={false}>
-                      {t('home.dueUnit', { plural: totalDue === 1 ? '' : 's' })}
-                    </Text>
-                  </View>
-                ) : (
-                  <Text style={styles.todayTitle}>{dueCardLabel}</Text>
-                )}
-                <Text style={styles.todaySub}>{dueCardSub}</Text>
-                <Text style={styles.todaySub}>
-                  {t('home.newInLibrary', { count: totalNew.toLocaleString() })}
+                <Text accessibilityRole="header" style={styles.sectionTitle}>
+                  {t('progress.todayGoal')}
                 </Text>
-                {activity.loaded && !error && (
-                  <Text style={styles.todaySub}>
-                    {t('home.newAvailableToday', { count: newAvailableToday })}
+                <Text style={styles.goalValue} accessible={false}>
+                  {dailyGoalLabel}
+                </Text>
+              </View>
+              {(streak > 0 || freezes > 0) && (
+                <View style={styles.streakPill}>
+                  <Text style={styles.streakText} accessibilityLabel={streakLabel}>
+                    🔥 {streak}
+                    {freezes > 0 ? `  🧊${freezes}` : ''}
                   </Text>
-                )}
-              </View>
-              <View style={styles.streakPill}>
-                <Text style={styles.streakText}>
-                  🔥 {streak}
-                  {freezes > 0 ? `  🧊${freezes}` : ''}
-                </Text>
-              </View>
+                </View>
+              )}
+            </View>
+            <View
+              style={styles.goalTrack}
+              accessible
+              accessibilityRole="progressbar"
+              accessibilityLabel={t('progress.todayGoal')}
+              accessibilityValue={{
+                min: 0,
+                max: 100,
+                now: Math.round(dailyGoalProgress * 100),
+                text: dailyGoalLabel,
+              }}
+            >
+              <View style={[styles.goalFill, { width: `${dailyGoalProgress * 100}%` }]} />
             </View>
 
-            <View style={styles.goalPanel}>
-              <View style={[styles.goalHeader, largeText && styles.stackedHeader]}>
-                <Text style={styles.goalLabel}>{t('home.dailyGoal')}</Text>
-                <Text style={styles.goalValue}>{dailyGoalLabel}</Text>
-              </View>
-              <View style={styles.goalTrack}>
-                <View style={[styles.goalFill, { width: `${dailyGoalProgress * 100}%` }]} />
-              </View>
+            <View style={styles.workload}>
+              {largeText ? (
+                <View accessible accessibilityLabel={dueCardLabel}>
+                  <Text style={styles.todayTitle} accessible={false}>
+                    {totalDue.toLocaleString()}
+                  </Text>
+                  <Text style={styles.todayTitle} accessible={false}>
+                    {t('home.dueUnit', { plural: totalDue === 1 ? '' : 's' })}
+                  </Text>
+                </View>
+              ) : (
+                <Text style={styles.todayTitle}>{dueCardLabel}</Text>
+              )}
+              {totalDue > 0 && <Text style={styles.todaySub}>{dueCardSub}</Text>}
+              <Text style={styles.todaySub}>
+                {t('home.newAvailableToday', { count: newAvailableToday })}
+              </Text>
+              <Text style={styles.todaySub}>
+                {t('home.newInLibrary', { count: totalNew.toLocaleString() })}
+              </Text>
             </View>
 
             {recommendation?.catchUp && !unfinishedPlan && !completedToday && (
@@ -565,28 +639,37 @@ export default function HomeScreen() {
           </View>
           {wordOfDay ? (
             <View style={styles.wordCard}>
-              <View style={styles.wordHeader}>
-                <Text style={styles.wordEyebrow}>{t('home.wordOfDay')}</Text>
-                <Pressable
-                  style={[
-                    styles.wordAudioButton,
-                    appTheme.id === 'barrio' && { backgroundColor: colors.audioSurface },
-                  ]}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${t('common.listen')}: ${wordOfDay.card.front}`}
-                  onPress={() => void speakCard(wordOfDay.card)}
-                >
-                  {appTheme.id === 'classic' ? (
-                    <Text style={styles.wordAudioIcon}>🔊</Text>
-                  ) : (
-                    <ThemeIcon name="audio" size={15} color={colors.audioText} />
+              <View style={[styles.wordHeader, largeText && styles.stackedHeader]}>
+                <View style={styles.wordSource}>
+                  <Text style={styles.wordEyebrow}>{t('home.wordOfDay')}</Text>
+                  {!!wordOfDay.deckName && (
+                    <Text style={styles.wordDeck}>{wordOfDay.deckName}</Text>
                   )}
-                </Pressable>
+                </View>
+                <View style={styles.wordButtons}>
+                  <Pressable
+                    style={[
+                      styles.wordAudioButton,
+                      appTheme.id === 'barrio' && { backgroundColor: colors.audioSurface },
+                    ]}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${t('common.listen')}: ${wordOfDay.card.front}`}
+                    onPress={() => void speakCard(wordOfDay.card)}
+                  >
+                    {appTheme.id === 'classic' ? (
+                      <Text style={styles.wordAudioIcon}>🔊</Text>
+                    ) : (
+                      <ThemeIcon name="audio" size={15} color={colors.audioText} />
+                    )}
+                  </Pressable>
+                  <FavoriteButton card={wordOfDay.card} deckId={wordOfDay.deckId} />
+                </View>
               </View>
-              <Text style={styles.wordFront}>{wordOfDay.card.front}</Text>
-              <Text style={styles.wordBack}>
+              <Text accessibilityLanguage="es-CO" style={styles.wordFront}>
+                {wordOfDay.card.front}
+              </Text>
+              <Text accessibilityLanguage="en-US" style={styles.wordBack}>
                 {wordOfDay.card.back}
-                {wordOfDay.deckName ? ` • ${wordOfDay.deckName}` : ''}
               </Text>
             </View>
           ) : null}
@@ -624,47 +707,55 @@ export default function HomeScreen() {
               <Pressable
                 accessibilityRole="button"
                 style={[styles.quickAction, largeText && styles.quickActionStacked]}
+                accessibilityLabel={t('home.tool.quiz')}
                 onPress={() => nav.navigate('Quiz')}
               >
-                <Text style={styles.quickActionIcon}>🎯</Text>
+                <ThemeIcon name="quiz" size={20} color={colors.brand} />
                 <Text style={styles.quickActionLabel}>{t('home.tool.quiz')}</Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
                 style={[styles.quickAction, largeText && styles.quickActionStacked]}
+                accessibilityLabel={t('home.tool.difficult')}
                 onPress={() => nav.navigate('DifficultWords')}
               >
-                <Text style={styles.quickActionIcon}>↻</Text>
+                <ThemeIcon name="retry" size={20} color={colors.brand} />
                 <Text style={styles.quickActionLabel}>{t('home.tool.difficult')}</Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
                 style={[styles.quickAction, largeText && styles.quickActionStacked]}
+                accessibilityLabel={t('home.tool.phrases')}
                 onPress={() => nav.navigate('Phrases')}
               >
-                <Text style={styles.quickActionIcon}>🗣️</Text>
+                <ThemeIcon name="phrases" size={20} color={colors.brand} />
                 <Text style={styles.quickActionLabel}>{t('home.tool.phrases')}</Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
                 style={[styles.quickAction, largeText && styles.quickActionStacked]}
+                accessibilityLabel={t('home.tool.addCard')}
                 onPress={() => nav.navigate('AddCard')}
               >
-                <Text style={styles.quickActionIcon}>＋</Text>
+                <ThemeIcon name="add" size={20} color={colors.brand} />
                 <Text style={styles.quickActionLabel}>{t('home.tool.addCard')}</Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
                 style={[styles.quickAction, largeText && styles.quickActionStacked]}
+                accessibilityLabel={t('home.barrio.favorites')}
                 onPress={() => nav.navigate('Phrasebook')}
               >
+                <ThemeIcon name="saved" size={20} color={colors.brand} />
                 <Text style={styles.quickActionLabel}>{t('home.barrio.favorites')}</Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
                 style={[styles.quickAction, largeText && styles.quickActionStacked]}
+                accessibilityLabel={t('home.barrio.explore')}
                 onPress={() => nav.navigate('Explore')}
               >
+                <ThemeIcon name="decks" size={20} color={colors.brand} />
                 <Text style={styles.quickActionLabel}>{t('home.barrio.explore')}</Text>
               </Pressable>
             </View>
@@ -672,15 +763,15 @@ export default function HomeScreen() {
 
           <View style={styles.section}>
             <View style={[styles.sectionHeader, largeText && styles.stackedHeader]}>
-              <View style={styles.sectionHeading}>
-                <Text style={styles.sectionTitle}>{t('home.dueDecks')}</Text>
-                <Text style={styles.sectionSub}>
-                  {quickDecks.length > 0 ? t('home.dueDecksSub') : t('home.noDueDecksSub')}
-                </Text>
-              </View>
+              {quickDecks.length > 0 && (
+                <View style={styles.sectionHeading}>
+                  <Text style={styles.sectionTitle}>{t('home.dueDecks')}</Text>
+                  <Text style={styles.sectionSub}>{t('home.dueDecksSub')}</Text>
+                </View>
+              )}
               <Pressable
                 accessibilityRole="button"
-                style={[styles.browseAction, largeText && styles.browseActionLarge]}
+                style={[styles.browseAction, !quickDecks.length && styles.browseWide]}
                 onPress={browseTopics}
                 disabled={studyStarting}
               >
@@ -688,7 +779,7 @@ export default function HomeScreen() {
               </Pressable>
             </View>
 
-            {quickDecks.length > 0 ? (
+            {quickDecks.length > 0 && (
               <View style={styles.dueDeckList}>
                 {quickDecks.map((deck) => {
                   const color = CATEGORY_COLORS[deck.cat] ?? colors.mutedInk;
@@ -741,15 +832,10 @@ export default function HomeScreen() {
                   );
                 })}
               </View>
-            ) : (
-              <View style={styles.emptyDueState}>
-                <Text style={styles.emptyTitle}>{t('home.allCaughtUp')}</Text>
-                <Text style={styles.emptyText}>
-                  {t(totalNew > 0 ? 'home.newSeparate' : 'home.emptyDueText')}
-                </Text>
-              </View>
             )}
           </View>
+          {/* Permission checks finish asynchronously. Keep visible study actions in place. */}
+          {(activity.reminderSuccess || completedToday) && <ReminderOffer />}
         </>
       )}
     </CafeHomeContent>
@@ -805,25 +891,23 @@ const makeStyles = ({ colors }: AppTheme) =>
       alignItems: 'flex-start',
       gap: 12,
     },
-    eyebrow: {
-      color: colors.brand,
-      fontSize: 12,
-      fontWeight: '800',
-      textTransform: 'uppercase',
-    },
-    todaySummary: { flex: 1, minWidth: 0 },
+    todaySummary: { flexShrink: 1, minWidth: 0, gap: 4 },
     stackedHeader: { flexDirection: 'column', alignItems: 'stretch', gap: 8 },
-    todayDueUnit: { color: colors.textPrimary, fontSize: 18, fontWeight: '700' },
+    workload: {
+      gap: 3,
+      paddingTop: 14,
+      borderTopWidth: 1,
+      borderTopColor: colors.panelEdge,
+    },
     todayTitle: {
       color: colors.textPrimary,
-      fontSize: 30,
-      fontWeight: '800',
-      lineHeight: 34,
+      fontSize: 16,
+      fontWeight: '700',
       fontVariant: ['tabular-nums'],
     },
     todaySub: { color: colors.textSecondary, fontSize: 13, marginTop: 1 },
     streakPill: {
-      flexShrink: 0,
+      alignSelf: 'flex-start',
       backgroundColor: colors.surfaceElevated,
       borderRadius: radius.full,
       borderWidth: 1,
@@ -836,22 +920,10 @@ const makeStyles = ({ colors }: AppTheme) =>
       fontSize: 13,
       fontWeight: '800',
     },
-    goalPanel: {
-      backgroundColor: colors.subtlePanel,
-      borderRadius: 12,
-      padding: 12,
-      gap: 8,
-    },
-    goalHeader: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-    },
-    goalLabel: { color: colors.textSecondary, fontSize: 13, fontWeight: '700' },
     goalValue: {
-      color: colors.textPrimary,
-      fontSize: 13,
-      fontWeight: '800',
+      color: colors.textSecondary,
+      fontSize: 15,
+      lineHeight: 21,
       fontVariant: ['tabular-nums'],
     },
     goalTrack: {
@@ -895,6 +967,9 @@ const makeStyles = ({ colors }: AppTheme) =>
       justifyContent: 'space-between',
       gap: 12,
     },
+    wordSource: { flexShrink: 1, gap: 3 },
+    wordDeck: { color: colors.textSecondary, fontSize: 13 },
+    wordButtons: { flexDirection: 'row', gap: 10 },
     wordEyebrow: {
       flexShrink: 1,
       color: colors.brand,
@@ -912,7 +987,7 @@ const makeStyles = ({ colors }: AppTheme) =>
     },
     wordAudioIcon: { fontSize: 15 },
     wordFront: { color: colors.textPrimary, fontSize: 22, fontWeight: '900' },
-    wordBack: { color: colors.textSecondary, fontSize: 13, lineHeight: 18 },
+    wordBack: { color: colors.textSecondary, fontSize: 16, lineHeight: 22 },
 
     situationLink: {
       marginHorizontal: 16,
@@ -942,11 +1017,6 @@ const makeStyles = ({ colors }: AppTheme) =>
       borderColor: colors.panelEdge,
       borderRadius: 11,
     },
-    quickActionIcon: {
-      color: colors.brand,
-      fontSize: 18,
-      fontWeight: '800',
-    },
     quickActionLabel: {
       flexShrink: 1,
       textAlign: 'center',
@@ -965,11 +1035,11 @@ const makeStyles = ({ colors }: AppTheme) =>
       gap: 12,
     },
     sectionHeading: { minWidth: 0, flexShrink: 1 },
-    browseAction: { minWidth: 0, flexShrink: 1 },
-    browseActionLarge: { minHeight: 48, justifyContent: 'center' },
+    browseAction: { minWidth: 0, minHeight: 48, flexShrink: 1, justifyContent: 'center' },
+    browseWide: { width: '100%', alignItems: 'center' },
     sectionTitle: { color: colors.textPrimary, fontSize: 17, fontWeight: '800' },
     sectionSub: { color: colors.textSecondary, fontSize: 12, marginTop: 2 },
-    browseLink: { color: colors.brand, fontSize: 12, fontWeight: '800' },
+    browseLink: { color: colors.brand, fontSize: 15, fontWeight: '800' },
     dueDeckList: { gap: 8 },
 
     deckRow: {
@@ -1000,14 +1070,4 @@ const makeStyles = ({ colors }: AppTheme) =>
       paddingVertical: 3,
     },
     duePillText: { color: colors.restoreDanger, fontSize: 11, fontWeight: '700' },
-    emptyDueState: {
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.panelEdge,
-      borderRadius: 14,
-      padding: 16,
-      gap: 4,
-    },
-    emptyTitle: { color: colors.textPrimary, fontSize: 15, fontWeight: '800' },
-    emptyText: { color: colors.textSecondary, fontSize: 13, lineHeight: 18 },
   });

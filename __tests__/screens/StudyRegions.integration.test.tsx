@@ -7,7 +7,7 @@ import {
 } from '../../src/utils/deckCategories';
 import { cardMatchesRegion, REGION_FILTERS, REGION_LABEL_KEYS } from '../../src/utils/regions';
 import React from 'react';
-import { render, waitFor, fireEvent, screen } from '@testing-library/react-native';
+import { render, waitFor, fireEvent, screen, within } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DeckProvider } from '../../src/context/DeckContext';
 import StudyScreen from '../../src/screens/StudyScreen';
@@ -44,7 +44,7 @@ beforeEach(async () => {
 
 async function select(label: string) {
   fireEvent.press(await screen.findByTestId('study-region-filter'));
-  const chip = screen.getByRole('button', { name: label });
+  const chip = within(screen.getByTestId('region-filters')).getByRole('button', { name: label });
   await waitFor(() => expect(chip).not.toBeDisabled());
   fireEvent.press(chip);
 }
@@ -167,9 +167,11 @@ it.each([false, true])(
       } else {
         fireEvent.press(screen.getByTestId('study-region-filter'));
         for (const { id } of REGION_FILTERS) {
-          expect(!!screen.queryByRole('button', { name: t[REGION_LABEL_KEYS[id]] })).toBe(
-            regions.some((r) => r.id === id),
-          );
+          expect(
+            !!within(screen.getByTestId('region-filters')).queryByRole('button', {
+              name: t[REGION_LABEL_KEYS[id]],
+            }),
+          ).toBe(regions.some((r) => r.id === id));
         }
         fireEvent.press(screen.getByTestId('study-region-filter'));
         for (const { id } of [...regions.slice(1), regions[0]]) {

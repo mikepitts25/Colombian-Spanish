@@ -1,4 +1,8 @@
-import { deriveHomePresentation, HomePresentationInput } from '../../src/utils/homePresentation';
+import {
+  currentStudyDeck,
+  deriveHomePresentation,
+  HomePresentationInput,
+} from '../../src/utils/homePresentation';
 import { DailyPlan, validateDailyPlanEnvelope } from '../../src/storage/dailyPlanSchema';
 import { translate, translations } from '../../src/i18n/translations';
 
@@ -191,4 +195,42 @@ test('Home translation consumers have both languages and interpolate honest rema
   expect(translate('en', 'home.barrio.readErrorBody')).toBe(
     'Try loading your plan again before starting practice.',
   );
+});
+
+test('resumes only a current, fully accessible queue and leaves the original queue untouched', () => {
+  const session = plan().review!.session;
+  const card = {
+    id: 'b',
+    front: 'hola',
+    back: 'hello',
+    createdAt: 0,
+    due: 0,
+    reps: 0,
+    interval: 0,
+    ease: 2.5,
+  };
+  const due = { ...card, id: 'c', reps: 1, interval: 1, due: now };
+  const deck = { id: 'd', name: 'Greetings', cards: [card, due] };
+  const serialized = JSON.stringify(session);
+  expect(currentStudyDeck([deck], session, now, 1)).toBe(deck);
+  expect(currentStudyDeck([deck], session, now, 0)).toBeUndefined();
+  expect(currentStudyDeck([deck], session, now + 86400000, 1)).toBeUndefined();
+  expect(currentStudyDeck([deck], session, now - 1, 1)).toBeUndefined();
+  expect(currentStudyDeck([], session, now, 1)).toBeUndefined();
+  expect(currentStudyDeck([{ ...deck, cards: [due] }], session, now, 1)).toBeUndefined();
+  expect(
+    currentStudyDeck([{ ...deck, cards: [card, { ...due, due: now + 1 }] }], session, now, 1),
+  ).toBeUndefined();
+  const savedReview = { session, deckName: deck.name };
+  expect(deriveHomePresentation({ ...base, savedReview })).toMatchObject({
+    kind: 'reviewResume',
+    action: 'resumeStudy',
+    remainingCards: 2,
+    session,
+  });
+  expect(deriveHomePresentation({ ...base, savedReview, plan: plan() })).toMatchObject({
+    kind: 'reviewResume',
+    action: 'existingStart',
+  });
+  expect(JSON.stringify(session)).toBe(serialized);
 });

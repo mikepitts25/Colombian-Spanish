@@ -83,7 +83,7 @@ it('leads with today’s checked quiz practice without crediting earlier observa
   await appendLearningEvent(observation('today', { occurredAt: Date.now() }));
   await appendLearningEvent(observation('past', { modality: 'recall', evidence: 'self-rated' }));
   const ui = render(<ProgressScreen />);
-  expect(await ui.findByRole('header', { name: 'Today you practiced' })).toBeTruthy();
+  expect(await ui.findByRole('header', { name: 'Today’s activity' })).toBeTruthy();
   expect(ui.getByText('You answered quiz questions.')).toBeTruthy();
   expect(ui.queryByText('You reviewed flashcards.')).toBeNull();
 });
@@ -178,7 +178,10 @@ it('shows all retained practice evidence and working next actions without an ina
   );
   await appendLearningEvent(observation('recall', { modality: 'recall', evidence: 'self-rated' }));
   const screen = render(<ProgressScreen />);
-  expect(await screen.findByText('Practice evidence')).toBeTruthy();
+  const toggle = await screen.findByRole('button', { name: 'Practice details', expanded: false });
+  expect(screen.queryByTestId('evidence-listening')).toBeNull();
+  fireEvent.press(toggle);
+  expect(screen.getByRole('button', { name: 'Practice details', expanded: true })).toBeTruthy();
   expect(screen.getByTestId('evidence-listening').props.children).toBe(
     'Checked answers: 1 / 1 correct',
   );
@@ -188,7 +191,7 @@ it('shows all retained practice evidence and working next actions without an ina
   expect(screen.getByTestId('self-rated-recall').props.children).toBe('Self-rated attempts: 1');
   expect(screen.getByText('No checked speaking results yet')).toBeTruthy();
   expect(screen.queryByText('🎉 Share')).toBeNull();
-  fireEvent.press(screen.getByRole('button', { name: 'Practice recognition' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Take a quiz' }));
   expect(mockNavigate).toHaveBeenLastCalledWith('Quiz');
   fireEvent.press(screen.getByRole('button', { name: 'Review flashcards' }));
   expect(mockNavigate).toHaveBeenLastCalledWith('Study');
@@ -208,7 +211,9 @@ it('exposes daily goal progress with an explicit percentage and study action', a
     now: 60,
     text: '3 of 5 cards studied',
   });
-  fireEvent.press(screen.getByRole('button', { name: '📖 Study more' }));
+  expect(screen.getByText('60%')).toBeTruthy();
+  expect(screen.queryByText('You reviewed flashcards.')).toBeNull();
+  fireEvent.press(screen.getByRole('button', { name: 'Study more' }));
   expect(mockNavigate).toHaveBeenLastCalledWith('Study');
 });
 
@@ -222,6 +227,7 @@ it('retains loaded evidence and working practice actions through live text-size 
   );
   const screen = render(<ProgressScreen />);
   try {
+    fireEvent.press(await screen.findByRole('button', { name: 'Practice details' }));
     expect(await screen.findByTestId('evidence-listening')).toHaveTextContent(
       'Checked answers: 1 / 1 correct',
     );

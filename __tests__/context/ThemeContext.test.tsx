@@ -67,6 +67,21 @@ test('isolated read-only consumers retain Classic without a provider', () => {
   expect(render(<Paint />).getByText('classic')).toBeTruthy();
 });
 
+test('a fresh System launch does not push a temporary dark preference into iOS', () => {
+  jest.spyOn(RN, 'useColorScheme').mockReturnValue('light');
+  const native = jest.spyOn(RN.Appearance, 'setColorScheme').mockImplementation(() => {});
+  const ui = render(
+    <ThemeProvider>
+      <Probe mount={() => () => {}} />
+    </ThemeProvider>,
+  );
+  expect(native).not.toHaveBeenCalled();
+  act(() => current.applySelection({ themeId: 'barrio', appearanceMode: 'system' }));
+  expect(ui.getByText('barrio:light')).toBeTruthy();
+  expect(native).not.toHaveBeenCalledWith('dark');
+  ui.unmount();
+});
+
 test('native dialogs follow the app override and System releases the app-only override', () => {
   jest.spyOn(RN, 'useColorScheme').mockReturnValue('light');
   const native = jest.spyOn(RN.Appearance, 'setColorScheme').mockImplementation(() => {});
@@ -76,6 +91,7 @@ test('native dialogs follow the app override and System releases the app-only ov
       <Probe mount={mount} />
     </ThemeProvider>,
   );
+  act(() => current.applySelection({ themeId: 'classic', appearanceMode: 'system' }));
   expect(native).toHaveBeenLastCalledWith('dark');
   act(() => current.applySelection({ themeId: 'barrio', appearanceMode: 'light' }));
   expect(native).toHaveBeenLastCalledWith('light');

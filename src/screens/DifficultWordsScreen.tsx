@@ -9,10 +9,12 @@ import { useNavigation } from '@react-navigation/native';
 
 import Flashcard from '../components/Flashcard';
 import { useDeck } from '../hooks/useDeck';
-import { selectDifficultCards, formatIntervalShort, previewInterval } from '../utils/srs';
+import { selectDifficultCards } from '../utils/srs';
+import { reviewTiming } from '../utils/reviewTiming';
 import { createLearningSessionId } from '../storage/learningEvents';
 import { AnswerAttempt, StaleGradeError } from '../storage/flashcardAnswer';
 import { FlashCard } from '../types';
+import { getDeckDisplayName } from '../utils/deckCategories';
 import { useLanguage } from '../context/LanguageContext';
 
 const GRADES = [
@@ -76,7 +78,7 @@ export default function DifficultWordsScreen() {
   const [gradeSaving, setGradeSaving] = useState(false);
   const { ready, decks, recordAnswer, reload } = useDeck();
   const nav = useNavigation<any>();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [reviewedCount, setReviewedCount] = useState(0);
   const [queueIds, setQueueIds] = useState<string[] | null>(null);
   const grading = useRef(false);
@@ -88,7 +90,7 @@ export default function DifficultWordsScreen() {
     const rows = (decks || []).flatMap((deck) =>
       (deck.cards || []).map((card) => ({
         deckId: deck.id,
-        deckName: deck.name,
+        deckName: getDeckDisplayName(deck, language),
         card,
       })),
     );
@@ -98,12 +100,18 @@ export default function DifficultWordsScreen() {
     return rows
       .filter((row) => selectedIds.has(row.card.id))
       .sort((a, b) => selectedIds.get(a.card.id)! - selectedIds.get(b.card.id)!);
-  }, [decks]);
+  }, [decks, language]);
 
   if (ready && queueIds === null) setQueueIds(eligibleRows.map((row) => row.card.id));
   const byId = new Map(
     (decks || []).flatMap((deck) =>
-      deck.cards.map((card) => [card.id, { card, deckId: deck.id, deckName: deck.name }] as const),
+      deck.cards.map(
+        (card) =>
+          [
+            card.id,
+            { card, deckId: deck.id, deckName: getDeckDisplayName(deck, language) },
+          ] as const,
+      ),
     ),
   );
   const remainingIds = (queueIds ?? []).filter((id) => byId.has(id));
@@ -276,25 +284,28 @@ export default function DifficultWordsScreen() {
         {gradeStatus}
         <View key={`grades-${fontScale}`} style={styles.gradeBar}>
           <View style={[styles.gradeButtons, largeText && styles.stacked]}>
-            {grades.map((g) => (
-              <Pressable
-                key={g.labelKey}
-                accessibilityRole="button"
-                accessibilityState={{ disabled: !!gradeError || gradeSaving }}
-                disabled={!!gradeError || gradeSaving}
-                style={[
-                  styles.gradeBtn,
-                  largeText && styles.noFlex,
-                  { backgroundColor: g.bg, borderColor: g.border },
-                ]}
-                onPress={() => grade(g.q)}
-              >
-                <Text style={[styles.gradeBtnLabel, { color: g.color }]}>{t(g.labelKey)}</Text>
-                <Text style={[styles.gradeBtnInterval, { color: g.color }]}>
-                  {formatIntervalShort(previewInterval(current.card, g.q))}
-                </Text>
-              </Pressable>
-            ))}
+            {grades.map((g) => {
+              const timing = reviewTiming(current.card, g.q, language);
+              return (
+                <Pressable
+                  key={g.labelKey}
+                  accessibilityLabel={t(g.labelKey)}
+                  accessibilityHint={timing.spoken}
+                  accessibilityRole="button"
+                  accessibilityState={{ disabled: !!gradeError || gradeSaving }}
+                  disabled={!!gradeError || gradeSaving}
+                  style={[
+                    styles.gradeBtn,
+                    largeText && styles.noFlex,
+                    { backgroundColor: g.bg, borderColor: g.border },
+                  ]}
+                  onPress={() => grade(g.q)}
+                >
+                  <Text style={[styles.gradeBtnLabel, { color: g.color }]}>{t(g.labelKey)}</Text>
+                  <Text style={[styles.gradeBtnInterval, { color: g.color }]}>{timing.short}</Text>
+                </Pressable>
+              );
+            })}
           </View>
         </View>
       </ScrollView>

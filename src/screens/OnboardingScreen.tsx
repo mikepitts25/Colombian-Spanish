@@ -1,5 +1,10 @@
 import Pressable from '../components/ThemedPressable';
-import { useThemedStyles } from '../context/ThemeContext';
+import BarrioHeader, { displayFace } from '../components/BarrioHeader';
+import ThemeIcon from '../components/ThemeIcon';
+import { ExampleLines } from '../components/PhraseCard';
+import { speakCard } from '../services/tts';
+import { canSuggestCard } from '../utils/wordOfDay';
+import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
 import { AppTheme } from '../styles/appTheme';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -92,6 +97,7 @@ type FirstPractice =
       kind: 'study';
       deck: Deck;
       cardLimit: number;
+      cardCount: number;
       newLimit: number;
       minutes: number;
       region: HomeRegion;
@@ -158,6 +164,7 @@ export function chooseOnboardingPractice(
     kind: 'study',
     deck,
     cardLimit: recommendation.cardLimit,
+    cardCount: recommendation.cardCount,
     newLimit: recommendation.newLimit,
     minutes: recommendation.estimatedMinutes,
     region: preferredRegion,
@@ -173,10 +180,14 @@ export default function OnboardingScreen({
   route?: { params?: { handoff?: OnboardingHandoff } };
 } = {}) {
   const styles = useThemedStyles(makeStyles);
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, width } = useWindowDimensions();
+  const { colors } = useAppTheme();
   const nav = useNavigation<any>();
   const { t, language, setLanguage } = useLanguage();
   const { ready, decks } = useDeck();
+  const greeting = decks
+    .find((deck) => deck.id === 'deck-greetings')
+    ?.cards.find((card) => card.id === '0217' && canSuggestCard(card));
   const recovered = route?.params?.handoff;
   const [languageChosen, setLanguageChosen] = useState(!!recovered);
   const [languageError, setLanguageError] = useState(false);
@@ -347,14 +358,22 @@ export default function OnboardingScreen({
     <>
       {practice.kind === 'cafe' && <Text style={styles.questionSub}>{practiceName}</Text>}
       {practice.kind === 'study' && (
-        <Text style={styles.questionSub}>
-          {t(
-            practice.regionalFallback ? 'onboarding.regionalFallback' : 'onboarding.practiceTime',
-            {
+        <View style={styles.round}>
+          <Text style={styles.roundSummary}>
+            {t(practice.cardCount === 1 ? 'onboarding.practiceOne' : 'onboarding.practiceTime', {
+              count: practice.cardCount,
               minutes: practice.minutes,
-            },
-          )}
-        </Text>
+            })}
+          </Text>
+          <Text style={styles.roundHint}>
+            {t(
+              practice.regionalFallback ? 'onboarding.regionalFallback' : 'onboarding.welcome.sub',
+              {
+                minutes: practice.minutes,
+              },
+            )}
+          </Text>
+        </View>
       )}
       {practice.kind === 'home' && (
         <Text style={styles.questionSub}>{t('onboarding.practiceEmpty')}</Text>
@@ -394,6 +413,8 @@ export default function OnboardingScreen({
             <View style={styles.welcomeArt}>
               <Image
                 accessible={false}
+                accessibilityElementsHidden
+                importantForAccessibility="no"
                 style={{ width: '100%', height: '100%' }}
                 source={require('../../assets/cafe/morning.jpg')}
               />
@@ -448,27 +469,49 @@ export default function OnboardingScreen({
   return (
     <SafeAreaView style={styles.wrap}>
       <ScrollView
-        key={fontScale}
-        contentContainerStyle={styles.scroll}
+        key={`${fontScale}-${step}`}
+        contentContainerStyle={[styles.scroll, step === 0 && styles.introduction]}
         showsVerticalScrollIndicator={false}
       >
         {step === 0 ? (
           <>
-            <View style={styles.hero}>
-              <Text accessibilityRole="header" style={styles.heroTitle}>
-                {t('onboarding.welcome.title')}
-              </Text>
-              <Text style={styles.heroSub}>{t('onboarding.welcome.sub')}</Text>
-            </View>
+            <BarrioHeader>{t('onboarding.welcome.title')}</BarrioHeader>
+            {greeting && !selectedHandoff && (
+              <View style={styles.greetingCard}>
+                <Text style={styles.eyebrow}>{t('onboarding.greeting.context')}</Text>
+                <View style={styles.greetingRow}>
+                  <View style={{ flex: 1 }}>
+                    <Text accessibilityLanguage="es-CO" style={styles.greetingWord}>
+                      {greeting.front}
+                    </Text>
+                    <Text accessibilityLanguage="en-US" style={styles.greetingMeaning}>
+                      {greeting.back}
+                    </Text>
+                  </View>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t('phrases.playLabel', { phrase: greeting.front })}
+                    onPress={() => void speakCard(greeting)}
+                    style={({ pressed }) => [
+                      styles.audio,
+                      pressed && { backgroundColor: colors.surfacePressed },
+                    ]}
+                  >
+                    <ThemeIcon name="audio" size={22} color={colors.audioText} />
+                  </Pressable>
+                </View>
+                <ExampleLines example={greeting.example} />
+              </View>
+            )}
             {invitation}
             {!selectedHandoff && (
               <Pressable
                 accessibilityRole="button"
                 disabled={saving || saveError}
-                style={styles.backBtn}
+                style={styles.personalize}
                 onPress={() => setStep(1)}
               >
-                <Text style={styles.backBtnText}>{t('onboarding.personalize')}</Text>
+                <Text style={styles.personalizeText}>{t('onboarding.personalize')}</Text>
               </Pressable>
             )}
             {!selectedHandoff && (
@@ -552,12 +595,18 @@ export default function OnboardingScreen({
                   {t('onboarding.goal.title')}
                 </Text>
                 <Text style={styles.questionSub}>{t('onboarding.goal.sub')}</Text>
-                <View style={[styles.goalRow, fontScale >= 1.4 && styles.goalList]}>
+                <View
+                  style={[styles.goalRow, (fontScale >= 1.25 || width < 400) && styles.goalList]}
+                >
                   {GOALS.map((g) => (
                     <Pressable
                       key={g.value}
                       accessibilityRole="radio"
-                      style={[styles.goalBtn, goal === g.value && styles.goalBtnActive]}
+                      style={[
+                        styles.goalBtn,
+                        (fontScale >= 1.25 || width < 400) && styles.goalExpanded,
+                        goal === g.value && styles.goalBtnActive,
+                      ]}
                       disabled={saving || saveError}
                       accessibilityState={{ checked: goal === g.value }}
                       onPress={() => setGoal(g.value)}
@@ -602,11 +651,49 @@ export default function OnboardingScreen({
   );
 }
 
-const makeStyles = ({ colors }: AppTheme) =>
+const makeStyles = ({ colors, id }: AppTheme) =>
   StyleSheet.create({
     wrap: { flex: 1, backgroundColor: colors.bg },
     saveError: { color: colors.textPrimary, marginVertical: 8 },
-    scroll: { padding: 20, paddingBottom: 24 },
+    scroll: { width: '100%', maxWidth: 620, alignSelf: 'center', padding: 20, paddingBottom: 24 },
+    introduction: { flexGrow: 1, justifyContent: 'center' },
+    greetingCard: {
+      borderRadius: 22,
+      borderWidth: 1,
+      borderColor: colors.panelEdge,
+      backgroundColor: colors.surface,
+      padding: 20,
+      marginTop: 6,
+      gap: 8,
+    },
+    eyebrow: { fontSize: 13, fontWeight: '700', letterSpacing: 0.6, color: colors.terracotta },
+    greetingRow: { flexDirection: 'row', gap: 10, alignItems: 'center' },
+    greetingWord: {
+      color: colors.textPrimary,
+      fontFamily: id === 'barrio' ? displayFace : undefined,
+      fontSize: 32,
+      fontWeight: '800',
+    },
+    greetingMeaning: { color: colors.textSecondary, marginTop: 5, fontSize: 19 },
+    audio: {
+      width: 52,
+      height: 52,
+      borderRadius: 26,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.audioSurface,
+    },
+    round: { gap: 7, marginTop: 24, marginBottom: 16 },
+    roundSummary: { color: colors.textPrimary, fontWeight: '700', fontSize: 17 },
+    roundHint: { color: colors.textSecondary, fontSize: 16, lineHeight: 23 },
+    personalize: {
+      minHeight: 50,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginTop: 8,
+      padding: 10,
+    },
+    personalizeText: { color: colors.brand, fontWeight: '700', fontSize: 16, textAlign: 'center' },
 
     welcome: {
       width: '100%',
@@ -623,8 +710,13 @@ const makeStyles = ({ colors }: AppTheme) =>
       borderRadius: 24,
       marginBottom: 14,
     },
-    hero: { alignItems: 'center', gap: 6, marginBottom: 20, marginTop: 10 },
-    heroTitle: { color: colors.textPrimary, fontSize: 26, fontWeight: '900', textAlign: 'center' },
+    heroTitle: {
+      color: colors.textPrimary,
+      fontFamily: id === 'barrio' ? displayFace : undefined,
+      fontSize: 30,
+      fontWeight: '800',
+      textAlign: 'center',
+    },
     heroSub: { color: colors.textSecondary, fontSize: 14, textAlign: 'center', lineHeight: 20 },
 
     stepLabel: {
@@ -636,7 +728,7 @@ const makeStyles = ({ colors }: AppTheme) =>
       marginBottom: 6,
     },
     question: { color: colors.textPrimary, fontSize: 22, fontWeight: '800', marginBottom: 6 },
-    questionSub: { color: colors.textSecondary, fontSize: 13, lineHeight: 18, marginBottom: 10 },
+    questionSub: { color: colors.textSecondary, fontSize: 15, lineHeight: 21, marginBottom: 10 },
 
     optionList: { gap: 10, marginTop: 10 },
     option: {
@@ -672,10 +764,17 @@ const makeStyles = ({ colors }: AppTheme) =>
       borderWidth: 1.5,
       borderColor: colors.border,
     },
+    goalExpanded: { flex: 0, minHeight: 56, flexDirection: 'row', gap: 18, paddingHorizontal: 20 },
     goalBtnActive: { backgroundColor: colors.brand, borderColor: colors.brand },
     goalValue: { color: colors.textSecondary, fontSize: 22, fontWeight: '800' },
     goalValueActive: { color: colors.textInverse },
-    goalLabel: { color: colors.textSecondary, fontSize: 11, fontWeight: '600' },
+    goalLabel: {
+      color: colors.textSecondary,
+      fontSize: 13,
+      fontWeight: '600',
+      flexShrink: 1,
+      textAlign: 'center',
+    },
     goalLabelActive: { color: colors.textInverse, fontWeight: '800' },
 
     backBtn: {
@@ -692,14 +791,14 @@ const makeStyles = ({ colors }: AppTheme) =>
       paddingHorizontal: 16,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: 26,
+      borderRadius: 16,
       backgroundColor: colors.brand,
     },
     nextBtnDisabled: { opacity: 0.4 },
     nextBtnText: {
-      color: colors.textInverse,
-      fontSize: 16,
-      fontWeight: '900',
+      color: colors.onBrand,
+      fontSize: 17,
+      fontWeight: '700',
       textAlign: 'center',
     },
   });

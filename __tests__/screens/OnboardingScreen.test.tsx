@@ -112,7 +112,7 @@ test('saves the explicit language in durable preferences before showing the next
     </LanguageProvider>,
   );
   fireEvent.press(ui.getByRole('button', { name: 'English' }));
-  await ui.findByRole('header', { name: 'Hi, I’m Ana' });
+  await ui.findByRole('header', { name: '¡Hola!' });
   ui.unmount();
   expect(await getPrefs()).toMatchObject({ uiLanguage: 'en', onboardingDone: false });
 });

@@ -13,6 +13,7 @@ import { withStorageTransaction } from '../storage/durableStorage';
 import { saveDecks } from '../storage/storage';
 import { validateBackupDecks } from '../storage/backupValidation';
 import { addMissingReleaseSeeds } from '../storage/releaseSeeds';
+import { localDayKey } from '../utils/calendarDay';
 import { getPrefs } from '../storage/prefs';
 import { commitFlashcardAnswer, AnswerOptions } from '../storage/flashcardAnswer';
 import { createLearningSessionId } from '../storage/learningEvents';
@@ -43,6 +44,7 @@ type Ctx = {
   activeDeck: Deck | undefined;
   activeDeckId: string | undefined;
   setActiveDeckId: (id: string) => void;
+  getNewCardsRemaining: () => number;
   getStudyBatch: (size?: number, options?: BatchOptions) => FlashCard[];
   recordAnswer: (
     cardId: string,
@@ -120,7 +122,7 @@ export function DeckProvider({ children }: { children: ReactNode }) {
   const [startupAttempt, setStartupAttempt] = useState(0);
   const [activeDeckId, setActiveDeckId] = useState<string | undefined>(undefined);
   const [newCardsPerDay, setNewCardsPerDay] = useState(10);
-  const [newIntroducedToday, setNewIntroducedToday] = useState(0);
+  const [introduced, setIntroduced] = useState({ date: '', count: 0 });
 
   async function seedOrMerge() {
     let legacy = false;
@@ -165,7 +167,7 @@ export function DeckProvider({ children }: { children: ReactNode }) {
           const [prefs, daily] = await Promise.all([getPrefs(), getDailyProgress()]);
           if (mounted) {
             setNewCardsPerDay(prefs.newCardsPerDay);
-            setNewIntroducedToday(daily.newCount ?? 0);
+            setIntroduced({ date: daily.date, count: daily.newCount ?? 0 });
           }
         } catch {}
         if (mounted) setReady(true);
@@ -184,6 +186,13 @@ export function DeckProvider({ children }: { children: ReactNode }) {
     [decks, activeDeckId],
   );
 
+  // The provider can stay mounted overnight. Resolve the local date at selection
+  // time, using the same calendar as the durable daily counter.
+  function getNewCardsRemaining() {
+    const used = introduced.count && introduced.date === localDayKey() ? introduced.count : 0;
+    return Math.max(0, newCardsPerDay - used);
+  }
+
   function getStudyBatch(size = 15, options?: BatchOptions) {
     if (!activeDeck) return [] as FlashCard[];
     // A selected filter must run before either due cards or new cards fill the batch.
@@ -196,7 +205,7 @@ export function DeckProvider({ children }: { children: ReactNode }) {
       size,
       preferredRegion: options?.preferredRegion,
       deckName: activeDeck.name,
-      newLimit: Math.max(0, newCardsPerDay - newIntroducedToday),
+      newLimit: getNewCardsRemaining(),
     });
   }
 
@@ -215,7 +224,7 @@ export function DeckProvider({ children }: { children: ReactNode }) {
     const result = await commitFlashcardAnswer({ ...identity, cardId, quality });
     if (result) {
       setDecks(result.decks);
-      setNewIntroducedToday(result.daily.newCount);
+      setIntroduced({ date: result.daily.date, count: result.daily.newCount });
     }
   }
 
@@ -341,7 +350,7 @@ export function DeckProvider({ children }: { children: ReactNode }) {
     try {
       const [prefs, daily] = await Promise.all([getPrefs(), getDailyProgress()]);
       setNewCardsPerDay(prefs.newCardsPerDay);
-      setNewIntroducedToday(daily.newCount ?? 0);
+      setIntroduced({ date: daily.date, count: daily.newCount ?? 0 });
     } catch (error) {
       if (options?.requireFreshBudget) throw error;
     }
@@ -356,6 +365,7 @@ export function DeckProvider({ children }: { children: ReactNode }) {
     activeDeck,
     activeDeckId,
     setActiveDeckId,
+    getNewCardsRemaining,
     getStudyBatch,
     recordAnswer,
     toggleFavorite,

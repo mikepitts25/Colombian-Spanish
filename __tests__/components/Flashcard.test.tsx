@@ -92,6 +92,26 @@ beforeEach(() => {
 });
 
 describe('Flashcard', () => {
+  it('uses the punctuation already on each face when reading a card and example', async () => {
+    mockLanguage = 'en';
+    const card = makeCard({
+      front: '¡Qué chévere!',
+      back: 'How cool!',
+      example: 'Vas a Medellín, ¡qué chévere! | You’re going to Medellín, how cool!',
+      tags: [],
+    });
+    const ui = render(<Flashcard card={card} onGrade={jest.fn()} />);
+    const front = ui.getByRole('button', {
+      name: 'Flip card: ¡Qué chévere! Vas a Medellín, ¡qué chévere!',
+    });
+    await act(async () => fireEvent.press(front));
+    expect(
+      ui.getByRole('button', {
+        name: 'Flip card: How cool! You’re going to Medellín, how cool!',
+      }),
+    ).toBeTruthy();
+  });
+
   // ── Rendering ──────────────────────────────────────────────────────────────
 
   it('renders without crashing with a minimal card', () => {

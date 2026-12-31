@@ -41,6 +41,7 @@ const mockStarter: Deck = {
   ],
 };
 let mockDecks: Deck[] = [mockStarter];
+jest.mock('../../src/services/tts', () => ({ speakCard: jest.fn() }));
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ reset: mockReset, isFocused: () => mockFocused }),
 }));
@@ -365,5 +366,29 @@ test.each([
     expect(mockReset.mock.calls[0][0].routes[0].params.params.autoStartDeckId).toBe('deck-travel');
     expect(save).not.toHaveBeenCalled();
     expect(acknowledgeOnboardingHandoff).toHaveBeenCalledWith(handoff.id);
+  },
+);
+
+test.each(['en', 'es'] as const)(
+  'plays a real greeting before setup without recording a review (%s)',
+  async (language) => {
+    mockDecks = ALL_DECKS;
+    mockLanguage = language;
+    const ui = render(<OnboardingScreen />);
+    fireEvent.press(ui.getByRole('button', { name: language === 'en' ? 'English' : 'Español' }));
+    const card = ALL_DECKS.find((deck) => deck.id === 'deck-greetings')!.cards.find(
+      (card) => card.id === '0217',
+    )!;
+    expect(await ui.findByText(card.front)).toBeTruthy();
+    expect(ui.getByText(card.back)).toBeTruthy();
+    for (const line of card.example!.split('|')) expect(ui.getByText(line.trim())).toBeTruthy();
+    fireEvent.press(
+      ui.getByRole('button', {
+        name: translate(language, 'phrases.playLabel', { phrase: card.front }),
+      }),
+    );
+    expect(require('../../src/services/tts').speakCard).toHaveBeenCalledWith(card);
+    expect(save).not.toHaveBeenCalled();
+    expect(mockReset).not.toHaveBeenCalled();
   },
 );

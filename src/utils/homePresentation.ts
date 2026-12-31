@@ -2,6 +2,9 @@ import type { Deck } from '../types';
 import type { DailyPlan } from '../storage/dailyPlanSchema';
 import type { MissionPack } from '../missions/schema';
 import type { recommendDailyReview } from './dailyReview';
+import type { LastStudySession } from '../storage/studySession';
+import { isNewCard } from './srs';
+import { cardMatchesRegion } from './regions';
 import { localDayKey } from './calendarDay';
 
 export type DailyReviewRecommendation = NonNullable<ReturnType<typeof recommendDailyReview>>;
@@ -20,6 +23,7 @@ export type HomePresentationInput = {
   plan?: DailyPlan;
   response?: Pick<MissionPack, 'id' | 'contentVersion'>;
   nextVisit?: HomeVisit;
+  savedReview?: { session: LastStudySession; deckName: string };
   recommendation?: DailyReviewRecommendation;
   recommendedDeck?: Pick<Deck, 'id'>;
   totalCards: number;
@@ -38,6 +42,13 @@ export type HomePresentation = {
   | { kind: 'readError'; action: 'retryRead' }
   | { kind: 'reviewResume'; action: 'existingStart'; remainingCards: number }
   | {
+      kind: 'reviewResume';
+      action: 'resumeStudy';
+      remainingCards: number;
+      session: LastStudySession;
+      deckName: string;
+    }
+  | {
       kind: 'appliedResume' | 'unavailablePlan' | 'completedToday' | 'appliedOnly';
       action: 'existingStart';
     }
@@ -45,6 +56,34 @@ export type HomePresentation = {
   | { kind: 'visit'; action: 'openVisit'; visit: HomeVisit }
   | { kind: 'browse'; action: 'browse'; reason: 'empty' | 'cap' | 'noDue' }
 );
+
+// Home may offer a saved round only when every remaining card is still
+// available today. Older rounds stay accessible through the Study tab.
+export function currentStudyDeck(
+  decks: readonly Deck[],
+  session: LastStudySession | undefined,
+  now: number,
+  newRemaining: number,
+) {
+  const queue = session?.queue;
+  if (
+    !session ||
+    !queue?.cardIds.length ||
+    session.updatedAt > now ||
+    localDayKey(new Date(session.updatedAt)) !== localDayKey(new Date(now))
+  )
+    return;
+  const deck = decks.find((item) => item.id === session.deckId);
+  if (!deck) return;
+  let fresh = 0;
+  for (const id of queue.cardIds) {
+    const card = deck.cards.find((item) => item.id === id);
+    if (!card || !cardMatchesRegion(card, queue.region, deck.name)) return;
+    if (isNewCard(card)) fresh++;
+    else if (card.due > now) return;
+  }
+  if (fresh <= newRemaining) return deck;
+}
 
 /** Present already-read facts; only the existing Home controller may start/retry a plan. */
 export function deriveHomePresentation(input: HomePresentationInput): HomePresentation {
@@ -92,9 +131,20 @@ export function deriveHomePresentation(input: HomePresentationInput): HomePresen
         phases,
         managePlanId: plan.id,
       };
-    if (!input.nextVisit)
-      return { ...status, kind: 'completedToday', action: 'existingStart', phases };
+    if (input.nextVisit)
+      return { ...status, kind: 'visit', action: 'openVisit', visit: input.nextVisit, phases: [] };
+    return { ...status, kind: 'completedToday', action: 'existingStart', phases };
   }
+  if (input.savedReview?.session.queue?.cardIds.length)
+    return {
+      ...status,
+      kind: 'reviewResume',
+      action: 'resumeStudy',
+      session: input.savedReview.session,
+      deckName: input.savedReview.deckName,
+      remainingCards: input.savedReview.session.queue.cardIds.length,
+      phases: [],
+    };
   if (input.nextVisit)
     return { ...status, kind: 'visit', action: 'openVisit', visit: input.nextVisit, phases: [] };
   if (

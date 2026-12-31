@@ -65,8 +65,8 @@ function CustomTabBar({ state, descriptors, navigation }: any) {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
-  const { fontScale } = useWindowDimensions();
-  const expandedText = fontScale >= 1.4;
+  const { fontScale, width } = useWindowDimensions();
+  const expandedText = fontScale >= 1.4 || (width < 400 && fontScale >= 1.15);
   const { t } = useLanguage();
 
   return (
@@ -94,7 +94,10 @@ function CustomTabBar({ state, descriptors, navigation }: any) {
                 size={18}
                 color={focused ? colors.onBrand : colors.textSecondary}
               />
-              <Text style={[styles.tabLabel, focused && styles.tabLabelActive]}>
+              <Text
+                maxFontSizeMultiplier={2}
+                style={[styles.tabLabel, focused && styles.tabLabelActive]}
+              >
                 {t(tab.labelKey)}
               </Text>
             </Pressable>

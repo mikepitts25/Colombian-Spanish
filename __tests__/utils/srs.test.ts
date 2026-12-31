@@ -1,3 +1,4 @@
+import { reviewTiming } from '../../src/utils/reviewTiming';
 import {
   gradeCard,
   buildSessionQueue,
@@ -392,4 +393,29 @@ test('regional daily queues keep due reviews first and prefer regional then gene
       (c) => c.id,
     ),
   ).toEqual(['due', 'other', 'general']);
+});
+
+test('shows local review timing and speaks full units without changing the schedule', () => {
+  const card = makeCard();
+  const original = { ...card };
+  expect(reviewTiming(card, 1, 'en')).toEqual({
+    short: '15m',
+    spoken: 'Review again in 15 minutes.',
+  });
+  expect(reviewTiming(card, 2, 'es')).toEqual({
+    short: '12h',
+    spoken: 'Próximo repaso en 12 horas.',
+  });
+  expect(reviewTiming(card, 4, 'es')).toEqual({ short: '1d', spoken: 'Próximo repaso en un día.' });
+  const learned = makeCard({ reps: 3, interval: 36 });
+  expect(reviewTiming(learned, 4, 'es')).toEqual({
+    short: '90d',
+    spoken: 'Próximo repaso en unos 90 días.',
+  });
+  expect(reviewTiming(learned, 4, 'en')).toEqual({
+    short: '3mo',
+    spoken: 'Review again in about 90 days.',
+  });
+  expect(reviewTiming(makeCard({ reps: 4, interval: 365 }), 5, 'es').short).toBe('1 año');
+  expect(card).toEqual(original);
 });

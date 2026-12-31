@@ -1,9 +1,7 @@
 import ThemedTextInput from '../components/ThemedTextInput';
 import { availableSituations } from '../exercises/situations';
-import { getCardRegister, REGISTER_LABEL_KEYS } from '../utils/register';
-import { getDeckDisplayName } from '../utils/deckCategories';
-import { normalizeSearch } from '../utils/normalizeSearch';
-import ThemeIcon from '../components/ThemeIcon';
+import PhraseCard from '../components/PhraseCard';
+import { indexCards, searchCards } from '../utils/cardSearch';
 import Pressable from '../components/ThemedPressable';
 import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
 import { AppTheme } from '../styles/appTheme';
@@ -14,13 +12,12 @@ import { useNavigation } from '@react-navigation/native';
 import type { TranslationKey } from '../i18n/translations';
 import { useDeck } from '../hooks/useDeck';
 import { useLanguage } from '../context/LanguageContext';
-import { speakCard } from '../services/tts';
 import { AvailablePhraseTopic, getAvailablePhraseTopics } from '../utils/phraseTopics';
 import { radius, spacing } from '../styles/theme';
 
 export default function PhrasesScreen() {
   const styles = useThemedStyles(makeStyles);
-  const { ready, decks, toggleFavorite } = useDeck();
+  const { ready, decks } = useDeck();
   const { colors } = useAppTheme();
   const { t, language } = useLanguage();
   const nav = useNavigation<any>();
@@ -29,28 +26,17 @@ export default function PhrasesScreen() {
   const topics = useMemo(() => getAvailablePhraseTopics(decks || []), [decks]);
 
   const [query, setQuery] = React.useState('');
-  const search = normalizeSearch(query);
+  const search = query.trim().length > 0;
   const rounds = useMemo(() => availableSituations(decks || []), [decks]);
-  const matches = useMemo(
-    () =>
-      !search
-        ? []
-        : (decks || []).flatMap((deck) => {
-            const name = getDeckDisplayName(deck, language);
-            return deck.cards
-              .filter((card) =>
-                normalizeSearch(
-                  [card.front, card.back, name, ...(card.tags || [])].join(' '),
-                ).includes(search),
-              )
-              .map((card) => ({ deck, card, name }));
-          }),
+  const index = useMemo(
+    () => (search ? indexCards(decks || [], language) : []),
     [search, decks, language],
   );
+  const matches = useMemo(() => searchCards(index, query), [index, query]);
 
   if (!ready) {
     return (
-      <SafeAreaView key={fontScale} style={styles.wrap}>
+      <SafeAreaView style={styles.wrap}>
         <Text style={styles.loading}>{t('common.loading')}</Text>
       </SafeAreaView>
     );
@@ -59,11 +45,12 @@ export default function PhrasesScreen() {
   const openFavorites = () => nav.navigate('Phrasebook');
 
   return (
-    <SafeAreaView edges={['left', 'right', 'bottom']} key={fontScale} style={styles.wrap}>
+    <SafeAreaView key={fontScale} edges={['left', 'right', 'bottom']} style={styles.wrap}>
       <ThemedTextInput
         accessibilityLabel={t('phrases.find')}
         placeholder={t('phrases.find')}
         placeholderTextColor={colors.textSecondary}
+        autoCapitalize="none"
         autoCorrect={false}
         value={query}
         onChangeText={setQuery}
@@ -73,7 +60,7 @@ export default function PhrasesScreen() {
         <FlatList
           keyboardShouldPersistTaps="handled"
           data={matches}
-          keyExtractor={({ deck, card }) => JSON.stringify([deck.id, card.id])}
+          keyExtractor={({ deckId, card }) => JSON.stringify([deckId, card.id])}
           ListHeaderComponent={
             <Pressable
               accessibilityRole="button"
@@ -84,19 +71,8 @@ export default function PhrasesScreen() {
             </Pressable>
           }
           ListEmptyComponent={<Text style={styles.empty}>{t('phrases.noMatch')}</Text>}
-          renderItem={({ item: { deck, card, name } }) => (
-            <View>
-              <Text style={styles.source}>{name}</Text>
-              <PhraseCard
-                expanded={fontScale >= 1.4}
-                card={card}
-                playLabel={t('phrases.playLabel', { phrase: card.front })}
-                saveLabel={t('phrases.saveLabel', { phrase: card.front })}
-                removeLabel={t('phrases.removeLabel', { phrase: card.front })}
-                onPlay={() => void speakCard(card)}
-                onToggleFavorite={() => toggleFavorite(card.id, deck.id)}
-              />
-            </View>
+          renderItem={({ item }) => (
+            <PhraseCard card={item.card} deckId={item.deckId} deckName={item.deckName} />
           )}
         />
       ) : (
@@ -177,7 +153,7 @@ export default function PhrasesScreen() {
 
 export function PhraseTopicScreen({ route }: { route: { params?: { topicId?: string } } }) {
   const styles = useThemedStyles(makeStyles);
-  const { ready, decks, toggleFavorite } = useDeck();
+  const { ready, decks } = useDeck();
   const { t } = useLanguage();
   const nav = useNavigation<any>();
   const { fontScale } = useWindowDimensions();
@@ -236,17 +212,7 @@ export function PhraseTopicScreen({ route }: { route: { params?: { topicId?: str
               }
             />
           }
-          renderItem={({ item: card }) => (
-            <PhraseCard
-              expanded={expanded}
-              card={card}
-              playLabel={t('phrases.playLabel', { phrase: card.front })}
-              saveLabel={t('phrases.saveLabel', { phrase: card.front })}
-              removeLabel={t('phrases.removeLabel', { phrase: card.front })}
-              onPlay={() => void speakCard(card)}
-              onToggleFavorite={() => toggleFavorite(card.id, selectedTopic.deck.id)}
-            />
-          )}
+          renderItem={({ item: card }) => <PhraseCard card={card} deckId={selectedTopic.deck.id} />}
         />
       ) : (
         <Text style={styles.empty}>{t(ready ? 'phrases.empty' : 'common.loading')}</Text>
@@ -294,66 +260,6 @@ function TopicHeader({
   );
 }
 
-function PhraseCard({
-  expanded,
-  card,
-  playLabel,
-  saveLabel,
-  removeLabel,
-  onPlay,
-  onToggleFavorite,
-}: {
-  expanded: boolean;
-  card: AvailablePhraseTopic['cards'][number];
-  playLabel: string;
-  saveLabel: string;
-  removeLabel: string;
-  onPlay: () => void;
-  onToggleFavorite: () => void;
-}) {
-  const styles = useThemedStyles(makeStyles);
-  const theme = useAppTheme();
-  const { t } = useLanguage();
-  const register = getCardRegister(card);
-  return (
-    <View style={[styles.phraseCard, expanded && styles.stacked]}>
-      <View style={[styles.phraseCopy, expanded && styles.unflexed]}>
-        {register && <Text style={styles.source}>{t(REGISTER_LABEL_KEYS[register])}</Text>}
-        <Text style={styles.phraseFront}>{card.front}</Text>
-        <Text style={styles.phraseBack}>{card.back}</Text>
-        {card.example ? <Text style={styles.example}>“{card.example}”</Text> : null}
-      </View>
-      <View style={[styles.phraseActions, expanded && styles.horizontalActions]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={playLabel}
-          style={styles.actionButton}
-          onPress={onPlay}
-        >
-          {theme.id === 'classic' ? (
-            <Text allowFontScaling={false} style={styles.actionText}>
-              🔊
-            </Text>
-          ) : (
-            <ThemeIcon name="audio" size={18} color={theme.colors.textPrimary} />
-          )}
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={card.favorite ? removeLabel : saveLabel}
-          accessibilityState={{ selected: !!card.favorite }}
-          style={[styles.actionButton, card.favorite && styles.favoriteActive]}
-          onPress={onToggleFavorite}
-        >
-          <Text allowFontScaling={false} style={styles.actionText}>
-            {card.favorite ? '★' : '☆'}
-          </Text>
-        </Pressable>
-      </View>
-    </View>
-  );
-}
-
 const makeStyles = ({ colors }: AppTheme) =>
   StyleSheet.create({
     wrap: { flex: 1, backgroundColor: colors.bg, padding: spacing(2) },
@@ -369,7 +275,6 @@ const makeStyles = ({ colors }: AppTheme) =>
     },
     practice: { backgroundColor: colors.brand, borderRadius: 14, padding: 15, minHeight: 50 },
     practiceText: { fontSize: 17, fontWeight: '800', color: colors.onBrand, textAlign: 'center' },
-    source: { color: colors.textSecondary, fontWeight: '700', marginBottom: 6 },
     loading: { color: colors.textPrimary, fontSize: 16 },
     header: {
       flexDirection: 'row',
@@ -461,40 +366,5 @@ const makeStyles = ({ colors }: AppTheme) =>
       paddingVertical: spacing(1),
     },
     studyButtonText: { color: colors.textInverse, fontSize: 13, fontWeight: '900' },
-    phraseCard: {
-      backgroundColor: colors.surfaceElevated,
-      borderColor: colors.border,
-      borderRadius: radius.md,
-      borderWidth: 1,
-      flexDirection: 'row',
-      gap: spacing(1),
-      marginBottom: spacing(1),
-      padding: spacing(1.25),
-    },
-    phraseCopy: { flex: 1 },
-    phraseFront: { color: colors.textPrimary, fontSize: 16, fontWeight: '800' },
-    phraseBack: { color: colors.textSecondary, fontSize: 14, marginTop: 3 },
-    example: {
-      color: colors.textSecondary,
-      fontSize: 12,
-      fontStyle: 'italic',
-      lineHeight: 18,
-      marginTop: 7,
-    },
     stacked: { flexDirection: 'column', alignItems: 'stretch', gap: spacing(1) },
-    unflexed: { flex: 0 },
-    horizontalActions: { flexDirection: 'row', flexWrap: 'wrap' },
-    phraseActions: { gap: spacing(0.75) },
-    actionButton: {
-      alignItems: 'center',
-      backgroundColor: colors.surface,
-      borderColor: colors.border,
-      borderRadius: radius.base,
-      borderWidth: 1,
-      minHeight: 48,
-      justifyContent: 'center',
-      minWidth: 48,
-    },
-    favoriteActive: { borderColor: colors.brand },
-    actionText: { color: colors.textPrimary, fontSize: 18 },
   });

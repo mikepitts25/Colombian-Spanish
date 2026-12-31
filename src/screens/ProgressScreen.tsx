@@ -51,32 +51,6 @@ async function loadProgress() {
   };
 }
 
-function DonutRing({ pct, size = 90 }: { pct: number; size?: number }) {
-  const { colors } = useAppTheme();
-  const stroke = 12;
-  return (
-    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-      {/* Background ring */}
-      <View
-        style={{
-          position: 'absolute',
-          width: size,
-          height: size,
-          borderRadius: size / 2,
-          borderWidth: stroke,
-          borderColor: colors.slateTrack,
-        }}
-      />
-      {/* Filled ring — we approximate with a RN View arc at low fidelity */}
-      <View style={{ position: 'absolute', alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ color: colors.flagHighlight, fontSize: 16, fontWeight: '800' }}>
-          {Math.round(pct * 100)}%
-        </Text>
-      </View>
-    </View>
-  );
-}
-
 export default function ProgressScreen() {
   const { colors } = useAppTheme();
   const styles = useThemedStyles(makeStyles);
@@ -87,6 +61,7 @@ export default function ProgressScreen() {
   const largeText = fontScale >= 1.4;
   const [initialNow] = useState(() => Date.now());
   const [attempt, setAttempt] = useState(0);
+  const [showDetails, setShowDetails] = useState(false);
   const [openingPractice, setOpeningPractice] = useState(false);
   const [practiceError, setPracticeError] = useState(false);
   const opening = useRef(false);
@@ -235,7 +210,7 @@ export default function ProgressScreen() {
         const due = d.cards.filter((c) => !isNewCard(c) && (c.due || 0) <= snapshot.now).length;
         return {
           id: d.id,
-          name: d.name,
+          name: getDeckDisplayName(d, language),
           total,
           studied,
           progress: total > 0 ? studied / total : 0,
@@ -245,7 +220,7 @@ export default function ProgressScreen() {
       .filter((d) => d.total > 0)
       .sort((a, b) => b.progress - a.progress)
       .slice(0, 5);
-  }, [decks, snapshot.now]);
+  }, [decks, snapshot.now, language]);
 
   const dailyPct = dailyStats.target > 0 ? Math.min(1, dailyStats.count / dailyStats.target) : 0;
 
@@ -279,9 +254,45 @@ export default function ProgressScreen() {
       >
         <BarrioHeader>{t('progress.title')}</BarrioHeader>
         <View style={styles.dailyCard}>
-          <Text accessibilityRole="header" style={styles.dailyTitle}>
-            {t(hasStory ? 'progress.story.today' : 'progress.story.activity')}
+          <View style={styles.dailyHeader}>
+            <Text accessibilityRole="header" style={styles.dailyTitle}>
+              {t('progress.todayGoal')}
+            </Text>
+            <Text accessible={false} style={styles.dailyPercentage}>
+              {Math.round(dailyPct * 100)}%
+            </Text>
+          </View>
+          <Text style={styles.dailySub}>
+            {t('progress.dailySub', {
+              count: dailyStats.count,
+              target: dailyStats.target,
+            })}
           </Text>
+          <View
+            style={styles.dailyBarTrack}
+            accessible
+            accessibilityRole="progressbar"
+            accessibilityLabel={t('progress.todayGoal')}
+            accessibilityValue={{
+              min: 0,
+              max: 100,
+              now: Math.round(dailyPct * 100),
+              text: t('progress.dailySub', {
+                count: dailyStats.count,
+                target: dailyStats.target,
+              }),
+            }}
+          >
+            <View style={[styles.dailyBarFill, { width: `${dailyPct * 100}%` }]} />
+          </View>
+          {(lastVisit ||
+            dialogueToday ||
+            quizToday ||
+            (reviewedToday && dailyStats.count === 0)) && (
+            <Text accessibilityRole="header" style={styles.dailyTitle}>
+              {t('progress.story.activity')}
+            </Text>
+          )}
           {lastVisit && (
             <Text style={styles.dailySub}>
               {t(
@@ -296,7 +307,9 @@ export default function ProgressScreen() {
               )}
             </Text>
           )}
-          {reviewedToday && <Text style={styles.dailySub}>{t('progress.story.reviewed')}</Text>}
+          {reviewedToday && dailyStats.count === 0 && (
+            <Text style={styles.dailySub}>{t('progress.story.reviewed')}</Text>
+          )}
           {dialogueToday && <Text style={styles.dailySub}>{t('progress.story.dialogue')}</Text>}
           {quizToday && <Text style={styles.dailySub}>{t('progress.story.quiz')}</Text>}
           {historyUnavailable && (
@@ -312,7 +325,15 @@ export default function ProgressScreen() {
               {t('home.progressUnavailable')}
             </Text>
           )}
-          {!hasStory && (
+          {hasStory ? (
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.studyMoreBtn, pressed && styles.pressed]}
+              onPress={() => nav.navigate('Study')}
+            >
+              <Text style={styles.studyMoreText}>{t('progress.studyMore')}</Text>
+            </Pressable>
+          ) : (
             <Pressable
               accessibilityRole="button"
               accessibilityState={{ busy: openingPractice }}
@@ -383,57 +404,6 @@ export default function ProgressScreen() {
             <Text allowFontScaling={false} accessible={false} style={styles.streakBadgeEmoji}>
               🔥
             </Text>
-          </View>
-        </View>
-
-        {/* Daily goal card */}
-        <View style={styles.dailyCard}>
-          <View style={[styles.dailyCardRow, largeText && styles.stacked]}>
-            <View
-              style={styles.dailyDonut}
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-            >
-              {largeText ? (
-                <Text style={styles.dailyPercentage}>{Math.round(dailyPct * 100)}%</Text>
-              ) : (
-                <DonutRing pct={dailyPct} size={90} />
-              )}
-            </View>
-            <View style={[styles.dailyRight, largeText && styles.noFlex]}>
-              <Text style={styles.dailyTitle}>{t('progress.todayGoal')}</Text>
-              <Text style={styles.dailySub}>
-                {t('progress.dailySub', {
-                  count: dailyStats.count,
-                  target: dailyStats.target,
-                })}
-              </Text>
-              {/* Mini bar */}
-              <View
-                style={styles.dailyBarTrack}
-                accessible
-                accessibilityRole="progressbar"
-                accessibilityLabel={t('progress.todayGoal')}
-                accessibilityValue={{
-                  min: 0,
-                  max: 100,
-                  now: Math.round(dailyPct * 100),
-                  text: t('progress.dailySub', {
-                    count: dailyStats.count,
-                    target: dailyStats.target,
-                  }),
-                }}
-              >
-                <View style={[styles.dailyBarFill, { width: `${dailyPct * 100}%` as any }]} />
-              </View>
-              <Pressable
-                accessibilityRole="button"
-                style={({ pressed }) => [styles.studyMoreBtn, pressed && styles.pressed]}
-                onPress={() => nav.navigate('Study')}
-              >
-                <Text style={styles.studyMoreText}>{t('progress.studyMore')}</Text>
-              </Pressable>
-            </View>
           </View>
         </View>
 
@@ -511,41 +481,8 @@ export default function ProgressScreen() {
                   })
                 : t('progress.recognitionEmpty')}
           </Text>
-          <Text style={styles.dailySub}>{t('progress.recognitionNote')}</Text>
-          <Text style={styles.dailySub}>{t('progress.reviewNote')}</Text>
-        </View>
-
-        <View style={styles.dailyCard}>
-          <Text accessibilityRole="header" style={styles.sectionTitle}>
-            {t('progress.evidenceTitle')}
-          </Text>
-          <Text style={styles.evidenceNote}>{t('progress.evidenceNote')}</Text>
-          {snapshot.history.unavailable ? (
-            <Text style={styles.evidenceNote}>{t('progress.evidenceUnavailable')}</Text>
-          ) : (
-            evidence.map((row) => (
-              <View key={row.modality} style={styles.evidenceRow}>
-                <Text accessibilityRole="header" style={styles.dailyTitle}>
-                  {t(`progress.mode.${row.modality}`)}
-                </Text>
-                <Text testID={`evidence-${row.modality}`} style={styles.evidenceNote}>
-                  {row.checked
-                    ? t('progress.checkedAttempts', { correct: row.correct, total: row.checked })
-                    : t(`progress.empty.${row.modality}`)}
-                </Text>
-                {row.checked > 0 && (
-                  <Text testID={`assistance-${row.modality}`} style={styles.evidenceNote}>
-                    {t('progress.assistanceCounts', {
-                      assisted: row.assisted,
-                      unknown: row.unknownAssistance,
-                    })}
-                  </Text>
-                )}
-                <Text testID={`self-rated-${row.modality}`} style={styles.evidenceNote}>
-                  {t('progress.selfRatedAttempts', { count: row.selfRated })}
-                </Text>
-              </View>
-            ))
+          {!snapshot.history.unavailable && recognition.length > 0 && (
+            <Text style={styles.dailySub}>{t('progress.recognitionNote')}</Text>
           )}
           <Pressable
             accessibilityRole="button"
@@ -554,6 +491,57 @@ export default function ProgressScreen() {
           >
             <Text style={styles.studyMoreText}>{t('progress.practiceRecognition')}</Text>
           </Pressable>
+        </View>
+
+        <View style={styles.dailyCard}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('progress.evidenceTitle')}
+            accessibilityState={{ expanded: showDetails }}
+            onPress={() => setShowDetails((value) => !value)}
+            style={({ pressed }) => [styles.detailToggle, pressed && styles.pressed]}
+          >
+            <Text style={styles.detailTitle}>{t('progress.evidenceTitle')}</Text>
+            <Text accessible={false} allowFontScaling={false} style={styles.detailSymbol}>
+              {showDetails ? '−' : '+'}
+            </Text>
+          </Pressable>
+          {showDetails && (
+            <>
+              <Text style={styles.evidenceNote}>{t('progress.reviewNote')}</Text>
+              <Text style={styles.evidenceNote}>{t('progress.evidenceNote')}</Text>
+              {snapshot.history.unavailable ? (
+                <Text style={styles.evidenceNote}>{t('progress.evidenceUnavailable')}</Text>
+              ) : (
+                evidence.map((row) => (
+                  <View key={row.modality} style={styles.evidenceRow}>
+                    <Text accessibilityRole="header" style={styles.dailyTitle}>
+                      {t(`progress.mode.${row.modality}`)}
+                    </Text>
+                    <Text testID={`evidence-${row.modality}`} style={styles.evidenceNote}>
+                      {row.checked
+                        ? t('progress.checkedAttempts', {
+                            correct: row.correct,
+                            total: row.checked,
+                          })
+                        : t(`progress.empty.${row.modality}`)}
+                    </Text>
+                    {row.checked > 0 && (
+                      <Text testID={`assistance-${row.modality}`} style={styles.evidenceNote}>
+                        {t('progress.assistanceCounts', {
+                          assisted: row.assisted,
+                          unknown: row.unknownAssistance,
+                        })}
+                      </Text>
+                    )}
+                    <Text testID={`self-rated-${row.modality}`} style={styles.evidenceNote}>
+                      {t('progress.selfRatedAttempts', { count: row.selfRated })}
+                    </Text>
+                  </View>
+                ))
+              )}
+            </>
+          )}
           <Pressable
             accessibilityRole="button"
             style={({ pressed }) => [styles.practiceBtn, pressed && styles.pressed]}
@@ -609,17 +597,20 @@ export default function ProgressScreen() {
   );
 }
 
-const makeStyles = ({ colors }: AppTheme) =>
+const makeStyles = ({ colors, id }: AppTheme) =>
   StyleSheet.create({
     stacked: { flexDirection: 'column', alignItems: 'stretch' },
     noFlex: { flex: 0 },
     pressed: { opacity: 0.65 },
     dailyPercentage: { color: colors.brand, fontSize: 24, fontWeight: '800' },
     wrap: { flex: 1, backgroundColor: colors.bg },
-    scroll: { padding: 16, paddingBottom: 120 },
+    scroll: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16, paddingBottom: 36 },
     center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10 },
     loadingText: { color: colors.textSecondary, fontSize: 16 },
 
+    detailToggle: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10 },
+    detailTitle: { flex: 1, fontSize: 17, fontWeight: '700', color: colors.textPrimary },
+    detailSymbol: { color: colors.brand, fontSize: 26, fontWeight: '600' },
     evidenceRow: {
       gap: 6,
       paddingVertical: 14,
@@ -649,29 +640,30 @@ const makeStyles = ({ colors }: AppTheme) =>
       marginBottom: 12,
       shadowColor: '#FFDA00',
       shadowOffset: { width: 0, height: 6 },
-      shadowOpacity: 0.25,
+      shadowOpacity: id === 'classic' ? 0.25 : 0,
       shadowRadius: 20,
-      elevation: 8,
+      elevation: id === 'classic' ? 8 : 0,
     },
     streakLeft: { flex: 1, gap: 2 },
-    streakCaptionTop: { color: colors.textSecondary, fontSize: 12 },
+    streakCaptionTop: { color: colors.textSecondary, fontSize: 15, fontWeight: '600' },
     streakNumRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 6 },
     streakDays: { color: colors.textPrimary, fontSize: 40, fontWeight: '800' },
     streakUnit: { color: colors.textSecondary, fontSize: 16, fontWeight: '600' },
-    streakCaption: { color: colors.textTertiary, fontSize: 11 },
+    streakCaption: { color: colors.textSecondary, fontSize: 14, lineHeight: 20 },
     streakBadge: {
-      width: 80,
-      height: 80,
-      borderRadius: 40,
+      width: 62,
+      height: 62,
+      borderRadius: 31,
       backgroundColor: colors.highlightWash,
       borderWidth: 2.5,
       borderColor: colors.flagHighlight,
       alignItems: 'center',
       justifyContent: 'center',
     },
-    streakBadgeEmoji: { fontSize: 36 },
+    streakBadgeEmoji: { fontSize: 28 },
 
     dailyCard: {
+      gap: 8,
       backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.panelEdge,
@@ -679,18 +671,23 @@ const makeStyles = ({ colors }: AppTheme) =>
       padding: 20,
       marginBottom: 12,
     },
-    dailyCardRow: { flexDirection: 'row', alignItems: 'center', gap: 20 },
-    dailyDonut: { alignItems: 'center', justifyContent: 'center' },
-    dailyRight: { flex: 1, gap: 6 },
-    dailyTitle: { color: colors.textPrimary, fontSize: 14, fontWeight: '800' },
-    dailySub: { color: colors.textSecondary, fontSize: 12 },
+    dailyHeader: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 8,
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+    dailyTitle: { color: colors.textPrimary, fontSize: 17, fontWeight: '800' },
+    dailySub: { color: colors.textSecondary, fontSize: 15, lineHeight: 21 },
     dailyBarTrack: {
-      height: 6,
+      marginBottom: 4,
+      height: 8,
       backgroundColor: colors.slateTrack,
       borderRadius: 3,
       overflow: 'hidden',
     },
-    dailyBarFill: { height: 6, backgroundColor: colors.flagHighlight, borderRadius: 3 },
+    dailyBarFill: { height: 8, backgroundColor: colors.flagHighlight, borderRadius: 3 },
     studyMoreBtn: {
       alignSelf: 'flex-start',
       paddingHorizontal: 12,
@@ -702,7 +699,7 @@ const makeStyles = ({ colors }: AppTheme) =>
       borderWidth: 1.5,
       borderColor: colors.tabBorder,
     },
-    studyMoreText: { color: colors.brand, fontSize: 12, fontWeight: '700' },
+    studyMoreText: { color: colors.brand, fontSize: 16, fontWeight: '700' },
 
     statGrid: { gap: 10, marginBottom: 16 },
     statRow: { flexDirection: 'row', gap: 10 },
@@ -716,7 +713,13 @@ const makeStyles = ({ colors }: AppTheme) =>
       borderWidth: 1.5,
     },
     statVal: { fontSize: 24, fontWeight: '800' },
-    statLabel: { color: colors.textSecondary, fontSize: 12, fontWeight: '600', letterSpacing: 0.5 },
+    statLabel: {
+      textAlign: 'center',
+      color: colors.textSecondary,
+      fontSize: 12,
+      fontWeight: '600',
+      letterSpacing: 0.5,
+    },
 
     section: { marginBottom: 16 },
     sectionTitle: { color: colors.textPrimary, fontSize: 16, fontWeight: '800', marginBottom: 10 },

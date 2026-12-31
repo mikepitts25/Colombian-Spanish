@@ -116,7 +116,16 @@ export default function ReminderOffer() {
 
 const makeStyles = ({ colors }: AppTheme) =>
   StyleSheet.create({
-    card: { padding: 16, gap: 8, borderRadius: 16, backgroundColor: colors.surface },
+    card: {
+      marginHorizontal: 16,
+      marginBottom: 14,
+      padding: 16,
+      gap: 8,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: colors.panelEdge,
+      backgroundColor: colors.surface,
+    },
     heading: { color: colors.textPrimary, fontSize: 18, fontWeight: '800' },
     body: { color: colors.textSecondary, fontSize: 15, lineHeight: 21 },
     action: {

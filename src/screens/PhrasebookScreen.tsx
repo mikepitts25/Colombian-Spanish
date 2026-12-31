@@ -1,4 +1,5 @@
-import { normalizeSearch } from '../utils/normalizeSearch';
+import PhraseCard from '../components/PhraseCard';
+import { indexCards, searchCards } from '../utils/cardSearch';
 import Pressable from '../components/ThemedPressable';
 import ThemedTextInput from '../components/ThemedTextInput';
 import { useAppTheme, useThemedStyles } from '../context/ThemeContext';
@@ -10,66 +11,65 @@ import { useNavigation } from '@react-navigation/native';
 import { spacing } from '../styles/theme';
 import { useDeck } from '../hooks/useDeck';
 import { useLanguage } from '../context/LanguageContext';
-import { speakCard } from '../services/tts';
 
 export default function PhrasebookScreen() {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useAppTheme();
-  const { ready, decks, toggleFavorite } = useDeck();
+  const { ready, decks } = useDeck();
   const nav = useNavigation<any>();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [q, setQ] = useState('');
   const { fontScale } = useWindowDimensions();
-  const expanded = fontScale >= 1.4;
-
-  const saved = useMemo(
-    () =>
-      (decks || []).flatMap((deck) =>
-        (deck.cards || [])
-          .filter((card) => card.favorite)
-          .map((card) => ({ deckId: deck.id, deckName: deck.name, card })),
-      ),
-    [decks],
-  );
-  const query = normalizeSearch(q);
-  const items = useMemo(() => {
-    if (!query) return saved;
-    return saved.filter((x) => {
-      const hay = [x.card.front, x.card.back, x.card.example, (x.card.tags || []).join(' ')]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-      return normalizeSearch(hay).includes(query);
-    });
-  }, [saved, query]);
+  const saved = useMemo(() => indexCards(decks || [], language, true), [decks, language]);
+  const query = q.trim();
+  const items = useMemo(() => (query ? searchCards(saved, query) : saved), [saved, query]);
   const hasSaved = saved.length > 0;
 
   if (!ready)
     return (
-      <SafeAreaView edges={['left', 'right', 'bottom']} key={fontScale} style={styles.wrap}>
+      <SafeAreaView edges={['left', 'right', 'bottom']} style={styles.wrap}>
         <Text style={styles.h1}>{t('common.loading')}</Text>
       </SafeAreaView>
     );
 
   return (
-    <SafeAreaView edges={['left', 'right', 'bottom']} key={fontScale} style={styles.wrap}>
+    <SafeAreaView edges={['left', 'right', 'bottom']} style={styles.wrap}>
       <FlatList
+        key={fontScale}
+        keyboardDismissMode="on-drag"
+        style={styles.list}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <>
-            <Text style={styles.sub}>{t('phrasebook.sub')}</Text>
-
             {hasSaved && (
-              <ThemedTextInput
-                value={q}
-                onChangeText={setQ}
-                placeholder={t('phrasebook.searchPlaceholder')}
-                accessibilityLabel={t('phrasebook.searchPlaceholder')}
-                placeholderTextColor={colors.textSecondary}
-                style={styles.search}
-                autoCapitalize="none"
-                autoCorrect={false}
-              />
+              <>
+                <Text style={styles.sub}>{t('phrasebook.sub')}</Text>
+                <ThemedTextInput
+                  value={q}
+                  onChangeText={setQ}
+                  placeholder={t('phrasebook.searchPlaceholder')}
+                  accessibilityLabel={t('phrasebook.searchPlaceholder')}
+                  placeholderTextColor={colors.textSecondary}
+                  style={styles.search}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  clearButtonMode="while-editing"
+                />
+                {items.length > 0 && (
+                  <Pressable
+                    accessibilityRole="button"
+                    style={styles.practice}
+                    onPress={() => nav.navigate('ExtraPractice', { favorites: true, query })}
+                  >
+                    <Text style={styles.practiceText}>
+                      {t(
+                        items.length === 1 ? 'phrasebook.practiceOne' : 'phrasebook.practiceMany',
+                        { count: items.length },
+                      )}
+                    </Text>
+                  </Pressable>
+                )}
+              </>
             )}
           </>
         }
@@ -77,41 +77,7 @@ export default function PhrasebookScreen() {
         keyExtractor={(x) => JSON.stringify([x.deckId, x.card.id])}
         contentContainerStyle={{ paddingBottom: spacing(3) }}
         renderItem={({ item }) => (
-          <View style={[styles.row, expanded && styles.stacked]}>
-            <View style={{ flex: expanded ? 0 : 1 }}>
-              <Text style={styles.front}>{item.card.front}</Text>
-              <Text style={styles.back}>{item.card.back}</Text>
-              {item.card.example ? <Text style={styles.example}>“{item.card.example}”</Text> : null}
-              <Text style={styles.meta}>
-                {item.deckName}
-                {item.card.tags?.length ? ` • ${item.card.tags.join(', ')}` : ''}
-              </Text>
-            </View>
-
-            <View style={[styles.actions, expanded && styles.horizontalActions]}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('phrases.playLabel', { phrase: item.card.front })}
-                style={styles.actionBtn}
-                onPress={() => void speakCard(item.card)}
-              >
-                <Text allowFontScaling={false} style={styles.actionText}>
-                  🔊
-                </Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('phrases.removeLabel', { phrase: item.card.front })}
-                accessibilityState={{ selected: true }}
-                style={styles.actionBtn}
-                onPress={() => toggleFavorite(item.card.id, item.deckId)}
-              >
-                <Text allowFontScaling={false} style={styles.actionText}>
-                  ★
-                </Text>
-              </Pressable>
-            </View>
-          </View>
+          <PhraseCard card={item.card} deckId={item.deckId} deckName={item.deckName} />
         )}
         ListEmptyComponent={
           <View style={{ marginTop: spacing(2) }}>
@@ -140,9 +106,12 @@ export default function PhrasebookScreen() {
 const makeStyles = ({ colors }: AppTheme) =>
   StyleSheet.create({
     wrap: { flex: 1, backgroundColor: colors.bg, padding: spacing(2) },
+    list: { width: '100%', maxWidth: 720, alignSelf: 'center' },
     h1: { color: colors.textPrimary, fontSize: 22, fontWeight: '900', marginBottom: 4 },
-    sub: { color: colors.textSecondary, marginBottom: spacing(1.5) },
+    sub: { color: colors.textSecondary, fontSize: 16, lineHeight: 22, marginBottom: spacing(1.5) },
     search: {
+      minHeight: 48,
+      fontSize: 16,
       backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.border,
@@ -151,33 +120,16 @@ const makeStyles = ({ colors }: AppTheme) =>
       color: colors.textPrimary,
       marginBottom: spacing(1.5),
     },
-    row: {
-      flexDirection: 'row',
-      gap: 12,
-      backgroundColor: colors.surfaceElevated,
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: 12,
-      padding: spacing(1.25),
-      marginBottom: 10,
-    },
-    front: { color: colors.textPrimary, fontWeight: '900', fontSize: 16 },
-    back: { color: colors.textSecondary, marginTop: 2 },
-    example: { color: colors.textSecondary, marginTop: 6, fontStyle: 'italic' },
-    meta: { color: colors.textSecondary, marginTop: 8, fontSize: 12 },
-    stacked: { flexDirection: 'column' },
-    horizontalActions: { flexDirection: 'row', flexWrap: 'wrap' },
-    actions: { gap: 8, justifyContent: 'flex-start' },
-    actionBtn: {
-      minWidth: 48,
-      minHeight: 48,
-      borderRadius: 10,
+    practice: {
+      backgroundColor: colors.brand,
+      borderRadius: 16,
+      minHeight: 50,
+      padding: 14,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.border,
+      marginBottom: 18,
     },
+    practiceText: { color: colors.onBrand, fontSize: 16, fontWeight: '700', textAlign: 'center' },
     actionText: { color: colors.textPrimary, fontWeight: '900' },
     empty: { color: colors.textPrimary, fontWeight: '900', fontSize: 16 },
     emptyAction: { minHeight: 48, justifyContent: 'center', alignSelf: 'flex-start' },
