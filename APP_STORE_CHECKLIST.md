@@ -2,7 +2,9 @@
 
 ## iOS update on December 31, 2026
 
-The [1.0.2 product review](docs/product/2026-12-31-practice.md) covers the candidate for build 1.0.18. Version 1.0.1 was available on the App Store when this update was prepared. Use the signed package and App Store Connect to check build identity, eligibility and release status.
+The [1.0.2 product review](docs/product/2026-12-31-practice.md) covers build 1.0.19. Version 1.0.1 was available on the App Store when this update was prepared. Use the signed package and App Store Connect to check build identity, eligibility and release status.
+
+The app manages its own translations. Check that the signed app’s `CFBundleLocalizations` lists both `en` and `es`, as described in [Apple’s language guidance](https://developer.apple.com/library/archive/qa/qa1828/_index.html). Verify the displayed languages after publication separately from the English and Spanish store descriptions.
 
 The approved text catalogue has 1,412 cards in 48 collections. The free library contains 331 cards, six situations and three conversations. The existing one-time unlock adds 1,081 cards, nine situations and one conversation. All four conversations use generated audio. Check the current catalogue with the [engineering checks](#reproducible-engineering-checks) and compare the [screenshot set](docs/release/store-assets/2026-12-31/README.md) to each localized listing. Keep physical-device, real purchase and listening checks separate.
 

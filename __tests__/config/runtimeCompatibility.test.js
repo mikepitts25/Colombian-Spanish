@@ -26,6 +26,12 @@ it('enables the supported iOS scene lifecycle required by Xcode 27', () => {
   ]);
 });
 
+it('declares every in-app language to iOS for the manually localized interface', () => {
+  const { translations } = require('../../src/i18n/translations');
+  const config = configure({ config: expo });
+  expect(config.ios.infoPlist.CFBundleLocalizations).toEqual(Object.keys(translations).sort());
+});
+
 it.each(['production', 'development'])(
   'generates Android system appearance support for the approved automatic mode in %s',
   (profile) => {
